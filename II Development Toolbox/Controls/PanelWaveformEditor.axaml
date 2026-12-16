@@ -170,11 +170,13 @@ Assign Waveform Parts to [Index...]:
 - `: Null
 - Shift + `: Isoelectric
 - 1: P wave
-- 2: Q wave
-- 3: R wave
-- 4: S wave
-- 5: ST interval
-- 6: T wave
+- 2: P2 (bifid) wave
+- 3: Q wave
+- 4: R wave
+- 5: S wave
+- 6: R` wave
+- 7: ST interval
+- 8: T wave
 - Shift-1: Systolic
 - Shift-2: Diastolic
 					</TextBlock>

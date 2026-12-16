@@ -83,7 +83,7 @@ namespace II.Waveform {
             DampenAmplitude_DiastolicFillTime (p, ref amplitude);
 
             return Plotting.Concatenate (new List<PointD> (),
-                Plotting.Stretch_BySystoleRatio (Dictionary.SPO2Rhythm, p), 
+                Plotting.StretchBySystoleRatio (Dictionary.SPO2Rhythm, p), 
                 amplitude);
         }
 
@@ -136,7 +136,7 @@ namespace II.Waveform {
             DampenAmplitude_DiastolicFillTime (p, ref amplitude);
 
             return Plotting.Concatenate (new List<PointD> (),
-                Plotting.Stretch_BySystoleRatio(Dictionary.ABPDefault, p),
+                Plotting.StretchBySystoleRatio(Dictionary.ABPDefault, p),
                 amplitude);
         }
 
@@ -147,11 +147,11 @@ namespace II.Waveform {
 
             if (p.CardiacRhythm.HasAtrialPulse && !p.CardiacRhythm.AberrantBeat)
                 return Plotting.Concatenate (new List<PointD> (),
-                    Plotting.Stretch_BySystoleRatio (Dictionary.CVPAtrioventricular, p),
+                    Plotting.StretchBySystoleRatio (Dictionary.CVPAtrioventricular, p),
                     amplitude);
             else
                 return Plotting.Concatenate (new List<PointD> (),
-                    Plotting.Stretch_BySystoleRatio (Dictionary.CVPVentricular, p),
+                    Plotting.StretchBySystoleRatio (Dictionary.CVPVentricular, p),
                     amplitude);
         }
 
@@ -160,7 +160,7 @@ namespace II.Waveform {
             DampenAmplitude_EctopicBeat (p, ref amplitude);
 
             return Plotting.Concatenate (new List<PointD> (),
-                Plotting.Stretch_BySystoleRatio (Dictionary.RVDefault, p),
+                Plotting.StretchBySystoleRatio (Dictionary.RVDefault, p),
                 amplitude);
         }
 
@@ -169,7 +169,7 @@ namespace II.Waveform {
             DampenAmplitude_EctopicBeat (p, ref amplitude);
 
             return Plotting.Concatenate (new List<PointD> (),
-                Plotting.Stretch_BySystoleRatio (Dictionary.PADefault, p),
+                Plotting.StretchBySystoleRatio (Dictionary.PADefault, p),
                 amplitude);
         }
 
@@ -178,7 +178,7 @@ namespace II.Waveform {
             DampenAmplitude_EctopicBeat (p, ref amplitude);
 
             return Plotting.Concatenate (new List<PointD> (),
-                Plotting.Stretch_BySystoleRatio (Dictionary.PCWDefault, p),
+                Plotting.StretchBySystoleRatio (Dictionary.PCWDefault, p),
                 amplitude);
         }
 
@@ -445,12 +445,17 @@ namespace II.Waveform {
         public static List<PointD> ECG_Complex__Idioventricular (Physiology? p, Lead? l) {
             if (p is null || l is null)
                 return new ();
+
+            List<PointD> t;
             
-            return Plotting.Concatenate (new List<PointD> (),
-                Plotting.Multiply (
-                    Plotting.Stretch_BySystoleRatio(Dictionary.ECGIdioventricular, p),
-                BaseLeadCoeff [(int)l.Value, (int)WavePart.QRST] * (p.RAmplitude?[(int)l.Value] ?? 1d)),
-                GetAmplitude_ElectricalAlternans (p));
+            // Always Amplify() before TransformToLead()
+            
+            t = Plotting.StretchBySystoleRatio (Dictionary.ECGIdioventricular, p);
+            t = Plotting.Amplify (t, Dictionary.ECGIdioventricular, p, l);
+            t = Plotting.TransformToLead (t, BaseLeadCoeff [(int)l.Value, (int)WavePart.QRST]);
+            
+            return Plotting.Concatenate (new List<PointD> (), 
+                t, GetAmplitude_ElectricalAlternans (p));
         }
 
         public static List<PointD> ECG_CPR_Artifact (Physiology? p, Lead? l) {
@@ -459,7 +464,7 @@ namespace II.Waveform {
             
             return Plotting.Concatenate (new List<PointD> (),
                 Plotting.Multiply (
-                    Plotting.Stretch_BySystoleRatio (Dictionary.ECGChestCompressions, p),
+                    Plotting.StretchBySystoleRatio (Dictionary.ECGChestCompressions, p),
                 BaseLeadCoeff [(int)l.Value, (int)WavePart.QRST] * (p.RAmplitude?[(int)l.Value] ?? 1d)));
         }
 
@@ -484,9 +489,21 @@ namespace II.Waveform {
 	     */
 
         private static List<PointD> ECG_P (Physiology p, Lead l, double len, double mV, double mVEnd, PointD s) {
-            return Plotting.Peak (ResolutionTime, len, 
-                mV * BaseLeadCoeff [(int)l.Value, (int)WavePart.P] * (p.PAmplitude?[(int)l.Value] ?? 1d), 
-                mVEnd, s);
+            // Process a bifid P wave... some leads may have a single-presenting P wave, some may be notched,
+            // and some may be on opposite sides of the isoelectric line. 
+
+            if ((p.PAmplitude? [(int)l.Value] ?? 1d) - (p.P2Amplitude? [(int)l.Value] ?? 1d) < 0.01) {
+                // Peak() looks more natural; use if it PAmp ~== P2Amp
+                return Plotting.Peak (ResolutionTime, len, 
+                    mV * BaseLeadCoeff [(int)l.Value, (int)WavePart.P] * (p.PAmplitude?[(int)l.Value] ?? 1d),
+                    mVEnd, s);    
+            } else {
+                // BifidPeak() works well but is wider-appearing (has "shoulders) compared to Peak()
+                return Plotting.BifidPeak (ResolutionTime, len,
+                    mV * BaseLeadCoeff [(int)l.Value, (int)WavePart.P] * (p.PAmplitude? [(int)l.Value] ?? 1d),
+                    mV * BaseLeadCoeff [(int)l.Value, (int)WavePart.P] * (p.P2Amplitude? [(int)l.Value] ?? 1d),
+                    mVEnd, s);
+            }
         }
 
         private static List<PointD> ECG_Q (Physiology p, Lead l, double len, double mV, PointD s) {
@@ -556,6 +573,10 @@ namespace II.Waveform {
             { -0.2d,    0.7d,     -10.0d, -0.2d,  0d,     0d,     1.0d,       0.1d },     // V5
             { -0.1d,    1d,       -9.0d,  -0.1d,  0d,     0d,     0.8d,       0d }      // V6
         };
+
+        public static bool BaseLeadFlip (Lead l) {
+            return BaseLeadCoeff[(int)l.Value, (int)WavePart.Q] < 0;
+        }
 
         private enum AxisPart {
             Q, R, S

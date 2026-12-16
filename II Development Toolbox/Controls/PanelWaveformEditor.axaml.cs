@@ -783,29 +783,41 @@ public partial class PanelWaveformEditor : UserControl {
                 
                 case Key.D2:
                     for (int i = IndexOffset; i < Vertices?.Count; i++) {
-                        Vertices[i].Waveform = Vertex.Waveforms.Q;
+                        Vertices[i].Waveform = Vertex.Waveforms.P2;
                     }
                     break;
                 
                 case Key.D3:
                     for (int i = IndexOffset; i < Vertices?.Count; i++) {
-                        Vertices[i].Waveform = Vertex.Waveforms.R;
+                        Vertices[i].Waveform = Vertex.Waveforms.Q;
                     }
                     break;
                 
                 case Key.D4:
                     for (int i = IndexOffset; i < Vertices?.Count; i++) {
-                        Vertices[i].Waveform = Vertex.Waveforms.S;
+                        Vertices[i].Waveform = Vertex.Waveforms.R;
                     }
                     break;
                 
                 case Key.D5:
                     for (int i = IndexOffset; i < Vertices?.Count; i++) {
-                        Vertices[i].Waveform = Vertex.Waveforms.ST;
+                        Vertices[i].Waveform = Vertex.Waveforms.S;
                     }
                     break;
                 
                 case Key.D6:
+                    for (int i = IndexOffset; i < Vertices?.Count; i++) {
+                        Vertices[i].Waveform = Vertex.Waveforms.R2;
+                    }
+                    break;
+                
+                case Key.D7:
+                    for (int i = IndexOffset; i < Vertices?.Count; i++) {
+                        Vertices[i].Waveform = Vertex.Waveforms.ST;
+                    }
+                    break;
+                
+                case Key.D8:
                     for (int i = IndexOffset; i < Vertices?.Count; i++) {
                         Vertices[i].Waveform = Vertex.Waveforms.T;
                     }

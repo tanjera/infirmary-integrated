@@ -3,7 +3,9 @@
  * By Ibi Keller (Tanjera), (c) 2023
  */
 
+using System;
 using System.Collections.Generic;
+using System.Drawing;
 using II.Drawing;
 
 namespace II.Waveform {
@@ -24,6 +26,157 @@ namespace II.Waveform {
                 _Original [i] = new PointD (_Original [i].X, _Original [i].Y * _Coeff);
 
             return _Original;
+        }
+
+        public static List<PointD> TransformToLead (List<PointD> original, double coeff) {
+            // Adding function signature for clarity in how the rendering pipeline transforms waveforms according
+            // to the lead coefficient.
+            return Multiply (original, coeff);
+        }
+        
+        public static List<PointD> Amplify (List<PointD> original, Plot reference, Physiology p, Lead l) {
+            // Modify each vertex in place, applying every matching factor in list order.
+            
+            /* Note re: amplitude effects for waves that do *not* return to baseline (such as Q/R/S):
+             * Decreasing amplitude of the wave (e.g. Q) will not have visual effect on the complex because the following
+             * wave will still start at the unmodified point... so to "reduce Q wave amplitude", the R wave will also
+             * need amplitude reduction **in the portion from the end of Q to the isoelectric line**
+             *
+             * Note re: isolating waves on individual sides of the isoelectric line: leads are calculated based on a
+             * lead coefficient, so what presents as a downward deflection (Q wave) may actually be an upward deflection
+             * (R wave) in the opposite lead.
+             *
+             * The solo P wave (not bifid) and the T wave should *not* present this problem because they can stand alone,
+             * but the QRS complex will need deeper consideration on handling individual waves' amplitude modifications.
+             */
+
+            bool hasQ = false;
+            double? endQ = null, 
+                endR = null,
+                endS = null;
+            
+            for (int i = 0; i < original.Count && i < reference.Vertices.Count; i++) {
+                switch (reference.Vertices [i].Waveform) {
+                    
+                    /* Waves can be flipped due to the BaseLeadCoefficient (bool BaseLeadFlip())
+                     * Also, not all QRS complexes actually have a Q wave, and may start at R... but on a flipped
+                     * rendering, it would be called a Q wave (and Q coefficients should apply).
+                     *
+                     * The 4 most common circumstances for drawing that we have are:
+                     * !hasQ && !isFlipped: RS (maybe R`)
+                     * hasQ && !isFlipped: QRS
+                     * !hasQ && isFlipped: QR (maybe SR')
+                     * hasQ && isFlipped: RS (maybe R')
+                     */
+                    
+                    case Vertex.Waveforms.P:
+                        original[i].Y *= p.PAmplitude?[(int)l.Value] ?? 1d;
+                        break;
+                    
+                    case Vertex.Waveforms.P2:
+                        // Bifid P waves may be drawn separately or be pre-notched
+                        // Do not blend (no need if notched!) so behavior remains consistent/expected.
+                        original[i].Y *= p.P2Amplitude?[(int)l.Value] ?? 1d;
+                        break;
+                    
+                    case Vertex.Waveforms.Q:
+                        hasQ = true;
+                        
+                        if (!Draw.BaseLeadFlip(l))
+                            original[i].Y *= p.QAmplitude?[(int)l.Value] ?? 1d;
+                        else {
+                            original[i].Y *= p.RAmplitude?[(int)l.Value] ?? 1d;
+                        }
+                        break;
+                    
+                    case Vertex.Waveforms.R:
+                        // See note above about needing to blend QRS wave transformations
+                        if (endQ is null)
+                            endQ = original[i].Y;
+
+                        // Blends QAmp into this R wave if on the same side of isoelectric
+                        if ((endQ > 0 && original [i].Y > 0) || (endQ < 0 && original [i].Y < 0)) {
+                            if (!Draw.BaseLeadFlip (l)) {
+                                original [i].Y *= p.QAmplitude? [(int)l.Value] ?? 1d;
+                            } else {
+                                original[i].Y *= hasQ ? p.RAmplitude?[(int)l.Value] ?? 1d : 1d;
+                            }
+                        }
+
+                        if (!Draw.BaseLeadFlip (l)) {
+                            original [i].Y *= p.RAmplitude? [(int)l.Value] ?? 1d;
+                        } else {
+                            // On flipped leads, the R wave becomes S... (or Q if no Q wave)
+                            original [i].Y *= hasQ ? p.SAmplitude? [(int)l.Value] ?? 1d : p.QAmplitude? [(int)l.Value] ?? 1d;
+                        }
+
+                        break;
+                    
+                    case Vertex.Waveforms.S:
+                        // See note above about needing to blend QRS wave transformations
+                        if (endR is null)
+                            endR = original[i].Y;
+
+                        // Blends RAmp into this S wave if on the same side of isoelectric
+                        if ((endR > 0 && original [i].Y > 0) || (endR < 0 && original [i].Y < 0)) {
+                            if (!Draw.BaseLeadFlip (l)) {
+                                original [i].Y *= p.RAmplitude? [(int)l.Value] ?? 1d;
+                            } else {
+                                original [i].Y *= hasQ ? p.SAmplitude? [(int)l.Value] ?? 1d : p.QAmplitude? [(int)l.Value] ?? 1d;
+                            }
+                        }
+
+                        if (!Draw.BaseLeadFlip (l)) {
+                            original [i].Y *= p.SAmplitude? [(int)l.Value] ?? 1d;
+                        } else {
+                            // On flipped leads, the S wave becomes R2... (or R if no Q wave)
+                            original [i].Y *= hasQ ? p.R2Amplitude? [(int)l.Value] ?? 1d : p.RAmplitude? [(int)l.Value] ?? 1d;
+                        }
+
+                        break;
+                    
+                    case Vertex.Waveforms.R2:
+                        // See note above about needing to blend QRS wave transformations
+                        if (endS is null)
+                            endS = original[i].Y;
+
+                        // Blends SAmp into this R' wave if on the same side of isoelectric
+                        if ((endS > 0 && original[i].Y > 0) || (endS < 0 && original[i].Y < 0))
+                            original[i].Y *= p.SAmplitude?[(int)l.Value] ?? 1d;
+
+                        if (!Draw.BaseLeadFlip (l)) {
+                            original [i].Y *= p.R2Amplitude? [(int)l.Value] ?? 1d;
+                        } else {
+                            // On flipped leads, the R2 wave becomes ... ?! not applicable ?! (or S if no Q wave)
+                            original [i].Y *= hasQ ? 1d : p.SAmplitude? [(int)l.Value] ?? 1d;
+                        }
+
+                        break;
+                    
+                    case Vertex.Waveforms.T:
+                        original[i].Y *= p.TAmplitude?[(int)l.Value] ?? 1d;
+                        break;
+                }
+            }
+
+            // Return the original list; vertices without matching factors remain unchanged.
+            return original;
+        }
+        
+        
+        public static List<PointD> Offset (List<PointD> original, Plot reference, Physiology p, Lead l) {
+            // Modify each vertex in place, applying every matching factor in list order.
+            
+            for (int i = 0; i < original.Count && i < reference.Vertices.Count; i++) {
+                switch (reference.Vertices [i].Waveform) {
+                    case Vertex.Waveforms.ST:
+                        original[i].Y += p.STElevation?[(int)l.Value] ?? 1d;
+                        break;
+                }
+            }
+
+            // Return the original list; vertices without matching factors remain unchanged.
+            return original;
         }
 
         public static List<PointD> Concatenate (List<PointD> _Original, List<PointD> _Addition, double _Amplitude = 1d) {
@@ -64,7 +217,7 @@ namespace II.Waveform {
             return _Output;
         }
 
-        public static List<PointD> Stretch_BySystoleRatio (Plot _Addition, Physiology _P) {
+        public static List<PointD> StretchBySystoleRatio (Plot _Addition, Physiology _P) {
             // Interpolate desired length of waveform in seconds to draw from:
             // Patient model's systolic time compared to waveform systolic time
             // extrapolated 't' to ratio of waveform length versus waveform's systolic portion of length 
@@ -167,7 +320,35 @@ namespace II.Waveform {
 
             return result;
         }
+        
+        public static List<PointD> BifidPeak (int drawResolution, double length,
+            double mV1, double mV2, double mVEnd, PointD start) {
+            List<PointD> result = new ();
+            if (length <= 0 || drawResolution <= 0)
+                return result;
 
+            PointD[] points = {
+                new PointD (0, start.Y),
+                new PointD (length / 4, mV1),
+                new PointD (length / 2, (mV1 + mV2) / 2),
+                new PointD (length * 3 / 4, mV2),
+                new PointD (length, mVEnd)
+            };
+
+            int samples = System.Math.Max (1, (int)System.Math.Ceiling ((length / 4) / (drawResolution / 1000d)));
+            for (int segment = 0; segment < 4; segment++) {
+                PointD a = points [segment];
+                PointD b = points [segment + 1];
+                PointD control = new PointD ((a.X + b.X) / 2,
+                    segment % 2 == 0 ? b.Y : a.Y);
+
+                for (int i = 1; i <= samples; i++)
+                    result.Add (Bezier (a, control, b, (double)i / samples));
+            }
+
+            return result;
+        }
+        
         public static List<PointD> Line (int drawResolution, double length, double mV, PointD start) {
             if (length < 0)
                 return new List<PointD> ();

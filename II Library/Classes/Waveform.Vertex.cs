@@ -11,7 +11,7 @@ namespace II.Waveform {
             
         public enum Waveforms {
             Null,
-            P, PR, Q, R, S, T, ST,
+            P, P2, PR, Q, R, S, R2, T, ST,
             Isoelectric,
             Systolic,
             Diastolic

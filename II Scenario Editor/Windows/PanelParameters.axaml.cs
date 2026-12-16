@@ -339,9 +339,11 @@ namespace IISE.Windows {
                 switch (e.Key) {
                     default: break;
                     case PropertyECGAmplitude.Keys.PAmplitude: Physiology.PAmplitude = e.Values ?? new double [] { 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d }; break;
+                    case PropertyECGAmplitude.Keys.P2Amplitude: Physiology.P2Amplitude = e.Values ?? new double [] { 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d }; break;
                     case PropertyECGAmplitude.Keys.QAmplitude: Physiology.QAmplitude = e.Values ?? new double [] { 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d }; break;
                     case PropertyECGAmplitude.Keys.RAmplitude: Physiology.RAmplitude = e.Values ?? new double [] { 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d }; break;
                     case PropertyECGAmplitude.Keys.SAmplitude: Physiology.SAmplitude = e.Values ?? new double [] { 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d }; break;
+                    case PropertyECGAmplitude.Keys.R2Amplitude: Physiology.R2Amplitude = e.Values ?? new double [] { 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d }; break;
                     case PropertyECGAmplitude.Keys.TAmplitude: Physiology.TAmplitude = e.Values ?? new double [] { 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d }; break;
                 }
             }
@@ -430,9 +432,11 @@ namespace IISE.Windows {
             PropertyDouble pdblExpiratoryRatio = this.GetControl<PropertyDouble> ("pdblExpiratoryRatio");
             
             PropertyECGAmplitude pecgPAmplitude = this.GetControl<PropertyECGAmplitude> ("pecgPAmplitude");
+            PropertyECGAmplitude pecgP2Amplitude = this.GetControl<PropertyECGAmplitude> ("pecgP2Amplitude");
             PropertyECGAmplitude pecgQAmplitude = this.GetControl<PropertyECGAmplitude> ("pecgQAmplitude");
             PropertyECGAmplitude pecgRAmplitude = this.GetControl<PropertyECGAmplitude> ("pecgRAmplitude");
             PropertyECGAmplitude pecgSAmplitude = this.GetControl<PropertyECGAmplitude> ("pecgSAmplitude");
+            PropertyECGAmplitude pecgR2Amplitude = this.GetControl<PropertyECGAmplitude> ("pecgR2Amplitude");
             PropertyECGAmplitude pecgTAmplitude = this.GetControl<PropertyECGAmplitude> ("pecgTAmplitude");
             
             PropertyECGSegment pecgSTSegment = this.GetControl<PropertyECGSegment> ("pecgSTSegment");
@@ -482,9 +486,11 @@ namespace IISE.Windows {
             pdblExpiratoryRatio.IsEnabled = (Physiology != null);
 
             pecgPAmplitude.IsEnabled = (Physiology != null);
+            pecgP2Amplitude.IsEnabled = (Physiology != null);
             pecgQAmplitude.IsEnabled = (Physiology != null);
             pecgRAmplitude.IsEnabled = (Physiology != null);
             pecgSAmplitude.IsEnabled = (Physiology != null);
+            pecgR2Amplitude.IsEnabled = (Physiology != null);
             pecgTAmplitude.IsEnabled = (Physiology != null);
             
             pecgSTSegment.IsEnabled = (Physiology != null);
@@ -529,9 +535,11 @@ namespace IISE.Windows {
                 await pdblExpiratoryRatio.Set (Physiology.VitalSignsSettings.RRIEE);
 
                 await pecgPAmplitude.Set (Physiology.PAmplitude);
+                await pecgP2Amplitude.Set (Physiology.P2Amplitude);
                 await pecgQAmplitude.Set (Physiology.QAmplitude);
                 await pecgRAmplitude.Set (Physiology.RAmplitude);
                 await pecgSAmplitude.Set (Physiology.SAmplitude);
+                await pecgR2Amplitude.Set (Physiology.R2Amplitude);
                 await pecgTAmplitude.Set (Physiology.TAmplitude);
                 
                 await pecgSTSegment.Set (Physiology.STElevation);

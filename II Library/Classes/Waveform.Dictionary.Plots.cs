@@ -229,7 +229,7 @@ namespace II.Waveform {
 
 		public static Plot ECGIdioventricular = new Plot () {
 			DrawResolution = 10,
-			IndexOffset = 99,
+			IndexOffset = 26,
 			SystoleLength = 300,
 			Vertices = new List<Vertex> ([
 				new Vertex (0, Vertex.Waveforms.R), new Vertex (0.26, Vertex.Waveforms.R), 
@@ -244,9 +244,9 @@ namespace II.Waveform {
 				new Vertex (-0.34, Vertex.Waveforms.T), new Vertex (-0.38, Vertex.Waveforms.T), 
 				new Vertex (-0.38, Vertex.Waveforms.T), new Vertex (-0.37, Vertex.Waveforms.T), 
 				new Vertex (-0.31, Vertex.Waveforms.T), new Vertex (-0.25, Vertex.Waveforms.T), 
-				new Vertex (-0.11, Vertex.Waveforms.T), new Vertex (0.01, Vertex.Waveforms.T), 
-				new Vertex (0.06, Vertex.Waveforms.T), new Vertex (0.09, Vertex.Waveforms.T), 
-				new Vertex (0.11, Vertex.Waveforms.T), new Vertex (0.13, Vertex.Waveforms.Isoelectric), 
+				new Vertex (-0.11, Vertex.Waveforms.T), new Vertex (0.01, Vertex.Waveforms.Isoelectric), 
+				new Vertex (0.06, Vertex.Waveforms.Isoelectric), new Vertex (0.09, Vertex.Waveforms.Isoelectric), 
+				new Vertex (0.11, Vertex.Waveforms.Isoelectric), new Vertex (0.13, Vertex.Waveforms.Isoelectric), 
 				new Vertex (0.12, Vertex.Waveforms.Isoelectric), new Vertex (0.11, Vertex.Waveforms.Isoelectric), 
 				new Vertex (0.1, Vertex.Waveforms.Isoelectric), new Vertex (0.09, Vertex.Waveforms.Isoelectric), 
 				new Vertex (0.09, Vertex.Waveforms.Isoelectric), new Vertex (0.08, Vertex.Waveforms.Isoelectric), 

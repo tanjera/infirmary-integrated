@@ -49,7 +49,7 @@ namespace II {
         
         // Amplitude coefficients are multipliers; 1.0 is a non-modifying value
         // ReSharper disable once InconsistentNaming
-        public double []? PAmplitude, QAmplitude, RAmplitude, SAmplitude, TAmplitude; 
+        public double []? PAmplitude, P2Amplitude, QAmplitude, RAmplitude, SAmplitude, R2Amplitude, TAmplitude;
         
         // Elevation factors are additive (not multiplicative!); 0d is a non-modifying value
         public double []? STElevation;
@@ -210,6 +210,8 @@ namespace II {
                     0.08d, 0.4d,
 
                     // Amplitude coefficients are multipliers; 1.0 is a non-modifying value
+                    [1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d],
+                    [1d, 1d, 1d, 1d, 1d, 1d, -1d, 1d, 1d, 1d, 1d, 1d],
                     [1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d],
                     [1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d],
                     [1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d],
@@ -704,6 +706,12 @@ namespace II {
                                     PAmplitude [i] = double.Parse (eP [i], CultureInfo.InvariantCulture);
                                 break;
                             
+                            case "P2_Amplitude":
+                                string [] eP2 = [.. pValue.Split (',').Where ((o) => o != "")];
+                                for (int i = 0; i < eP2.Length && i < P2Amplitude?.Length; i++)
+                                    P2Amplitude [i] = double.Parse (eP2 [i], CultureInfo.InvariantCulture);
+                                break;
+
                             case "Q_Amplitude":
                                 string [] eQ = [.. pValue.Split (',').Where ((o) => o != "")];
                                 for (int i = 0; i < eQ.Length && i < QAmplitude?.Length; i++)
@@ -722,6 +730,12 @@ namespace II {
                                     SAmplitude [i] = double.Parse (eS [i], CultureInfo.InvariantCulture);
                                 break;
 
+                            case "R2_Amplitude":
+                                string [] eR2 = [.. pValue.Split (',').Where ((o) => o != "")];
+                                for (int i = 0; i < eR2.Length && i < R2Amplitude?.Length; i++)
+                                    R2Amplitude [i] = double.Parse (eR2 [i], CultureInfo.InvariantCulture);
+                                break;
+                            
                             case "T_Amplitude":
                                 string [] eT = [.. pValue.Split (',').Where ((o) => o != "")];
                                 for (int i = 0; i < eT.Length && i < TAmplitude?.Length; i++)
@@ -827,7 +841,12 @@ namespace II {
                 string invariantResult = string.Join (", ", PAmplitude.Select (n => n.ToString (CultureInfo.InvariantCulture)));
                 sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "P_Amplitude", invariantResult));
             }
-
+            
+            if (P2Amplitude is not null) {
+                string invariantResult = string.Join (", ", P2Amplitude.Select (n => n.ToString (CultureInfo.InvariantCulture)));
+                sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "P2_Amplitude", invariantResult));
+            }
+            
             if (QAmplitude is not null) {
                 string invariantResult = string.Join (", ", QAmplitude.Select (n => n.ToString (CultureInfo.InvariantCulture)));
                 sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "Q_Amplitude", invariantResult));
@@ -843,6 +862,11 @@ namespace II {
                 sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "S_Amplitude", invariantResult));
             }
 
+            if (R2Amplitude is not null) {
+                string invariantResult = string.Join (", ", R2Amplitude.Select (n => n.ToString (CultureInfo.InvariantCulture)));
+                sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "R2_Amplitude", invariantResult));
+            }
+            
             if (TAmplitude is not null) {
                 string invariantResult = string.Join (", ", TAmplitude.Select (n => n.ToString (CultureInfo.InvariantCulture)));
                 sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "T_Amplitude", invariantResult));
@@ -899,8 +923,10 @@ namespace II {
                     double qrsInt, 
                     double qtcInt,
                     double []? pAmp,
+                    double []? p2Amp,
                     double []? qAmp,
                     double []? rAmp,
+                    double []? r2Amp,
                     double []? sAmp,
                     double []? tAmp,
                     double []? stElev) {
@@ -955,9 +981,11 @@ namespace II {
 
             CardiacAxis.Value = cardAxis;
             PAmplitude = pAmp;
+            P2Amplitude = p2Amp;
             QAmplitude = qAmp;
             RAmplitude = rAmp;
             SAmplitude = sAmp;
+            R2Amplitude = r2Amp;
             TAmplitude = tAmp;
             STElevation = stElev;
 

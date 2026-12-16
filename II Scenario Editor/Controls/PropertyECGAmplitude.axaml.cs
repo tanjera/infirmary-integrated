@@ -16,9 +16,11 @@ namespace IISE.Controls {
 
         public enum Keys {
             PAmplitude,
+            P2Amplitude,
             QAmplitude,
             RAmplitude,
             SAmplitude,
+            R2Amplitude,
             TAmplitude,
         }
 

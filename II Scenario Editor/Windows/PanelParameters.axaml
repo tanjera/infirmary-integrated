@@ -165,9 +165,11 @@
             <iic:PropertyDouble x:Name="pdblQTcInterval" />
             
             <iic:PropertyECGAmplitude x:Name="pecgPAmplitude" />
+            <iic:PropertyECGAmplitude x:Name="pecgP2Amplitude" />
             <iic:PropertyECGAmplitude x:Name="pecgQAmplitude" />
             <iic:PropertyECGAmplitude x:Name="pecgRAmplitude" />
             <iic:PropertyECGAmplitude x:Name="pecgSAmplitude" />
+            <iic:PropertyECGAmplitude x:Name="pecgR2Amplitude" />
             <iic:PropertyECGAmplitude x:Name="pecgTAmplitude" />
             
             <iic:PropertyECGSegment x:Name="pecgSTSegment" />

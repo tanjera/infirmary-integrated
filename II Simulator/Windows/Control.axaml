@@ -59,6 +59,10 @@
         </Setter.Value>
       </Setter>
     </Style>
+	  
+	<Style Selector="Grid.groupbox">
+	  <Setter Property="Margin" Value="3, 10, 3, 3" />
+	</Style>
 
     <Style Selector="Button.scenario">
       <Setter Property="HorizontalAlignment" Value="Stretch" />
@@ -955,6 +959,8 @@
                     <RowDefinition />
                     <RowDefinition />
                     <RowDefinition />
+                    <RowDefinition />
+                    <RowDefinition />
                   </Grid.RowDefinitions>
                   <Grid.ColumnDefinitions>
                     <ColumnDefinition />
@@ -1082,7 +1088,7 @@
 										Background="#f2f2f2"
 										Classes="groupbox"
 										Header="Header">
-                    <Grid Margin="3">
+                    <Grid Classes="groupbox">
                       <Grid.RowDefinitions>
                         <RowDefinition />
                         <RowDefinition />
@@ -1261,16 +1267,204 @@
                     </Grid>
                   </HeaderedContentControl>
                   
-                  <!--  Q Wave Amplitude -->
+                  <!--  P` Wave Amplitude  -->
                   <HeaderedContentControl
-										Name="grpQWaveAmplitude"
+										Name="grpP2WaveAmplitude"
 										Grid.Row="8"
 										Grid.Column="0"
 										Grid.ColumnSpan="2"
 										Background="#f2f2f2"
 										Classes="groupbox"
 										Header="Header">
-                    <Grid Margin="3">
+                    <Grid Classes="groupbox">
+                      <Grid.RowDefinitions>
+                        <RowDefinition />
+                        <RowDefinition />
+                        <RowDefinition />
+                      </Grid.RowDefinitions>
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                      </Grid.ColumnDefinitions>
+
+                      <Label
+												Grid.Row="0"
+												Grid.Column="0"
+												Classes="waveamp"
+												Content="I" />
+                      <NumericUpDown
+												Name="numP2Amp_I"
+												Grid.Row="0"
+												Grid.Column="1"
+												Classes="vitals waveamp"
+												KeyDown="OnUIPhysiologyParameter_KeyDown"
+												LostFocus="OnUIPhysiologyParameter_LostFocus"
+												ValueChanged="OnUIPhysiologyParameter_Changed" />
+                      <Label
+												Grid.Row="1"
+												Grid.Column="0"
+												Classes="waveamp"
+												Content="II" />
+                      <NumericUpDown
+												Name="numP2Amp_II"
+												Grid.Row="1"
+												Grid.Column="1"
+												Classes="vitals waveamp"
+												KeyDown="OnUIPhysiologyParameter_KeyDown"
+												LostFocus="OnUIPhysiologyParameter_LostFocus"
+												ValueChanged="OnUIPhysiologyParameter_Changed" />
+                      <Label
+												Grid.Row="2"
+												Grid.Column="0"
+												Classes="waveamp"
+												Content="III" />
+                      <NumericUpDown
+												Name="numP2Amp_III"
+												Grid.Row="2"
+												Grid.Column="1"
+												Classes="vitals waveamp"
+												KeyDown="OnUIPhysiologyParameter_KeyDown"
+												LostFocus="OnUIPhysiologyParameter_LostFocus"
+												ValueChanged="OnUIPhysiologyParameter_Changed" />
+
+                      <Label
+												Grid.Row="0"
+												Grid.Column="2"
+												Classes="waveamp"
+												Content="aVR" />
+                      <NumericUpDown
+												Name="numP2Amp_aVR"
+												Grid.Row="0"
+												Grid.Column="3"
+												Classes="vitals waveamp"
+												KeyDown="OnUIPhysiologyParameter_KeyDown"
+												LostFocus="OnUIPhysiologyParameter_LostFocus"
+												ValueChanged="OnUIPhysiologyParameter_Changed" />
+                      <Label
+												Grid.Row="1"
+												Grid.Column="2"
+												Classes="waveamp"
+												Content="aVL" />
+                      <NumericUpDown
+												Name="numP2Amp_aVL"
+												Grid.Row="1"
+												Grid.Column="3"
+												Classes="vitals waveamp"
+												KeyDown="OnUIPhysiologyParameter_KeyDown"
+												LostFocus="OnUIPhysiologyParameter_LostFocus"
+												ValueChanged="OnUIPhysiologyParameter_Changed" />
+                      <Label
+												Grid.Row="2"
+												Grid.Column="2"
+												Classes="waveamp"
+												Content="aVF" />
+                      <NumericUpDown
+												Name="numP2Amp_aVF"
+												Grid.Row="2"
+												Grid.Column="3"
+												Classes="vitals waveamp"
+												KeyDown="OnUIPhysiologyParameter_KeyDown"
+												LostFocus="OnUIPhysiologyParameter_LostFocus"
+												ValueChanged="OnUIPhysiologyParameter_Changed" />
+
+                      <Label
+												Grid.Row="0"
+												Grid.Column="4"
+												Classes="waveamp"
+												Content="V1" />
+                      <NumericUpDown
+												Name="numP2Amp_V1"
+												Grid.Row="0"
+												Grid.Column="5"
+												Classes="vitals waveamp"
+												KeyDown="OnUIPhysiologyParameter_KeyDown"
+												LostFocus="OnUIPhysiologyParameter_LostFocus"
+												ValueChanged="OnUIPhysiologyParameter_Changed" />
+                      <Label
+												Grid.Row="1"
+												Grid.Column="4"
+												Classes="waveamp"
+												Content="V2" />
+                      <NumericUpDown
+												Name="numP2Amp_V2"
+												Grid.Row="1"
+												Grid.Column="5"
+												Classes="vitals waveamp"
+												KeyDown="OnUIPhysiologyParameter_KeyDown"
+												LostFocus="OnUIPhysiologyParameter_LostFocus"
+												ValueChanged="OnUIPhysiologyParameter_Changed" />
+                      <Label
+												Grid.Row="2"
+												Grid.Column="4"
+												Classes="waveamp"
+												Content="V3" />
+                      <NumericUpDown
+												Name="numP2Amp_V3"
+												Grid.Row="2"
+												Grid.Column="5"
+												Classes="vitals waveamp"
+												KeyDown="OnUIPhysiologyParameter_KeyDown"
+												LostFocus="OnUIPhysiologyParameter_LostFocus"
+												ValueChanged="OnUIPhysiologyParameter_Changed" />
+
+                      <Label
+												Grid.Row="0"
+												Grid.Column="6"
+												Classes="waveamp"
+												Content="V4" />
+                      <NumericUpDown
+												Name="numP2Amp_V4"
+												Grid.Row="0"
+												Grid.Column="7"
+												Classes="vitals waveamp"
+												KeyDown="OnUIPhysiologyParameter_KeyDown"
+												LostFocus="OnUIPhysiologyParameter_LostFocus"
+												ValueChanged="OnUIPhysiologyParameter_Changed" />
+                      <Label
+												Grid.Row="1"
+												Grid.Column="6"
+												Classes="waveamp"
+												Content="V5" />
+                      <NumericUpDown
+												Name="numP2Amp_V5"
+												Grid.Row="1"
+												Grid.Column="7"
+												Classes="vitals waveamp"
+												KeyDown="OnUIPhysiologyParameter_KeyDown"
+												LostFocus="OnUIPhysiologyParameter_LostFocus"
+												ValueChanged="OnUIPhysiologyParameter_Changed" />
+                      <Label
+												Grid.Row="2"
+												Grid.Column="6"
+												Classes="waveamp"
+												Content="V6" />
+                      <NumericUpDown
+												Name="numP2Amp_V6"
+												Grid.Row="2"
+												Grid.Column="7"
+												Classes="vitals waveamp"
+												KeyDown="OnUIPhysiologyParameter_KeyDown"
+												LostFocus="OnUIPhysiologyParameter_LostFocus"
+												ValueChanged="OnUIPhysiologyParameter_Changed" />
+                    </Grid>
+                  </HeaderedContentControl>
+                  
+                  <!--  Q Wave Amplitude -->
+                  <HeaderedContentControl
+										Name="grpQWaveAmplitude"
+										Grid.Row="9"
+										Grid.Column="0"
+										Grid.ColumnSpan="2"
+										Background="#f2f2f2"
+										Classes="groupbox"
+										Header="Header">
+                    <Grid Classes="groupbox">
                       <Grid.RowDefinitions>
                         <RowDefinition />
                         <RowDefinition />
@@ -1452,13 +1646,13 @@
                   <!--  R Wave Amplitude  -->
                   <HeaderedContentControl
 										Name="grpRWaveAmplitude"
-										Grid.Row="9"
+										Grid.Row="10"
 										Grid.Column="0"
 										Grid.ColumnSpan="2"
 										Background="#f2f2f2"
 										Classes="groupbox"
 										Header="Header">
-                    <Grid Margin="3">
+                    <Grid Classes="groupbox">
                       <Grid.RowDefinitions>
                         <RowDefinition />
                         <RowDefinition />
@@ -1640,13 +1834,13 @@
                   <!--  S Wave Amplitude  -->
                   <HeaderedContentControl
 										Name="grpSWaveAmplitude"
-										Grid.Row="10"
+										Grid.Row="11"
 										Grid.Column="0"
 										Grid.ColumnSpan="2"
 										Background="#f2f2f2"
 										Classes="groupbox"
 										Header="Header">
-                    <Grid Margin="3">
+                    <Grid Classes="groupbox">
                       <Grid.RowDefinitions>
                         <RowDefinition />
                         <RowDefinition />
@@ -1825,16 +2019,204 @@
                     </Grid>
                   </HeaderedContentControl>
                   
-                  <!--  T Wave Amplitude  -->
+                   <!--  R' Wave Amplitude  -->
                   <HeaderedContentControl
-										Name="grpTWaveAmplitude"
-										Grid.Row="11"
+										Name="grpR2WaveAmplitude"
+										Grid.Row="12"
 										Grid.Column="0"
 										Grid.ColumnSpan="2"
 										Background="#f2f2f2"
 										Classes="groupbox"
 										Header="Header">
-                    <Grid Margin="3">
+                    <Grid Classes="groupbox">
+                      <Grid.RowDefinitions>
+                        <RowDefinition />
+                        <RowDefinition />
+                        <RowDefinition />
+                      </Grid.RowDefinitions>
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                      </Grid.ColumnDefinitions>
+
+                      <Label
+												Grid.Row="0"
+												Grid.Column="0"
+												Classes="waveamp"
+												Content="I" />
+                      <NumericUpDown
+												Name="numR2Amp_I"
+												Grid.Row="0"
+												Grid.Column="1"
+												Classes="vitals waveamp"
+												KeyDown="OnUIPhysiologyParameter_KeyDown"
+												LostFocus="OnUIPhysiologyParameter_LostFocus"
+												ValueChanged="OnUIPhysiologyParameter_Changed" />
+                      <Label
+												Grid.Row="1"
+												Grid.Column="0"
+												Classes="waveamp"
+												Content="II" />
+                      <NumericUpDown
+												Name="numR2Amp_II"
+												Grid.Row="1"
+												Grid.Column="1"
+												Classes="vitals waveamp"
+												KeyDown="OnUIPhysiologyParameter_KeyDown"
+												LostFocus="OnUIPhysiologyParameter_LostFocus"
+												ValueChanged="OnUIPhysiologyParameter_Changed" />
+                      <Label
+												Grid.Row="2"
+												Grid.Column="0"
+												Classes="waveamp"
+												Content="III" />
+                      <NumericUpDown
+												Name="numR2Amp_III"
+												Grid.Row="2"
+												Grid.Column="1"
+												Classes="vitals waveamp"
+												KeyDown="OnUIPhysiologyParameter_KeyDown"
+												LostFocus="OnUIPhysiologyParameter_LostFocus"
+												ValueChanged="OnUIPhysiologyParameter_Changed" />
+
+                      <Label
+												Grid.Row="0"
+												Grid.Column="2"
+												Classes="waveamp"
+												Content="aVR" />
+                      <NumericUpDown
+												Name="numR2Amp_aVR"
+												Grid.Row="0"
+												Grid.Column="3"
+												Classes="vitals waveamp"
+												KeyDown="OnUIPhysiologyParameter_KeyDown"
+												LostFocus="OnUIPhysiologyParameter_LostFocus"
+												ValueChanged="OnUIPhysiologyParameter_Changed" />
+                      <Label
+												Grid.Row="1"
+												Grid.Column="2"
+												Classes="waveamp"
+												Content="aVL" />
+                      <NumericUpDown
+												Name="numR2Amp_aVL"
+												Grid.Row="1"
+												Grid.Column="3"
+												Classes="vitals waveamp"
+												KeyDown="OnUIPhysiologyParameter_KeyDown"
+												LostFocus="OnUIPhysiologyParameter_LostFocus"
+												ValueChanged="OnUIPhysiologyParameter_Changed" />
+                      <Label
+												Grid.Row="2"
+												Grid.Column="2"
+												Classes="waveamp"
+												Content="aVF" />
+                      <NumericUpDown
+												Name="numR2Amp_aVF"
+												Grid.Row="2"
+												Grid.Column="3"
+												Classes="vitals waveamp"
+												KeyDown="OnUIPhysiologyParameter_KeyDown"
+												LostFocus="OnUIPhysiologyParameter_LostFocus"
+												ValueChanged="OnUIPhysiologyParameter_Changed" />
+
+                      <Label
+												Grid.Row="0"
+												Grid.Column="4"
+												Classes="waveamp"
+												Content="V1" />
+                      <NumericUpDown
+												Name="numR2Amp_V1"
+												Grid.Row="0"
+												Grid.Column="5"
+												Classes="vitals waveamp"
+												KeyDown="OnUIPhysiologyParameter_KeyDown"
+												LostFocus="OnUIPhysiologyParameter_LostFocus"
+												ValueChanged="OnUIPhysiologyParameter_Changed" />
+                      <Label
+												Grid.Row="1"
+												Grid.Column="4"
+												Classes="waveamp"
+												Content="V2" />
+                      <NumericUpDown
+												Name="numR2Amp_V2"
+												Grid.Row="1"
+												Grid.Column="5"
+												Classes="vitals waveamp"
+												KeyDown="OnUIPhysiologyParameter_KeyDown"
+												LostFocus="OnUIPhysiologyParameter_LostFocus"
+												ValueChanged="OnUIPhysiologyParameter_Changed" />
+                      <Label
+												Grid.Row="2"
+												Grid.Column="4"
+												Classes="waveamp"
+												Content="V3" />
+                      <NumericUpDown
+												Name="numR2Amp_V3"
+												Grid.Row="2"
+												Grid.Column="5"
+												Classes="vitals waveamp"
+												KeyDown="OnUIPhysiologyParameter_KeyDown"
+												LostFocus="OnUIPhysiologyParameter_LostFocus"
+												ValueChanged="OnUIPhysiologyParameter_Changed" />
+
+                      <Label
+												Grid.Row="0"
+												Grid.Column="6"
+												Classes="waveamp"
+												Content="V4" />
+                      <NumericUpDown
+												Name="numR2Amp_V4"
+												Grid.Row="0"
+												Grid.Column="7"
+												Classes="vitals waveamp"
+												KeyDown="OnUIPhysiologyParameter_KeyDown"
+												LostFocus="OnUIPhysiologyParameter_LostFocus"
+												ValueChanged="OnUIPhysiologyParameter_Changed" />
+                      <Label
+												Grid.Row="1"
+												Grid.Column="6"
+												Classes="waveamp"
+												Content="V5" />
+                      <NumericUpDown
+												Name="numR2Amp_V5"
+												Grid.Row="1"
+												Grid.Column="7"
+												Classes="vitals waveamp"
+												KeyDown="OnUIPhysiologyParameter_KeyDown"
+												LostFocus="OnUIPhysiologyParameter_LostFocus"
+												ValueChanged="OnUIPhysiologyParameter_Changed" />
+                      <Label
+												Grid.Row="2"
+												Grid.Column="6"
+												Classes="waveamp"
+												Content="V6" />
+                      <NumericUpDown
+												Name="numR2Amp_V6"
+												Grid.Row="2"
+												Grid.Column="7"
+												Classes="vitals waveamp"
+												KeyDown="OnUIPhysiologyParameter_KeyDown"
+												LostFocus="OnUIPhysiologyParameter_LostFocus"
+												ValueChanged="OnUIPhysiologyParameter_Changed" />
+                    </Grid>
+                  </HeaderedContentControl>
+                  
+                  <!--  T Wave Amplitude  -->
+                  <HeaderedContentControl
+										Name="grpTWaveAmplitude"
+										Grid.Row="13"
+										Grid.Column="0"
+										Grid.ColumnSpan="2"
+										Background="#f2f2f2"
+										Classes="groupbox"
+										Header="Header">
+                    <Grid Classes="groupbox">
                       <Grid.RowDefinitions>
                         <RowDefinition />
                         <RowDefinition />
@@ -2016,13 +2398,13 @@
                   <!--  ST Segment Elevation  -->
                   <HeaderedContentControl
 										Name="grpSTSegmentElevation"
-										Grid.Row="12"
+										Grid.Row="14"
 										Grid.Column="0"
 										Grid.ColumnSpan="2"
 										Background="#f2f2f2"
 										Classes="groupbox"
 										Header="Header">
-                    <Grid Margin="3">
+                    <Grid Classes="groupbox">
                       <Grid.RowDefinitions>
                         <RowDefinition />
                         <RowDefinition />

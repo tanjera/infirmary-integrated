@@ -208,10 +208,14 @@ namespace IISIM {
             
             this.GetControl<HeaderedContentControl> ("grpPWaveAmplitude").Header
                 = $"{Instance.Language.Localize ("PE:PWaveAmplitude")} ({Instance.Language.Localize ("PE:Multiplier")})";
+            this.GetControl<HeaderedContentControl> ("grpP2WaveAmplitude").Header
+                = $"{Instance.Language.Localize ("PE:P2WaveAmplitude")} ({Instance.Language.Localize ("PE:Multiplier")})";
             this.GetControl<HeaderedContentControl> ("grpQWaveAmplitude").Header 
                 = $"{Instance.Language.Localize ("PE:QWaveAmplitude")} ({Instance.Language.Localize ("PE:Multiplier")})";
             this.GetControl<HeaderedContentControl> ("grpRWaveAmplitude").Header 
                 = $"{Instance.Language.Localize ("PE:RWaveAmplitude")} ({Instance.Language.Localize ("PE:Multiplier")})";
+            this.GetControl<HeaderedContentControl> ("grpR2WaveAmplitude").Header 
+                = $"{Instance.Language.Localize ("PE:R2WaveAmplitude")} ({Instance.Language.Localize ("PE:Multiplier")})";
             this.GetControl<HeaderedContentControl> ("grpSWaveAmplitude").Header 
                 = $"{Instance.Language.Localize ("PE:SWaveAmplitude")} ({Instance.Language.Localize ("PE:Multiplier")})";
             this.GetControl<HeaderedContentControl> ("grpTWaveAmplitude").Header 
@@ -1422,6 +1426,22 @@ namespace IISIM {
                     (double)(this.GetControl<NumericUpDown>("numPAmp_V5")?.Value ?? 1),
                     (double)(this.GetControl<NumericUpDown>("numPAmp_V6")?.Value ?? 1)
                 ],
+                
+                [
+                    (double)(this.GetControl<NumericUpDown>("numP2Amp_I")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numP2Amp_II")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numP2Amp_III")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numP2Amp_aVR")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numP2Amp_aVL")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numP2Amp_aVF")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numP2Amp_V1")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numP2Amp_V2")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numP2Amp_V3")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numP2Amp_V4")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numP2Amp_V5")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numP2Amp_V6")?.Value ?? 1)
+                ],
+                
                 [
                     (double)(this.GetControl<NumericUpDown>("numQAmp_I")?.Value ?? 1),
                     (double)(this.GetControl<NumericUpDown>("numQAmp_II")?.Value ?? 1),
@@ -1436,6 +1456,7 @@ namespace IISIM {
                     (double)(this.GetControl<NumericUpDown>("numQAmp_V5")?.Value ?? 1),
                     (double)(this.GetControl<NumericUpDown>("numQAmp_V6")?.Value ?? 1)
                 ],
+                
                 [
                     (double)(this.GetControl<NumericUpDown>("numRAmp_I")?.Value ?? 1),
                     (double)(this.GetControl<NumericUpDown>("numRAmp_II")?.Value ?? 1),
@@ -1450,6 +1471,22 @@ namespace IISIM {
                     (double)(this.GetControl<NumericUpDown>("numRAmp_V5")?.Value ?? 1),
                     (double)(this.GetControl<NumericUpDown>("numRAmp_V6")?.Value ?? 0)
                 ],
+                
+                [
+                    (double)(this.GetControl<NumericUpDown>("numR2Amp_I")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numR2Amp_II")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numR2Amp_III")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numR2Amp_aVR")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numR2Amp_aVL")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numR2Amp_aVF")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numR2Amp_V1")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numR2Amp_V2")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numR2Amp_V3")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numR2Amp_V4")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numR2Amp_V5")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numR2Amp_V6")?.Value ?? 0)
+                ],
+                
                 [
                     (double)(this.GetControl<NumericUpDown>("numSAmp_I")?.Value ?? 1),
                     (double)(this.GetControl<NumericUpDown>("numSAmp_II")?.Value ?? 1),
@@ -1556,8 +1593,10 @@ namespace IISIM {
                     _applyBuffer.QTcInterval,
                     
                     _applyBuffer.PAmplitude,
+                    _applyBuffer.P2Amplitude,
                     _applyBuffer.QAmplitude,
                     _applyBuffer.RAmplitude,
+                    _applyBuffer.R2Amplitude,
                     _applyBuffer.SAmplitude,
                     _applyBuffer.TAmplitude,
                     
@@ -1688,6 +1727,33 @@ namespace IISIM {
                         this.GetControl<NumericUpDown> ("numPAmp_V6").Value =
                             (decimal)p.PAmplitude [(int)Lead.Values.ECGV6];
                     }
+                    
+                    if (p.P2Amplitude is not null) {
+                        this.GetControl<NumericUpDown> ("numP2Amp_I").Value =
+                            (decimal)p.PAmplitude [(int)Lead.Values.ECGI];
+                        this.GetControl<NumericUpDown> ("numP2Amp_II").Value =
+                            (decimal)p.PAmplitude [(int)Lead.Values.ECGII];
+                        this.GetControl<NumericUpDown> ("numP2Amp_III").Value =
+                            (decimal)p.PAmplitude [(int)Lead.Values.ECGIII];
+                        this.GetControl<NumericUpDown> ("numP2Amp_aVR").Value =
+                            (decimal)p.PAmplitude [(int)Lead.Values.ECGAVR];
+                        this.GetControl<NumericUpDown> ("numP2Amp_aVL").Value =
+                            (decimal)p.PAmplitude [(int)Lead.Values.ECGAVL];
+                        this.GetControl<NumericUpDown> ("numP2Amp_aVF").Value =
+                            (decimal)p.PAmplitude [(int)Lead.Values.ECGAVF];
+                        this.GetControl<NumericUpDown> ("numP2Amp_V1").Value =
+                            (decimal)p.PAmplitude [(int)Lead.Values.ECGV1];
+                        this.GetControl<NumericUpDown> ("numP2Amp_V2").Value =
+                            (decimal)p.PAmplitude [(int)Lead.Values.ECGV2];
+                        this.GetControl<NumericUpDown> ("numP2Amp_V3").Value =
+                            (decimal)p.PAmplitude [(int)Lead.Values.ECGV3];
+                        this.GetControl<NumericUpDown> ("numP2Amp_V4").Value =
+                            (decimal)p.PAmplitude [(int)Lead.Values.ECGV4];
+                        this.GetControl<NumericUpDown> ("numP2Amp_V5").Value =
+                            (decimal)p.PAmplitude [(int)Lead.Values.ECGV5];
+                        this.GetControl<NumericUpDown> ("numP2Amp_V6").Value =
+                            (decimal)p.PAmplitude [(int)Lead.Values.ECGV6];
+                    }
 
                     if (p.QAmplitude is not null) {
                         this.GetControl<NumericUpDown> ("numQAmp_I").Value =
@@ -1769,7 +1835,34 @@ namespace IISIM {
                         this.GetControl<NumericUpDown> ("numSAmp_V6").Value =
                             (decimal)p.SAmplitude [(int)Lead.Values.ECGV6];
                     }
-
+                    
+                    if (p.RAmplitude is not null) {
+                        this.GetControl<NumericUpDown> ("numR2Amp_I").Value =
+                            (decimal)p.RAmplitude [(int)Lead.Values.ECGI];
+                        this.GetControl<NumericUpDown> ("numR2Amp_II").Value =
+                            (decimal)p.RAmplitude [(int)Lead.Values.ECGII];
+                        this.GetControl<NumericUpDown> ("numR2Amp_III").Value =
+                            (decimal)p.RAmplitude [(int)Lead.Values.ECGIII];
+                        this.GetControl<NumericUpDown> ("numR2Amp_aVR").Value =
+                            (decimal)p.RAmplitude [(int)Lead.Values.ECGAVR];
+                        this.GetControl<NumericUpDown> ("numR2Amp_aVL").Value =
+                            (decimal)p.RAmplitude [(int)Lead.Values.ECGAVL];
+                        this.GetControl<NumericUpDown> ("numR2Amp_aVF").Value =
+                            (decimal)p.RAmplitude [(int)Lead.Values.ECGAVF];
+                        this.GetControl<NumericUpDown> ("numR2Amp_V1").Value =
+                            (decimal)p.RAmplitude [(int)Lead.Values.ECGV1];
+                        this.GetControl<NumericUpDown> ("numR2Amp_V2").Value =
+                            (decimal)p.RAmplitude [(int)Lead.Values.ECGV2];
+                        this.GetControl<NumericUpDown> ("numR2Amp_V3").Value =
+                            (decimal)p.RAmplitude [(int)Lead.Values.ECGV3];
+                        this.GetControl<NumericUpDown> ("numR2Amp_V4").Value =
+                            (decimal)p.RAmplitude [(int)Lead.Values.ECGV4];
+                        this.GetControl<NumericUpDown> ("numR2Amp_V5").Value =
+                            (decimal)p.RAmplitude [(int)Lead.Values.ECGV5];
+                        this.GetControl<NumericUpDown> ("numR2Amp_V6").Value =
+                            (decimal)p.RAmplitude [(int)Lead.Values.ECGV6];
+                    }
+                    
                     if (p.TAmplitude is not null) {
                         this.GetControl<NumericUpDown> ("numTAmp_I").Value =
                             (decimal)p.TAmplitude [(int)Lead.Values.ECGI];
