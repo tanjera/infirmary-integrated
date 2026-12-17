@@ -93,6 +93,7 @@ namespace IISE.Windows {
             PropertyCheck pchkPulsusParadoxus = this.GetControl<PropertyCheck> ("pchkPulsusParadoxus");
             PropertyCheck pchkPulsusAlternans = this.GetControl<PropertyCheck> ("pchkPulsusAlternans");
             PropertyCheck pchkElectricalAlternans = this.GetControl<PropertyCheck> ("pchkElectricalAlternans");
+            PropertyCheck pchkBifidPWave = this.GetControl<PropertyCheck> ("pchkBifidPWave");
 
             PropertyDouble pdblT = this.GetControl<PropertyDouble> ("pdblT");
             PropertyDouble pdblCO = this.GetControl<PropertyDouble> ("pdblCO");
@@ -102,9 +103,11 @@ namespace IISE.Windows {
             PropertyDouble pdblExpiratoryRatio = this.GetControl<PropertyDouble> ("pdblExpiratoryRatio");
 
             PropertyECGAmplitude pecgPAmplitude = this.GetControl<PropertyECGAmplitude> ("pecgPAmplitude");
+            PropertyECGAmplitude pecgP2Amplitude = this.GetControl<PropertyECGAmplitude> ("pecgP2Amplitude");
             PropertyECGAmplitude pecgQAmplitude = this.GetControl<PropertyECGAmplitude> ("pecgQAmplitude");
             PropertyECGAmplitude pecgRAmplitude = this.GetControl<PropertyECGAmplitude> ("pecgRAmplitude");
             PropertyECGAmplitude pecgSAmplitude = this.GetControl<PropertyECGAmplitude> ("pecgSAmplitude");
+            PropertyECGAmplitude pecgR2Amplitude = this.GetControl<PropertyECGAmplitude> ("pecgR2Amplitude");
             PropertyECGAmplitude pecgTAmplitude = this.GetControl<PropertyECGAmplitude> ("pecgTAmplitude");
             
             PropertyECGSegment pecgSTSegment = this.GetControl<PropertyECGSegment> ("pecgSTSegment");
@@ -139,6 +142,7 @@ namespace IISE.Windows {
             pchkPulsusParadoxus.Init (PropertyCheck.Keys.PulsusParadoxus);
             pchkPulsusAlternans.Init (PropertyCheck.Keys.PulsusAlternans);
             pchkElectricalAlternans.Init (PropertyCheck.Keys.ElectricalAlternans);
+            pchkBifidPWave.Init (PropertyCheck.Keys.BifidPWave);
 
             pdblT.Init (PropertyDouble.Keys.T, 0.2, 0, 100);
             pdblCO.Init (PropertyDouble.Keys.CO, 0.1, 0, 20);
@@ -148,9 +152,11 @@ namespace IISE.Windows {
             pdblExpiratoryRatio.Init (PropertyDouble.Keys.RRExpiratoryRatio, 0.1, 0.1, 10);
 
             pecgPAmplitude.Init (PropertyECGAmplitude.Keys.PAmplitude);
+            pecgP2Amplitude.Init (PropertyECGAmplitude.Keys.P2Amplitude);
             pecgQAmplitude.Init (PropertyECGAmplitude.Keys.QAmplitude);
             pecgRAmplitude.Init (PropertyECGAmplitude.Keys.RAmplitude);
             pecgSAmplitude.Init (PropertyECGAmplitude.Keys.SAmplitude);
+            pecgR2Amplitude.Init (PropertyECGAmplitude.Keys.R2Amplitude);
             pecgTAmplitude.Init (PropertyECGAmplitude.Keys.TAmplitude);
             
             pecgSTSegment.Init (PropertyECGSegment.Keys.STElevation);
@@ -189,6 +195,7 @@ namespace IISE.Windows {
             pchkPulsusParadoxus.PropertyChanged += UpdatePhysiology;
             pchkPulsusAlternans.PropertyChanged += UpdatePhysiology;
             pchkElectricalAlternans.PropertyChanged += UpdatePhysiology;
+            pchkBifidPWave.PropertyChanged += UpdatePhysiology;
 
             pdblT.PropertyChanged += UpdatePhysiology;
             pdblCO.PropertyChanged += UpdatePhysiology;
@@ -198,9 +205,11 @@ namespace IISE.Windows {
             pdblExpiratoryRatio.PropertyChanged += UpdatePhysiology;
             
             pecgPAmplitude.PropertyChanged += UpdatePhysiology;
+            pecgP2Amplitude.PropertyChanged += UpdatePhysiology;
             pecgQAmplitude.PropertyChanged += UpdatePhysiology;
             pecgRAmplitude.PropertyChanged += UpdatePhysiology;
             pecgSAmplitude.PropertyChanged += UpdatePhysiology;
+            pecgR2Amplitude.PropertyChanged += UpdatePhysiology;
             pecgTAmplitude.PropertyChanged += UpdatePhysiology;
             
             pecgSTSegment.PropertyChanged += UpdatePhysiology;
@@ -329,6 +338,7 @@ namespace IISE.Windows {
                     case PropertyCheck.Keys.PulsusParadoxus: Physiology.PulsusParadoxus = e.Value; break;
                     case PropertyCheck.Keys.PulsusAlternans: Physiology.PulsusAlternans = e.Value; break;
                     case PropertyCheck.Keys.ElectricalAlternans: Physiology.ElectricalAlternans = e.Value; break;
+                    case PropertyCheck.Keys.BifidPWave: Physiology.BifidPWave = e.Value; break;
                     case PropertyCheck.Keys.MechanicallyVentilated: Physiology.MechanicallyVentilated = e.Value; break;
                 }
             }
@@ -338,13 +348,13 @@ namespace IISE.Windows {
             if (Physiology != null) {
                 switch (e.Key) {
                     default: break;
-                    case PropertyECGAmplitude.Keys.PAmplitude: Physiology.PAmplitude = e.Values ?? new double [] { 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d }; break;
-                    case PropertyECGAmplitude.Keys.P2Amplitude: Physiology.P2Amplitude = e.Values ?? new double [] { 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d }; break;
-                    case PropertyECGAmplitude.Keys.QAmplitude: Physiology.QAmplitude = e.Values ?? new double [] { 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d }; break;
-                    case PropertyECGAmplitude.Keys.RAmplitude: Physiology.RAmplitude = e.Values ?? new double [] { 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d }; break;
-                    case PropertyECGAmplitude.Keys.SAmplitude: Physiology.SAmplitude = e.Values ?? new double [] { 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d }; break;
-                    case PropertyECGAmplitude.Keys.R2Amplitude: Physiology.R2Amplitude = e.Values ?? new double [] { 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d }; break;
-                    case PropertyECGAmplitude.Keys.TAmplitude: Physiology.TAmplitude = e.Values ?? new double [] { 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d }; break;
+                    case PropertyECGAmplitude.Keys.PAmplitude: Physiology.PAmplitude = e.Values ?? new double [] { 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d }; break;
+                    case PropertyECGAmplitude.Keys.P2Amplitude: Physiology.P2Amplitude = e.Values ?? new double [] { 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d }; break;
+                    case PropertyECGAmplitude.Keys.QAmplitude: Physiology.QAmplitude = e.Values ?? new double [] { 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d }; break;
+                    case PropertyECGAmplitude.Keys.RAmplitude: Physiology.RAmplitude = e.Values ?? new double [] { 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d }; break;
+                    case PropertyECGAmplitude.Keys.SAmplitude: Physiology.SAmplitude = e.Values ?? new double [] { 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d }; break;
+                    case PropertyECGAmplitude.Keys.R2Amplitude: Physiology.R2Amplitude = e.Values ?? new double [] { 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d }; break;
+                    case PropertyECGAmplitude.Keys.TAmplitude: Physiology.TAmplitude = e.Values ?? new double [] { 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d, 1d }; break;
                 }
             }
         }
@@ -423,7 +433,8 @@ namespace IISE.Windows {
             PropertyCheck pchkPulsusParadoxus = this.GetControl<PropertyCheck> ("pchkPulsusParadoxus");
             PropertyCheck pchkPulsusAlternans = this.GetControl<PropertyCheck> ("pchkPulsusAlternans");
             PropertyCheck pchkElectricalAlternans = this.GetControl<PropertyCheck> ("pchkElectricalAlternans");
-
+            PropertyCheck pchkBifidPWave = this.GetControl<PropertyCheck> ("pchkBifidPWave");
+            
             PropertyDouble pdblT = this.GetControl<PropertyDouble> ("pdblT");
             PropertyDouble pdblCO = this.GetControl<PropertyDouble> ("pdblCO");
             PropertyDouble pdblQRSInterval = this.GetControl<PropertyDouble> ("pdblQRSInterval");
@@ -477,6 +488,7 @@ namespace IISE.Windows {
             pchkPulsusParadoxus.IsEnabled = (Physiology != null);
             pchkPulsusAlternans.IsEnabled = (Physiology != null);
             pchkElectricalAlternans.IsEnabled = (Physiology != null);
+            pchkBifidPWave.IsEnabled = (Physiology != null);
 
             pdblT.IsEnabled = (Physiology != null);
             pdblCO.IsEnabled = (Physiology != null);
@@ -526,6 +538,7 @@ namespace IISE.Windows {
                 await pchkPulsusParadoxus.Set (Physiology.PulsusParadoxus);
                 await pchkPulsusAlternans.Set (Physiology.PulsusAlternans);
                 await pchkElectricalAlternans.Set (Physiology.ElectricalAlternans);
+                await pchkBifidPWave.Set (Physiology.BifidPWave);
 
                 await pdblT.Set (Physiology.VitalSignsSettings.T);
                 await pdblCO.Set (Physiology.VitalSignsSettings.CO);

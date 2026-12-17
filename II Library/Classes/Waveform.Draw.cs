@@ -272,22 +272,61 @@ namespace II.Waveform {
             if (p is null || l is null)
                 return new ();
 
+            bool isQRSFlipped = Draw.BaseLeadAxisFlipped (l, p.CardiacAxis);
             double amplitudeAlternans = GetAmplitude_ElectricalAlternans (p);
 
             List<PointD> thisBeat = new ();
-            // Note: Wave amplitude coefficient is utilized in the individual wave function (e.g. ECG_P())
-            thisBeat = Plotting.Concatenate (thisBeat, ECG_Q (p, l, p.QRSInterval / 4, 
-                -0.05d * amplitudeAlternans, Plotting.Last (thisBeat)));
-            thisBeat = Plotting.Concatenate (thisBeat, ECG_R (p, l, p.QRSInterval / 4, 
-                0.9d * amplitudeAlternans, Plotting.Last (thisBeat)));
-            thisBeat = Plotting.Concatenate (thisBeat, ECG_S (p, l, p.QRSInterval / 4, 
-                -0.3d * amplitudeAlternans, Plotting.Last (thisBeat)));
+            
+            // Q || R
+            thisBeat = Plotting.Concatenate (thisBeat,
+                Plotting.Line (ResolutionTime, 
+                    p.QRSInterval / 4, 
+                    -0.05d * amplitudeAlternans 
+                           // Use original (intended) lead for calculating BaseLeadCoefficient
+                           * BaseLeadCoeff [(int)l.Value, (int)WavePart.Q] 
+                           * AxisLeadCoeff [(int)p.CardiacAxis.Value, (int)l.Value, 
+                               !isQRSFlipped ? (int)AxisPart.Q : (int)AxisPart.R]
+                           * (!isQRSFlipped ? p.QAmplitude?[(int)l.Value] ?? 1d : p.RAmplitude?[(int)l.Value] ?? 1d),
+                    Plotting.Last (thisBeat)));
+            
+            // R || S
+            thisBeat = Plotting.Concatenate (thisBeat,
+                Plotting.Line (ResolutionTime, 
+                    p.QRSInterval / 4, 
+                    0.9d * amplitudeAlternans  
+                         // Use original (intended) lead for calculating BaseLeadCoefficient
+                           * BaseLeadCoeff [(int)l.Value, (int)WavePart.R]
+                           * AxisLeadCoeff [(int)p.CardiacAxis.Value, (int)l.Value, 
+                               !isQRSFlipped ? (int)AxisPart.R : (int)AxisPart.S]
+                           * (!isQRSFlipped ? p.RAmplitude?[(int)l.Value] ?? 1d : p.SAmplitude?[(int)l.Value] ?? 1d),
+                    Plotting.Last (thisBeat)));
+            
+            
+            // S || R`
+            thisBeat = Plotting.Concatenate (thisBeat,
+                Plotting.Line (ResolutionTime, 
+                    p.QRSInterval / 4, 
+                    -0.3d * amplitudeAlternans  
+                          // Use original (intended) lead for calculating BaseLeadCoefficient
+                         * BaseLeadCoeff [(int)l.Value, (int)WavePart.S]
+                         * AxisLeadCoeff [(int)p.CardiacAxis.Value, (int)l.Value, 
+                             !isQRSFlipped ? (int)AxisPart.S : (int)AxisPart.R]
+                         * (!isQRSFlipped ? p.SAmplitude?[(int)l.Value] ?? 1d : p.R2Amplitude?[(int)l.Value] ?? 1d),
+                    Plotting.Last (thisBeat)));
+
+            
+            // J point
             thisBeat = Plotting.Concatenate (thisBeat, ECG_J (p, l, p.QRSInterval / 4, 
-                -0.1d * amplitudeAlternans, Plotting.Last (thisBeat)));
+                -0.05d * amplitudeAlternans, Plotting.Last (thisBeat)));
+            
+            // ST segment
             thisBeat = Plotting.Concatenate (thisBeat, ECG_ST (p, l, p.GetSTSegment, 
                 0d, Plotting.Last (thisBeat)));
+            
+            // T
             thisBeat = Plotting.Concatenate (thisBeat, ECG_T (p, l, p.GetTInterval, 
                 0.2d, 0d, Plotting.Last (thisBeat)));
+            
             return thisBeat;
         }
 
@@ -295,20 +334,56 @@ namespace II.Waveform {
             if (p is null || l is null)
                 return new ();
 
+            bool isQRSFlipped = Draw.BaseLeadAxisFlipped (l, p.CardiacAxis);
             double amplitudeAlternans = GetAmplitude_ElectricalAlternans (p);
 
             List<PointD> thisBeat = new ();
-            // Note: Wave amplitude coefficient is utilized in the individual wave function (e.g. ECG_P())
-            thisBeat = Plotting.Concatenate (thisBeat, ECG_Q (p, l, p.QRSInterval / 6, 
-                0.1d * amplitudeAlternans, Plotting.Last (thisBeat)));
-            thisBeat = Plotting.Concatenate (thisBeat, ECG_R (p, l, p.QRSInterval / 3, 
-                -0.9d * amplitudeAlternans, Plotting.Last (thisBeat)));
-            thisBeat = Plotting.Concatenate (thisBeat, ECG_S (p, l, p.QRSInterval / 6, 
-                0.3d * amplitudeAlternans, Plotting.Last (thisBeat)));
+            
+            // R || Q -- no initial Q on !isFlipped
+            thisBeat = Plotting.Concatenate (thisBeat,
+                Plotting.Line (ResolutionTime, 
+                    p.QRSInterval / 6, 
+                    0.1d * amplitudeAlternans  
+                         // Use original (intended) lead for calculating BaseLeadCoefficient
+                         * BaseLeadCoeff [(int)l.Value, (int)WavePart.R]
+                         * AxisLeadCoeff [(int)p.CardiacAxis.Value, (int)l.Value, 
+                             !isQRSFlipped ? (int)AxisPart.R : (int)AxisPart.Q]
+                         * (!isQRSFlipped ? p.RAmplitude?[(int)l.Value] ?? 1d : p.QAmplitude?[(int)l.Value] ?? 1d),
+                    Plotting.Last (thisBeat)));
+            
+            // S || R
+            thisBeat = Plotting.Concatenate (thisBeat,
+                Plotting.Line (ResolutionTime, 
+                    p.QRSInterval / 3, 
+                    -0.9d * amplitudeAlternans  
+                          // Use original (intended) lead for calculating BaseLeadCoefficient
+                         * BaseLeadCoeff [(int)l.Value, (int)WavePart.S]
+                         * AxisLeadCoeff [(int)p.CardiacAxis.Value, (int)l.Value, 
+                             !isQRSFlipped ? (int)AxisPart.S : (int)AxisPart.R]
+                         * (!isQRSFlipped ? p.SAmplitude?[(int)l.Value] ?? 1d : p.RAmplitude?[(int)l.Value] ?? 1d),
+                    Plotting.Last (thisBeat)));
+            
+            // R` || S
+            thisBeat = Plotting.Concatenate (thisBeat,
+                Plotting.Line (ResolutionTime, 
+                    p.QRSInterval / 6, 
+                    0.3d * amplitudeAlternans  
+                         // Use original (intended) lead for calculating BaseLeadCoefficient
+                          * BaseLeadCoeff [(int)l.Value, (int)WavePart.R]
+                          * AxisLeadCoeff [(int)p.CardiacAxis.Value, (int)l.Value, 
+                              !isQRSFlipped ? (int)AxisPart.R : (int)AxisPart.S]
+                          * (!isQRSFlipped ? p.R2Amplitude?[(int)l.Value] ?? 1d : p.SAmplitude?[(int)l.Value] ?? 1d),
+                    Plotting.Last (thisBeat)));
+            
+            // J Point
             thisBeat = Plotting.Concatenate (thisBeat, ECG_J (p, l, p.QRSInterval / 3, 
                 0.1d * amplitudeAlternans, Plotting.Last (thisBeat)));
+            
+            // ST segment
             thisBeat = Plotting.Concatenate (thisBeat, ECG_ST (p, l, p.GetSTSegment, 
                 0d, Plotting.Last (thisBeat)));
+            
+            // T
             thisBeat = Plotting.Concatenate (thisBeat, ECG_T (p, l, p.GetTInterval, 
                 0.1d, 0d, Plotting.Last (thisBeat)));
             return thisBeat;
@@ -318,20 +393,47 @@ namespace II.Waveform {
             if (p is null || l is null)
                 return new ();
 
+            bool isQRSFlipped = Draw.BaseLeadAxisFlipped (l, p.CardiacAxis);
             double amplitudeAlternans = GetAmplitude_ElectricalAlternans (p);
 
             List<PointD> thisBeat = new ();
-            // Note: Wave amplitude coefficient is utilized in the individual wave function (e.g. ECG_P())
-            thisBeat = Plotting.Concatenate (thisBeat, ECG_Q (p, l, p.QRSInterval / 3, 
-                -0.8d * amplitudeAlternans, Plotting.Last (thisBeat)));
-            thisBeat = Plotting.Concatenate (thisBeat, ECG_R (p, l, p.QRSInterval / 6, 
-                -0.2d * amplitudeAlternans, Plotting.Last (thisBeat)));
+            
+            // Q || R
+            thisBeat = Plotting.Concatenate (thisBeat,
+                Plotting.Line (ResolutionTime, 
+                    p.QRSInterval / 3, 
+                    -0.8d * amplitudeAlternans  
+                          // Use original (intended) lead for calculating BaseLeadCoefficient
+                         * BaseLeadCoeff [(int)l.Value, (int)WavePart.Q]
+                         * AxisLeadCoeff [(int)p.CardiacAxis.Value, (int)l.Value, 
+                             !isQRSFlipped ? (int)AxisPart.Q : (int)AxisPart.R]
+                         * (!isQRSFlipped ? p.QAmplitude?[(int)l.Value] ?? 1d : p.RAmplitude?[(int)l.Value] ?? 1d),
+                    Plotting.Last (thisBeat)));
+            
+            // R || S
+            thisBeat = Plotting.Concatenate (thisBeat,
+                Plotting.Line (ResolutionTime, 
+                    p.QRSInterval / 6, 
+                    0.2d * amplitudeAlternans  
+                         // Use original (intended) lead for calculating BaseLeadCoefficient
+                          * BaseLeadCoeff [(int)l.Value, (int)WavePart.R]
+                          * AxisLeadCoeff [(int)p.CardiacAxis.Value, (int)l.Value, 
+                              !isQRSFlipped ? (int)AxisPart.R : (int)AxisPart.S]
+                          * (!isQRSFlipped ? p.RAmplitude?[(int)l.Value] ?? 1d : p.SAmplitude?[(int)l.Value] ?? 1d),
+                    Plotting.Last (thisBeat)));
+            
+            // J point
             thisBeat = Plotting.Concatenate (thisBeat, ECG_J (p, l, p.QRSInterval / 6, 
                 0.1d * amplitudeAlternans, Plotting.Last (thisBeat)));
+            
+            // ST segment
             thisBeat = Plotting.Concatenate (thisBeat, ECG_ST (p, l, p.GetSTSegment, 
                 0d, Plotting.Last (thisBeat)));
+            
+            // T
             thisBeat = Plotting.Concatenate (thisBeat, ECG_T (p, l, p.GetTInterval, 
                 -0.1d, 0d, Plotting.Last (thisBeat)));
+            
             return thisBeat;
         }
 
@@ -339,20 +441,47 @@ namespace II.Waveform {
             if (p is null || l is null)
                 return new ();
 
+            bool isQRSFlipped = Draw.BaseLeadAxisFlipped (l, p.CardiacAxis);
             double amplitudeAlternans = GetAmplitude_ElectricalAlternans (p);
 
             List<PointD> thisBeat = new ();
-            // Note: Wave amplitude coefficient is utilized in the individual wave function (e.g. ECG_P())
-            thisBeat = Plotting.Concatenate (thisBeat, ECG_Q (p, l, p.QRSInterval / 3, 
-                0.1d * amplitudeAlternans, Plotting.Last (thisBeat)));
-            thisBeat = Plotting.Concatenate (thisBeat, ECG_R (p, l, p.QRSInterval / 6, 
-                -0.7d * amplitudeAlternans, Plotting.Last (thisBeat)));
+            
+            // R || Q -- no initial Q on !isFlipped
+            thisBeat = Plotting.Concatenate (thisBeat,
+                Plotting.Line (ResolutionTime, 
+                    p.QRSInterval / 3, 
+                    0.1d * amplitudeAlternans  
+                         // Use original (intended) lead for calculating BaseLeadCoefficient
+                          * BaseLeadCoeff [(int)l.Value, (int)WavePart.R]
+                          * AxisLeadCoeff [(int)p.CardiacAxis.Value, (int)l.Value, 
+                              !isQRSFlipped ? (int)AxisPart.R : (int)AxisPart.Q]
+                          * (!isQRSFlipped ? p.RAmplitude?[(int)l.Value] ?? 1d : p.QAmplitude?[(int)l.Value] ?? 1d),
+                    Plotting.Last (thisBeat)));
+            
+            // S || R
+            thisBeat = Plotting.Concatenate (thisBeat,
+                Plotting.Line (ResolutionTime, 
+                    p.QRSInterval / 6, 
+                    -0.7d * amplitudeAlternans  
+                          // Use original (intended) lead for calculating BaseLeadCoefficient
+                         * BaseLeadCoeff [(int)l.Value, (int)WavePart.S]
+                         * AxisLeadCoeff [(int)p.CardiacAxis.Value, (int)l.Value, 
+                             !isQRSFlipped ? (int)AxisPart.S : (int)AxisPart.R]
+                         * (!isQRSFlipped ? p.SAmplitude?[(int)l.Value] ?? 1d : p.RAmplitude?[(int)l.Value] ?? 1d),
+                    Plotting.Last (thisBeat)));
+            
+            // J point
             thisBeat = Plotting.Concatenate (thisBeat, ECG_J (p, l, p.QRSInterval / 6, 
                 -0.6d * amplitudeAlternans, Plotting.Last (thisBeat)));
+            
+            // ST segment
             thisBeat = Plotting.Concatenate (thisBeat, ECG_ST (p, l, p.GetSTSegment, 
                 0.1d, Plotting.Last (thisBeat)));
+            
+            // T
             thisBeat = Plotting.Concatenate (thisBeat, ECG_T (p, l, p.GetTInterval, 
                 0.3d, 0d, Plotting.Last (thisBeat)));
+            
             return thisBeat;
         }
 
@@ -360,28 +489,83 @@ namespace II.Waveform {
             if (p is null || l is null)
                 return new ();
 
+            bool isQRSFlipped = Draw.BaseLeadAxisFlipped (l, p.CardiacAxis);
             double amplitudeAlternans = GetAmplitude_ElectricalAlternans (p);
 
             List<PointD> thisBeat = new ();
-            // Note: Wave amplitude coefficient is utilized in the individual wave function (e.g. ECG_P())
-            thisBeat = Plotting.Concatenate (thisBeat, ECG_Q (p, l, p.QRSInterval / 6, 
-                -0.1d * amplitudeAlternans, Plotting.Last (thisBeat)));
-            thisBeat = Plotting.Concatenate (thisBeat, ECG_R (p, l, p.QRSInterval / 6, 
-                0.9d * amplitudeAlternans, Plotting.Last (thisBeat)));
+            
+            // Q || R
+            thisBeat = Plotting.Concatenate (thisBeat,
+                Plotting.Line (ResolutionTime, 
+                    p.QRSInterval / 6, 
+                    -0.1d * amplitudeAlternans  
+                          // Use original (intended) lead for calculating BaseLeadCoefficient
+                         * BaseLeadCoeff [(int)l.Value, (int)WavePart.Q]
+                         * AxisLeadCoeff [(int)p.CardiacAxis.Value, (int)l.Value, 
+                             !isQRSFlipped ? (int)AxisPart.Q : (int)AxisPart.R]
+                         * (!isQRSFlipped ? p.QAmplitude?[(int)l.Value] ?? 1d : p.RAmplitude?[(int)l.Value] ?? 1d),
+                    Plotting.Last (thisBeat)));
+            
+            // R || S
+            thisBeat = Plotting.Concatenate (thisBeat,
+                Plotting.Line (ResolutionTime, 
+                    p.QRSInterval / 6, 
+                    0.9d * amplitudeAlternans  
+                         // Use original (intended) lead for calculating BaseLeadCoefficient
+                         * BaseLeadCoeff [(int)l.Value, (int)WavePart.R]
+                         * AxisLeadCoeff [(int)p.CardiacAxis.Value, (int)l.Value, 
+                             !isQRSFlipped ? (int)AxisPart.R : (int)AxisPart.S]
+                         * (!isQRSFlipped ? p.RAmplitude?[(int)l.Value] ?? 1d : p.SAmplitude?[(int)l.Value] ?? 1d),
+                    Plotting.Last (thisBeat)));
 
-            thisBeat = Plotting.Concatenate (thisBeat, ECG_Q (p, l, p.QRSInterval / 6, 
-                0.3d * amplitudeAlternans, Plotting.Last (thisBeat)));
-            thisBeat = Plotting.Concatenate (thisBeat, ECG_R (p, l, p.QRSInterval / 6, 
-                0.7d * amplitudeAlternans, Plotting.Last (thisBeat)));
+            // S || R`
+            thisBeat = Plotting.Concatenate (thisBeat,
+                Plotting.Line (ResolutionTime, 
+                    p.QRSInterval / 6, 
+                    0.3d * amplitudeAlternans  
+                         // Use original (intended) lead for calculating BaseLeadCoefficient
+                         * BaseLeadCoeff [(int)l.Value, (int)WavePart.S]
+                         * AxisLeadCoeff [(int)p.CardiacAxis.Value, (int)l.Value, 
+                             !isQRSFlipped ? (int)AxisPart.S : (int)AxisPart.R]
+                         * (!isQRSFlipped ? p.SAmplitude?[(int)l.Value] ?? 1d : p.R2Amplitude?[(int)l.Value] ?? 1d),
+                    Plotting.Last (thisBeat)));
+            
+            // R` || S`
+            thisBeat = Plotting.Concatenate (thisBeat,
+                Plotting.Line (ResolutionTime, 
+                    p.QRSInterval / 6, 
+                    0.7d * amplitudeAlternans  
+                         // Use original (intended) lead for calculating BaseLeadCoefficient
+                         * BaseLeadCoeff [(int)l.Value, (int)WavePart.R]
+                         * AxisLeadCoeff [(int)p.CardiacAxis.Value, (int)l.Value, 
+                             !isQRSFlipped ? (int)AxisPart.R : (int)AxisPart.S]
+                         * (!isQRSFlipped ? p.R2Amplitude?[(int)l.Value] ?? 1d : p.SAmplitude?[(int)l.Value] ?? 1d),
+                    Plotting.Last (thisBeat)));
 
-            thisBeat = Plotting.Concatenate (thisBeat, ECG_S (p, l, p.QRSInterval / 6, 
-                -0.3d * amplitudeAlternans, Plotting.Last (thisBeat)));
+            // S` || R3?
+            thisBeat = Plotting.Concatenate (thisBeat,
+                Plotting.Line (ResolutionTime, 
+                    p.QRSInterval / 6, 
+                    -0.3d * amplitudeAlternans  
+                          // Use original (intended) lead for calculating BaseLeadCoefficient
+                         * BaseLeadCoeff [(int)l.Value, (int)WavePart.S]
+                         * AxisLeadCoeff [(int)p.CardiacAxis.Value, (int)l.Value, 
+                             !isQRSFlipped ? (int)AxisPart.S : (int)AxisPart.R]
+                         * (!isQRSFlipped ? p.SAmplitude?[(int)l.Value] ?? 1d : p.R2Amplitude?[(int)l.Value] ?? 1d),
+                    Plotting.Last (thisBeat)));
+            
+            // J point
             thisBeat = Plotting.Concatenate (thisBeat, ECG_J (p, l, p.QRSInterval / 6, 
                 -0.1d, Plotting.Last (thisBeat)));
+            
+            // ST segment
             thisBeat = Plotting.Concatenate (thisBeat, ECG_ST (p, l, p.GetSTSegment, 
                 0d, Plotting.Last (thisBeat)));
+            
+            // T
             thisBeat = Plotting.Concatenate (thisBeat, ECG_T (p, l, p.GetTInterval, 
                 0.1d, 0d, Plotting.Last (thisBeat)));
+            
             return thisBeat;
         }
 
@@ -389,22 +573,58 @@ namespace II.Waveform {
             if (p is null || l is null)
                 return new ();
 
+            bool isQRSFlipped = Draw.BaseLeadAxisFlipped (l, p.CardiacAxis);
             double amplitudeAlternans = GetAmplitude_ElectricalAlternans (p);
 
             List<PointD> thisBeat = new ();
-            // Note: Wave amplitude coefficient is utilized in the individual wave function (e.g. ECG_P())
-            thisBeat = Plotting.Concatenate (thisBeat, ECG_Q (p, l, p.QRSInterval / 4, 
-                -0.1d * amplitudeAlternans, Plotting.Last (thisBeat)));
-            thisBeat = Plotting.Concatenate (thisBeat, ECG_R (p, l, p.QRSInterval / 4, 
-                0.9d * amplitudeAlternans, Plotting.Last (thisBeat)));
-            thisBeat = Plotting.Concatenate (thisBeat, ECG_S (p, l, p.QRSInterval / 4, 
-                -0.3d * amplitudeAlternans, Plotting.Last (thisBeat)));
+            
+            // Q || R
+            thisBeat = Plotting.Concatenate (thisBeat,
+                Plotting.Line (ResolutionTime, 
+                    p.QRSInterval / 4, 
+                    -0.1d * amplitudeAlternans  
+                          // Use original (intended) lead for calculating BaseLeadCoefficient
+                         * BaseLeadCoeff [(int)l.Value, (int)WavePart.Q]
+                         * AxisLeadCoeff [(int)p.CardiacAxis.Value, (int)l.Value, 
+                             !isQRSFlipped ? (int)AxisPart.Q : (int)AxisPart.R]
+                         * (!isQRSFlipped ? p.QAmplitude?[(int)l.Value] ?? 1d : p.RAmplitude?[(int)l.Value] ?? 1d),
+                    Plotting.Last (thisBeat)));
+            
+            // R || S
+            thisBeat = Plotting.Concatenate (thisBeat,
+                Plotting.Line (ResolutionTime, 
+                    p.QRSInterval / 4, 
+                    0.9d * amplitudeAlternans 
+                         * BaseLeadCoeff [(int)l.Value, (int)WavePart.R]
+                         * AxisLeadCoeff [(int)p.CardiacAxis.Value, (int)l.Value, 
+                             !isQRSFlipped ? (int)AxisPart.R : (int)AxisPart.S]
+                         * (!isQRSFlipped ? p.RAmplitude?[(int)l.Value] ?? 1d : p.SAmplitude?[(int)l.Value] ?? 1d),
+                    Plotting.Last (thisBeat)));
+            
+            // S || R`
+            thisBeat = Plotting.Concatenate (thisBeat,
+                Plotting.Line (ResolutionTime, 
+                    p.QRSInterval / 4, 
+                    -0.3d * amplitudeAlternans  
+                          // Use original (intended) lead for calculating BaseLeadCoefficient
+                         * BaseLeadCoeff [(int)l.Value, (int)WavePart.S]
+                         * AxisLeadCoeff [(int)p.CardiacAxis.Value, (int)l.Value, 
+                             !isQRSFlipped ? (int)AxisPart.S : (int)AxisPart.R]
+                         * (!isQRSFlipped ? p.SAmplitude?[(int)l.Value] ?? 1d : p.R2Amplitude?[(int)l.Value] ?? 1d),
+                    Plotting.Last (thisBeat)));
+            
+            // J point
             thisBeat = Plotting.Concatenate (thisBeat, ECG_J (p, l, p.QRSInterval / 4, 
                 -0.1d * amplitudeAlternans, Plotting.Last (thisBeat)));
+            
+            // ST segment
             thisBeat = Plotting.Concatenate (thisBeat, ECG_ST (p, l, p.GetSTSegment, 
                 -0.06d, Plotting.Last (thisBeat)));
+            
+            // T
             thisBeat = Plotting.Concatenate (thisBeat, ECG_T (p, l, p.GetTInterval, 
                 0.15d, 0d, Plotting.Last (thisBeat)));
+            
             return thisBeat;
         }
 
@@ -492,41 +712,29 @@ namespace II.Waveform {
             // Process a bifid P wave... some leads may have a single-presenting P wave, some may be notched,
             // and some may be on opposite sides of the isoelectric line. 
 
-            if ((p.PAmplitude? [(int)l.Value] ?? 1d) - (p.P2Amplitude? [(int)l.Value] ?? 1d) < 0.01) {
+            if (!p.BifidPWave && (p.PAmplitude? [(int)l.Value] ?? 1d) - (p.P2Amplitude? [(int)l.Value] ?? 1d) < 0.01) {
                 // Peak() looks more natural; use if it PAmp ~== P2Amp
                 return Plotting.Peak (ResolutionTime, len, 
                     mV * BaseLeadCoeff [(int)l.Value, (int)WavePart.P] * (p.PAmplitude?[(int)l.Value] ?? 1d),
                     mVEnd, s);    
             } else {
                 // BifidPeak() works well but is wider-appearing (has "shoulders) compared to Peak()
+                double mV1 = mV * BaseLeadCoeff [(int)l.Value, (int)WavePart.P] * (p.PAmplitude? [(int)l.Value] ?? 1d);
+                double mV2 = mV * BaseLeadCoeff [(int)l.Value, (int)WavePart.P] * (p.P2Amplitude? [(int)l.Value] ?? 1d);
+                double mVNotch = (mV1 + mV2) / (p.BifidPWave ? 3 : 2);
+                
                 return Plotting.BifidPeak (ResolutionTime, len,
-                    mV * BaseLeadCoeff [(int)l.Value, (int)WavePart.P] * (p.PAmplitude? [(int)l.Value] ?? 1d),
-                    mV * BaseLeadCoeff [(int)l.Value, (int)WavePart.P] * (p.P2Amplitude? [(int)l.Value] ?? 1d),
-                    mVEnd, s);
+                    mV1, mV2, mVNotch, mVEnd, s);
             }
         }
-
-        private static List<PointD> ECG_Q (Physiology p, Lead l, double len, double mV, PointD s) {
-            return Plotting.Line (ResolutionTime, len, 
-                mV * BaseLeadCoeff [(int)l.Value, (int)WavePart.Q]
-                * AxisLeadCoeff [(int)p.CardiacAxis.Value, (int)l.Value, (int)AxisPart.Q]
-                * (p.QAmplitude?[(int)l.Value] ?? 1d),
-                s);
-        }
-
-        private static List<PointD> ECG_R (Physiology p, Lead l, double len, double mV, PointD s) {
-            return Plotting.Line (ResolutionTime, len, mV * BaseLeadCoeff [(int)l.Value, (int)WavePart.R]
-                * AxisLeadCoeff [(int)p.CardiacAxis.Value, (int)l.Value, (int)AxisPart.R]
-                * (p.RAmplitude?[(int)l.Value] ?? 1d), 
-                s);
-        }
-
-        private static List<PointD> ECG_S (Physiology p, Lead l, double len, double mV, PointD s) {
-            return Plotting.Line (ResolutionTime, len, mV * BaseLeadCoeff [(int)l.Value, (int)WavePart.S]
-                * AxisLeadCoeff [(int)p.CardiacAxis.Value, (int)l.Value, (int)AxisPart.S]
-                * (p.SAmplitude?[(int)l.Value] ?? 1d), 
-                s);
-        }
+        
+        /* Cannot factor Q/R/S amplitudes in individual wave functions (e.g. ECG_Q()) because 
+         * leads may flipped to transform to different leads! This transformation may cause
+         * a wave to be opposite the isoelectric line, redefining its name per the user's expectations!
+         * E.g. a Q wave that is flipped is now an R wave! And RAmplitude should apply.
+         * *** Do not implement QRS Amplitudes in the QRS draw functions! ***
+         */
+            
 
         private static List<PointD> ECG_J (Physiology p, Lead l, double len, double mV, PointD s) {
             return Plotting.Line (ResolutionTime, len, 
@@ -574,10 +782,15 @@ namespace II.Waveform {
             { -0.1d,    1d,       -9.0d,  -0.1d,  0d,     0d,     0.8d,       0d }      // V6
         };
 
-        public static bool BaseLeadFlip (Lead l) {
+        public static bool BaseLeadFlipped (Lead l) {
             return BaseLeadCoeff[(int)l.Value, (int)WavePart.Q] < 0;
         }
 
+        public static bool BaseLeadAxisFlipped (Lead l, Cardiac_Axes c) {
+            return BaseLeadCoeff[(int)l.Value, (int)WavePart.Q] 
+                * AxisLeadCoeff[(int)c.Value, (int)l.Value, (int)AxisPart.Q] < 0;
+        }
+        
         private enum AxisPart {
             Q, R, S
         }

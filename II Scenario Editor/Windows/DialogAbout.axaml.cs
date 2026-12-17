@@ -19,9 +19,6 @@ namespace IISE {
 
         public DialogAbout () {
             InitializeComponent ();
-#if DEBUG
-            this.AttachDevTools ();
-#endif
 
             Init ();
         }

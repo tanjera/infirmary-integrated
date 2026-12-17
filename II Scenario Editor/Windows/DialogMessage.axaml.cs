@@ -48,9 +48,6 @@ namespace IISE {
 
         public DialogMessage () {
             InitializeComponent ();
-#if DEBUG
-            this.AttachDevTools ();
-#endif
 
             Init ();
         }

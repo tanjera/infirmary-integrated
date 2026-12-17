@@ -102,9 +102,6 @@ namespace IISIM {
 
         public DeviceDefib (App? app) : base (app) {
             InitializeComponent ();
-#if DEBUG
-            this.AttachDevTools ();
-#endif
 
             DataContext = this;
 

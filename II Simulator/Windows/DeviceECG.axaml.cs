@@ -38,9 +38,6 @@ namespace IISIM {
 
         public DeviceECG (App? app) : base (app) {
             InitializeComponent ();
-#if DEBUG
-            this.AttachDevTools ();
-#endif
 
             DataContext = this;
 

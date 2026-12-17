@@ -7,13 +7,15 @@
 
 using System;
 
+using Avalonia.Controls;
+
 namespace II.Settings {
     public class Window {
         public int? X { get; set; }
         public int? Y { get; set; }
         public double? Width { get; set; }
         public double? Height { get; set; }
-        public Avalonia.Controls.WindowState? WindowState { get; set; }
+        public WindowState? WindowState { get; set; }
 
         public static Window Load (string raw) {
             Window w = new();

@@ -25,9 +25,6 @@ namespace IISIM {
 
         public DialogAbout (App? app) {
             InitializeComponent ();
-#if DEBUG
-            this.AttachDevTools ();
-#endif
 
             DataContext = this;
             Instance = app;

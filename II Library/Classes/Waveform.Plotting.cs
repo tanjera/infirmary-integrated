@@ -6,6 +6,7 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Linq;
 using II.Drawing;
 
 namespace II.Waveform {
@@ -49,11 +50,13 @@ namespace II.Waveform {
              * The solo P wave (not bifid) and the T wave should *not* present this problem because they can stand alone,
              * but the QRS complex will need deeper consideration on handling individual waves' amplitude modifications.
              */
-
-            bool hasQ = false;
+            
             double? endQ = null, 
                 endR = null,
                 endS = null;
+
+            bool hasQ = reference.Vertices.Any(v => v.Waveform == Vertex.Waveforms.Q);
+            bool isQRSFlipped = Draw.BaseLeadAxisFlipped (l, p.CardiacAxis);
             
             for (int i = 0; i < original.Count && i < reference.Vertices.Count; i++) {
                 switch (reference.Vertices [i].Waveform) {
@@ -80,9 +83,7 @@ namespace II.Waveform {
                         break;
                     
                     case Vertex.Waveforms.Q:
-                        hasQ = true;
-                        
-                        if (!Draw.BaseLeadFlip(l))
+                        if (!isQRSFlipped)
                             original[i].Y *= p.QAmplitude?[(int)l.Value] ?? 1d;
                         else {
                             original[i].Y *= p.RAmplitude?[(int)l.Value] ?? 1d;
@@ -96,14 +97,14 @@ namespace II.Waveform {
 
                         // Blends QAmp into this R wave if on the same side of isoelectric
                         if ((endQ > 0 && original [i].Y > 0) || (endQ < 0 && original [i].Y < 0)) {
-                            if (!Draw.BaseLeadFlip (l)) {
+                            if (!isQRSFlipped) {
                                 original [i].Y *= p.QAmplitude? [(int)l.Value] ?? 1d;
                             } else {
                                 original[i].Y *= hasQ ? p.RAmplitude?[(int)l.Value] ?? 1d : 1d;
                             }
                         }
 
-                        if (!Draw.BaseLeadFlip (l)) {
+                        if (!isQRSFlipped) {
                             original [i].Y *= p.RAmplitude? [(int)l.Value] ?? 1d;
                         } else {
                             // On flipped leads, the R wave becomes S... (or Q if no Q wave)
@@ -119,14 +120,14 @@ namespace II.Waveform {
 
                         // Blends RAmp into this S wave if on the same side of isoelectric
                         if ((endR > 0 && original [i].Y > 0) || (endR < 0 && original [i].Y < 0)) {
-                            if (!Draw.BaseLeadFlip (l)) {
+                            if (!isQRSFlipped) {
                                 original [i].Y *= p.RAmplitude? [(int)l.Value] ?? 1d;
                             } else {
                                 original [i].Y *= hasQ ? p.SAmplitude? [(int)l.Value] ?? 1d : p.QAmplitude? [(int)l.Value] ?? 1d;
                             }
                         }
 
-                        if (!Draw.BaseLeadFlip (l)) {
+                        if (!isQRSFlipped) {
                             original [i].Y *= p.SAmplitude? [(int)l.Value] ?? 1d;
                         } else {
                             // On flipped leads, the S wave becomes R2... (or R if no Q wave)
@@ -144,7 +145,7 @@ namespace II.Waveform {
                         if ((endS > 0 && original[i].Y > 0) || (endS < 0 && original[i].Y < 0))
                             original[i].Y *= p.SAmplitude?[(int)l.Value] ?? 1d;
 
-                        if (!Draw.BaseLeadFlip (l)) {
+                        if (!isQRSFlipped) {
                             original [i].Y *= p.R2Amplitude? [(int)l.Value] ?? 1d;
                         } else {
                             // On flipped leads, the R2 wave becomes ... ?! not applicable ?! (or S if no Q wave)
@@ -322,15 +323,17 @@ namespace II.Waveform {
         }
         
         public static List<PointD> BifidPeak (int drawResolution, double length,
-            double mV1, double mV2, double mVEnd, PointD start) {
+            double mV1, double mV2, double? mVNotch, double mVEnd, PointD start) {
             List<PointD> result = new ();
             if (length <= 0 || drawResolution <= 0)
                 return result;
 
+            double notch = mVNotch ?? ((mV1 + mV2) / 2);
+            
             PointD[] points = {
                 new PointD (0, start.Y),
                 new PointD (length / 4, mV1),
-                new PointD (length / 2, (mV1 + mV2) / 2),
+                new PointD (length / 2, notch),
                 new PointD (length * 3 / 4, mV2),
                 new PointD (length, mVEnd)
             };

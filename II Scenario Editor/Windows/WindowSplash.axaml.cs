@@ -12,9 +12,6 @@ namespace IISE {
 
         public WindowSplash () {
             InitializeComponent ();
-#if DEBUG
-            this.AttachDevTools ();
-#endif
 
             Init ();
         }

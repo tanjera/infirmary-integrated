@@ -42,7 +42,8 @@ namespace II {
 
         public bool PulsusParadoxus,
                     PulsusAlternans,
-                    ElectricalAlternans;
+                    ElectricalAlternans,
+                    BifidPWave;
 
         public Cardiac_Axes CardiacAxis = new ();
         public double QRSInterval, QTcInterval;           // In seconds (e.g. 0.1)
@@ -205,7 +206,7 @@ namespace II {
 
                     // Cardiac profile
                     50,
-                    false, false, false,
+                    false, false, false, false,
                     Cardiac_Axes.Values.Normal,
                     0.08d, 0.4d,
 
@@ -697,6 +698,7 @@ namespace II {
                             case "Pulsus_Alternans": PulsusAlternans = bool.Parse (pValue); break;
                             case "Electrical_Alternans": ElectricalAlternans = bool.Parse (pValue); break;
                             case "Cardiac_Axis": CardiacAxis.Value = (Cardiac_Axes.Values)Enum.Parse (typeof (Cardiac_Axes.Values), pValue); break;
+                            case "Bifid_PWave": BifidPWave = bool.Parse (pValue); break;
                             case "QRS_Interval": QRSInterval = double.Parse (pValue, CultureInfo.InvariantCulture); break;
                             case "QTc_Interval": QTcInterval = double.Parse (pValue, CultureInfo.InvariantCulture); break;
                             
@@ -833,6 +835,7 @@ namespace II {
             sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "Pulsus_Alternans", PulsusAlternans));
             sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "Electrical_Alternans", ElectricalAlternans));
             sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "Cardiac_Axis", CardiacAxis.Value));
+            sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "Bifid_PWave", BifidPWave));
             sWrite.AppendLine (String.Format (CultureInfo.InvariantCulture, "{0}{1}:{2}", dent, "QRS_Interval", QRSInterval));
             sWrite.AppendLine (String.Format (CultureInfo.InvariantCulture, "{0}{1}:{2}", dent, "QTc_Interval", QTcInterval));
 
@@ -919,6 +922,7 @@ namespace II {
                     // Cardiac profile
                     int pacerThreshold,
                     bool pulsParadoxus, bool pulsAlternans, bool elecAlternans,
+                    bool bifidPWave,
                     Cardiac_Axes.Values cardAxis,
                     double qrsInt, 
                     double qtcInt,
@@ -975,6 +979,7 @@ namespace II {
             PulsusParadoxus = pulsParadoxus;
             PulsusAlternans = pulsAlternans;
             ElectricalAlternans = elecAlternans;
+            BifidPWave = bifidPWave;
 
             QRSInterval = qrsInt;
             QTcInterval = qtcInt;

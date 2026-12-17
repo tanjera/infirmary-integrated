@@ -23,6 +23,7 @@ using Avalonia.Markup.Xaml;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
+using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 
 using II;
@@ -224,25 +225,61 @@ namespace IISE {
         }
 
         private async Task<string> LoadDialog () {
-            OpenFileDialog dlg = new ();
-            dlg.Title = "Save Simulation";
-            dlg.Filters.Add (new FileDialogFilter () { Name = "Infirmary Integrated Simulation", Extensions = { "ii" } });
-            dlg.Filters.Add (new FileDialogFilter () { Name = "All Files", Extensions = { "*" } });
-            dlg.AllowMultiple = false;
+            Window wdwMain = this.GetControl<Window> ("wdwMain");
+            
+            if (!wdwMain.StorageProvider.CanOpen) {
+                return "" ;
+            }
+            
+            var fpoo = new FilePickerOpenOptions ()
+            {
+                SuggestedFileName = "simulation",
+                AllowMultiple = false,
+                
+                FileTypeFilter = [
+                    new FilePickerFileType("Infirmary Integrated Simulations")
+                    {
+                        Patterns = ["*.ii"],
+                        MimeTypes = ["text/plain"]
+                    }
+                ],
+                SuggestedStartLocation = await wdwMain.StorageProvider.TryGetWellKnownFolderAsync(WellKnownFolder.Documents)
+            };
 
-            string []? res = await dlg.ShowAsync (this);
-            return (res == null || res.Length == 0 || String.IsNullOrEmpty (res [0])) ? "" : res [0];
+            var files = await wdwMain.StorageProvider.OpenFilePickerAsync(fpoo);
+            
+            return files.First()?.TryGetLocalPath() is not null
+                ? files?.First()?.TryGetLocalPath() ?? ""
+                : "";
+        
         }
 
         private async Task<string> SaveDialog () {
-            SaveFileDialog dlg = new ();
-            dlg.Title = "Save Simulation";
-            dlg.Filters.Add (new FileDialogFilter () { Name = "Infirmary Integrated Simulation", Extensions = { "ii" } });
-            dlg.Filters.Add (new FileDialogFilter () { Name = "All Files", Extensions = { "*" } });
-            dlg.DefaultExtension = "ii";
+            
+            Window wdwMain = this.GetControl<Window> ("wdwMain");
+            
+            if (!wdwMain.StorageProvider.CanSave) {
+                return "";
+            }
+            var fpso = new FilePickerSaveOptions
+            {
+                SuggestedFileName = "simulation",
+                DefaultExtension = ".ii",
+                FileTypeChoices = [
+                    new FilePickerFileType("Infirmary Integrated Simulations")
+                    {
+                        Patterns = ["*.ii"],
+                        MimeTypes = ["text/plain"]
+                    }
+                ],
+                SuggestedStartLocation = await wdwMain.StorageProvider.TryGetWellKnownFolderAsync(WellKnownFolder.Documents)
+            };
+            
+            IStorageFile? file = await wdwMain.StorageProvider.SaveFilePickerAsync(fpso);
 
-            string? res = await dlg.ShowAsync (this);
-            return String.IsNullOrEmpty (res) ? "" : res;
+            return file is not null && file.TryGetLocalPath () is not null
+                ? file.TryGetLocalPath () ?? ""
+                : "";
         }
 
         private async Task<Scenario?> LoadFile (string filepath) {

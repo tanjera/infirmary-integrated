@@ -101,8 +101,7 @@ namespace IISE.Controls {
                     pnumLow.ValueChanged += SendPropertyChange;
                     pnumLow.LostFocus += SendPropertyChange;
 
-                    pchkEnabled.Checked += SendPropertyChange;
-                    pchkEnabled.Unchecked += SendPropertyChange;
+                    pchkEnabled.IsCheckedChanged += SendPropertyChange;
                     pchkEnabled.LostFocus += SendPropertyChange;
                 }
 
@@ -117,8 +116,7 @@ namespace IISE.Controls {
             await ReferenceView ();
 
             if (pnumHigh is not null && pnumLow is not null && pchkEnabled is not null && pcmbPriority is not null) {
-                pchkEnabled.Checked -= SendPropertyChange;
-                pchkEnabled.Unchecked -= SendPropertyChange;
+                pchkEnabled.IsCheckedChanged -= SendPropertyChange;
                 pnumHigh.ValueChanged -= SendPropertyChange;
                 pnumLow.ValueChanged -= SendPropertyChange;
                 pcmbPriority.SelectionChanged -= SendPropertyChange;
@@ -128,8 +126,7 @@ namespace IISE.Controls {
                 pnumLow.Value = alarm.Low ?? 0;
                 pcmbPriority.SelectedIndex = alarm.Priority.GetHashCode ();
 
-                pchkEnabled.Checked += SendPropertyChange;
-                pchkEnabled.Unchecked += SendPropertyChange;
+                pchkEnabled.IsCheckedChanged += SendPropertyChange;
                 pnumHigh.ValueChanged += SendPropertyChange;
                 pnumLow.ValueChanged += SendPropertyChange;
                 pcmbPriority.SelectionChanged += SendPropertyChange;

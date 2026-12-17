@@ -16,6 +16,7 @@ namespace IISE.Controls {
             PulsusParadoxus,
             PulsusAlternans,
             ElectricalAlternans,
+            BifidPWave,
             MechanicallyVentilated,
 
             MonitorIsEnabled,
@@ -53,6 +54,7 @@ namespace IISE.Controls {
                 case Keys.PulsusParadoxus: chkValue.Content = "Pulsus Paradoxus"; break;
                 case Keys.PulsusAlternans: chkValue.Content = "Pulsus Alternans"; break;
                 case Keys.ElectricalAlternans: chkValue.Content = "Electrical Alternans"; break;
+                case Keys.BifidPWave: chkValue.Content = "Bifid P Wave"; break;
                 case Keys.MechanicallyVentilated: chkValue.Content = "Mechanically ventilated?"; break;
 
                 case Keys.MonitorIsEnabled: chkValue.Content = "Enable Cardiac Monitor?"; break;
@@ -61,8 +63,7 @@ namespace IISE.Controls {
                 case Keys.IABPIsEnabled: chkValue.Content = "Enable Intra-Aortic Balloon Pump?"; break;
             }
 
-            chkValue.Checked += SendPropertyChange;
-            chkValue.Unchecked += SendPropertyChange;
+            chkValue.IsCheckedChanged += SendPropertyChange;
             chkValue.LostFocus += SendPropertyChange;
 
             return Task.CompletedTask;
@@ -71,13 +72,11 @@ namespace IISE.Controls {
         public Task Set (bool value) {
             CheckBox chkValue = this.GetControl<CheckBox> ("chkValue");
 
-            chkValue.Checked -= SendPropertyChange;
-            chkValue.Unchecked -= SendPropertyChange;
+            chkValue.IsCheckedChanged -= SendPropertyChange;
 
             chkValue.IsChecked = value;
 
-            chkValue.Checked += SendPropertyChange;
-            chkValue.Unchecked += SendPropertyChange;
+            chkValue.IsCheckedChanged += SendPropertyChange;
 
             return Task.CompletedTask;
         }

@@ -2,6 +2,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 using System;
 using System.Globalization;
+using System.Linq;
 
 using II;
 
@@ -9,6 +10,9 @@ namespace Tests {
 
     [TestClass]
     public class PhysiologyTests {
+
+        const int AmplitudeLength = 12;
+        const int ElevationLength = 12;
 
         [TestMethod]
         public async System.Threading.Tasks.Task SaveLoad_UsesInvariantCultureForAmplitudeArrays () {
@@ -19,33 +23,45 @@ namespace Tests {
             try {
                 CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo ("fr-FR");
 
-                source.Q_Amplitude = new double [] { 0.25d, -1.5d };
-                source.R_Amplitude = new double [] { 2.75d, -3.5d };
-                source.S_Amplitude = new double [] { 4.25d, -5.5d };
-                source.T_Amplitude = new double [] { 6.75d, -7.5d };
-                source.ST_Elevation = new double [] { 8.25d, -9.5d };
+                source.PAmplitude = CreateAmplitude (0.25d);
+                source.P2Amplitude = CreateAmplitude (1.25d);
+                source.QAmplitude = CreateAmplitude (2.25d);
+                source.RAmplitude = CreateAmplitude (3.25d);
+                source.SAmplitude = CreateAmplitude (4.25d);
+                source.R2Amplitude = CreateAmplitude (5.25d);
+                source.TAmplitude = CreateAmplitude (6.25d);
+                source.STElevation = CreateElevation(8.25d);
 
                 string saved = source.Save ();
 
-                Assert.AreEqual ("0.25, -1.5", GetFieldValue (saved, "Q_Amplitude"));
-                Assert.AreEqual ("2.75, -3.5", GetFieldValue (saved, "R_Amplitude"));
-                Assert.AreEqual ("4.25, -5.5", GetFieldValue (saved, "S_Amplitude"));
-                Assert.AreEqual ("6.75, -7.5", GetFieldValue (saved, "T_Amplitude"));
-                Assert.AreEqual ("8.25, -9.5", GetFieldValue (saved, "ST_Elevation"));
+                Assert.AreEqual (InvariantValues (source.PAmplitude), GetFieldValue (saved, "PAmplitude"));
+                Assert.AreEqual (InvariantValues (source.P2Amplitude), GetFieldValue (saved, "P2Amplitude"));
+                Assert.AreEqual (InvariantValues (source.QAmplitude), GetFieldValue (saved, "QAmplitude"));
+                Assert.AreEqual (InvariantValues (source.RAmplitude), GetFieldValue (saved, "RAmplitude"));
+                Assert.AreEqual (InvariantValues (source.SAmplitude), GetFieldValue (saved, "SAmplitude"));
+                Assert.AreEqual (InvariantValues (source.R2Amplitude), GetFieldValue (saved, "R2Amplitude"));
+                Assert.AreEqual (InvariantValues (source.TAmplitude), GetFieldValue (saved, "TAmplitude"));
+                Assert.AreEqual (InvariantValues (source.STElevation), GetFieldValue (saved, "STElevation"));
 
-                loaded.Q_Amplitude = new double [2];
-                loaded.R_Amplitude = new double [2];
-                loaded.S_Amplitude = new double [2];
-                loaded.T_Amplitude = new double [2];
-                loaded.ST_Elevation = new double [2];
+                loaded.PAmplitude = new double [AmplitudeLength];
+                loaded.P2Amplitude = new double [AmplitudeLength];
+                loaded.QAmplitude = new double [AmplitudeLength];
+                loaded.RAmplitude = new double [AmplitudeLength];
+                loaded.SAmplitude = new double [AmplitudeLength];
+                loaded.R2Amplitude = new double [AmplitudeLength];
+                loaded.TAmplitude = new double [AmplitudeLength];
+                loaded.STElevation = new double [ElevationLength];
 
                 await loaded.Load (saved);
 
-                CollectionAssert.AreEqual (source.Q_Amplitude, loaded.Q_Amplitude);
-                CollectionAssert.AreEqual (source.R_Amplitude, loaded.R_Amplitude);
-                CollectionAssert.AreEqual (source.S_Amplitude, loaded.S_Amplitude);
-                CollectionAssert.AreEqual (source.T_Amplitude, loaded.T_Amplitude);
-                CollectionAssert.AreEqual (source.ST_Elevation, loaded.ST_Elevation);
+                CollectionAssert.AreEqual (source.PAmplitude, loaded.PAmplitude);
+                CollectionAssert.AreEqual (source.P2Amplitude, loaded.P2Amplitude);
+                CollectionAssert.AreEqual (source.QAmplitude, loaded.QAmplitude);
+                CollectionAssert.AreEqual (source.RAmplitude, loaded.RAmplitude);
+                CollectionAssert.AreEqual (source.SAmplitude, loaded.SAmplitude);
+                CollectionAssert.AreEqual (source.R2Amplitude, loaded.R2Amplitude);
+                CollectionAssert.AreEqual (source.TAmplitude, loaded.TAmplitude);
+                CollectionAssert.AreEqual (source.STElevation, loaded.STElevation);
             } finally {
                 loaded.Dispose ();
                 source.Dispose ();
@@ -58,37 +74,68 @@ namespace Tests {
             Physiology physiology = new (null);
 
             try {
-                physiology.Q_Amplitude = null;
-                physiology.R_Amplitude = null;
-                physiology.S_Amplitude = null;
-                physiology.T_Amplitude = null;
-                physiology.ST_Elevation = null;
+                physiology.PAmplitude = null;
+                physiology.P2Amplitude = null;
+                physiology.QAmplitude = null;
+                physiology.RAmplitude = null;
+                physiology.SAmplitude = null;
+                physiology.R2Amplitude = null;
+                physiology.TAmplitude = null;
+                physiology.STElevation = null;
 
                 string nullArraysSaved = physiology.Save ();
 
+                Assert.IsNull (GetFieldValue (nullArraysSaved, "P_Amplitude"));
+                Assert.IsNull (GetFieldValue (nullArraysSaved, "P2_Amplitude"));
                 Assert.IsNull (GetFieldValue (nullArraysSaved, "Q_Amplitude"));
                 Assert.IsNull (GetFieldValue (nullArraysSaved, "R_Amplitude"));
                 Assert.IsNull (GetFieldValue (nullArraysSaved, "S_Amplitude"));
+                Assert.IsNull (GetFieldValue (nullArraysSaved, "R2_Amplitude"));
                 Assert.IsNull (GetFieldValue (nullArraysSaved, "T_Amplitude"));
                 Assert.IsNull (GetFieldValue (nullArraysSaved, "ST_Elevation"));
 
-                physiology.Q_Amplitude = Array.Empty<double> ();
-                physiology.R_Amplitude = Array.Empty<double> ();
-                physiology.S_Amplitude = Array.Empty<double> ();
-                physiology.T_Amplitude = Array.Empty<double> ();
-                physiology.ST_Elevation = Array.Empty<double> ();
+                physiology.PAmplitude = Array.Empty<double> ();
+                physiology.P2Amplitude = Array.Empty<double> ();
+                physiology.QAmplitude = Array.Empty<double> ();
+                physiology.RAmplitude = Array.Empty<double> ();
+                physiology.SAmplitude = Array.Empty<double> ();
+                physiology.R2Amplitude = Array.Empty<double> ();
+                physiology.TAmplitude = Array.Empty<double> ();
+                physiology.STElevation = Array.Empty<double> ();
 
                 string emptyArraysSaved = physiology.Save ();
 
+                Assert.AreEqual (string.Empty, GetFieldValue (emptyArraysSaved, "P_Amplitude"));
+                Assert.AreEqual (string.Empty, GetFieldValue (emptyArraysSaved, "P2_Amplitude"));
                 Assert.AreEqual (string.Empty, GetFieldValue (emptyArraysSaved, "Q_Amplitude"));
                 Assert.AreEqual (string.Empty, GetFieldValue (emptyArraysSaved, "R_Amplitude"));
                 Assert.AreEqual (string.Empty, GetFieldValue (emptyArraysSaved, "S_Amplitude"));
+                Assert.AreEqual (string.Empty, GetFieldValue (emptyArraysSaved, "R2_Amplitude"));
                 Assert.AreEqual (string.Empty, GetFieldValue (emptyArraysSaved, "T_Amplitude"));
                 Assert.AreEqual (string.Empty, GetFieldValue (emptyArraysSaved, "ST_Elevation"));
             } finally {
                 physiology.Dispose ();
             }
         }
+
+        private static double [] CreateAmplitude (double startValue) {
+            double [] amplitude = new double [AmplitudeLength];
+            for (int i = 0; i < AmplitudeLength; i++)
+                amplitude [i] = startValue + i;
+
+            return amplitude;
+        }
+
+        private static double [] CreateElevation (double startValue) {
+            double [] elevation = new double [ElevationLength];
+            for (int i = 0; i < ElevationLength; i++)
+                elevation [i] = startValue + i;
+
+            return elevation;
+        }
+        
+        private static string InvariantValues (double [] values) =>
+            string.Join (", ", values.Select (value => value.ToString (CultureInfo.InvariantCulture)));
 
         private static string? GetFieldValue (string content, string fieldName) {
             foreach (string line in content.Split (Environment.NewLine, StringSplitOptions.RemoveEmptyEntries)) {

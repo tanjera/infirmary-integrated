@@ -202,6 +202,7 @@ namespace IISIM {
             this.GetControl<Label> ("lblPulsusParadoxus").Content = $"{Instance.Language.Localize ("PE:PulsusParadoxus")}:";
             this.GetControl<Label> ("lblPulsusAlternans").Content = $"{Instance.Language.Localize ("PE:PulsusAlternans")}:";
             this.GetControl<Label> ("lblElectricalAlternans").Content = $"{Instance.Language.Localize ("PE:ElectricalAlternans")}:";
+            this.GetControl<Label> ("lblBifidPWave").Content = $"{Instance.Language.Localize ("PE:PWaveBifid")}:";
             this.GetControl<Label> ("lblQRSInterval").Content = $"{Instance.Language.Localize ("PE:QRSInterval")}:";
             this.GetControl<Label> ("lblQTcInterval").Content = $"{Instance.Language.Localize ("PE:QTcInterval")}:";
             this.GetControl<Label> ("lblCardiacAxis").Content = $"{Instance.Language.Localize ("PE:CardiacAxis")}:";
@@ -1404,6 +1405,7 @@ namespace IISIM {
                 this.GetControl<CheckBox> ("chkPulsusParadoxus").IsChecked ?? false,
                 this.GetControl<CheckBox> ("chkPulsusAlternans").IsChecked ?? false,
                 this.GetControl<CheckBox> ("chkElectricalAlternans").IsChecked ?? false,
+                this.GetControl<CheckBox> ("chkBifidPWave").IsChecked ?? false,
 
                 (Cardiac_Axes.Values)(Enum.GetValues (typeof (Cardiac_Axes.Values)).GetValue (
                     comboCardiacAxis.SelectedIndex < 0 ? 0 : comboCardiacAxis.SelectedIndex)
@@ -1587,6 +1589,7 @@ namespace IISIM {
                     _applyBuffer.PulsusParadoxus,
                     _applyBuffer.PulsusAlternans,
                     _applyBuffer.ElectricalAlternans,
+                    _applyBuffer.BifidPWave,
 
                     _applyBuffer.CardiacAxis.Value,
                     _applyBuffer.QRSInterval, 
@@ -1697,6 +1700,7 @@ namespace IISIM {
                     this.GetControl<CheckBox> ("chkPulsusAlternans").IsChecked = p.PulsusAlternans;
                     this.GetControl<CheckBox> ("chkElectricalAlternans").IsChecked = p.ElectricalAlternans;
                     this.GetControl<ComboBox> ("comboCardiacAxis").SelectedIndex = (int)p.CardiacAxis.Value;
+                    this.GetControl<CheckBox> ("chkBifidPWave").IsChecked = p.BifidPWave;
 
                     this.GetControl<NumericUpDown> ("numQRSInterval").Value = (decimal)p.QRSInterval;
                     this.GetControl<NumericUpDown> ("numQTcInterval").Value = (decimal)p.QTcInterval;

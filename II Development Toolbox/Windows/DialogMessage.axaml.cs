@@ -52,9 +52,6 @@ namespace IIDT {
 
         public DialogMessage () {
             InitializeComponent ();
-#if DEBUG
-            this.AttachDevTools ();
-#endif
 
             DataContext = this;
         }

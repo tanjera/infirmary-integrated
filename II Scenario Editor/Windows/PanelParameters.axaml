@@ -160,7 +160,7 @@
             <iic:PropertyCheck x:Name="pchkPulsusAlternans" />
             <iic:PropertyCheck x:Name="pchkElectricalAlternans" />
             <iic:PropertyEnum x:Name="penmCardiacAxis" />
-            
+            <iic:PropertyCheck x:Name="pchkBifidPWave" />
             <iic:PropertyDouble x:Name="pdblQRSInterval" />
             <iic:PropertyDouble x:Name="pdblQTcInterval" />
             

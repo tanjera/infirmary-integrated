@@ -1,4 +1,4 @@
-<Window
+﻿<Window
 	x:Class="IISIM.Control"
 	xmlns="https://github.com/avaloniaui"
 	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -891,11 +891,10 @@
 										Name="chkMechanicallyVentilated"
 										Grid.Column="1"
 										VerticalAlignment="Center"
-										Checked="OnUIPhysiologyParameter_Changed"
+										IsCheckedChanged="OnUIPhysiologyParameter_Changed"
 										IsChecked="False"
 										KeyDown="OnUIPhysiologyParameter_KeyDown"
-										LostFocus="OnUIPhysiologyParameter_LostFocus"
-										Unchecked="OnUIPhysiologyParameter_Changed" />
+										LostFocus="OnUIPhysiologyParameter_LostFocus" />
 
                   <!--  I:E Ratio  -->
                   <Label
@@ -961,6 +960,7 @@
                     <RowDefinition />
                     <RowDefinition />
                     <RowDefinition />
+                    <RowDefinition />
                   </Grid.RowDefinitions>
                   <Grid.ColumnDefinitions>
                     <ColumnDefinition />
@@ -992,11 +992,10 @@
 										Grid.Row="1"
 										Grid.Column="1"
 										VerticalAlignment="Center"
-										Checked="OnUIPhysiologyParameter_Changed"
+										IsCheckedChanged="OnUIPhysiologyParameter_Changed"
 										IsChecked="False"
 										KeyDown="OnUIPhysiologyParameter_KeyDown"
-										LostFocus="OnUIPhysiologyParameter_LostFocus"
-										Unchecked="OnUIPhysiologyParameter_Changed" />
+										LostFocus="OnUIPhysiologyParameter_LostFocus" />
 
                   <Label
 										Name="lblPulsusAlternans"
@@ -1007,11 +1006,10 @@
 										Grid.Row="2"
 										Grid.Column="1"
 										VerticalAlignment="Center"
-										Checked="OnUIPhysiologyParameter_Changed"
+										IsCheckedChanged="OnUIPhysiologyParameter_Changed"
 										IsChecked="False"
 										KeyDown="OnUIPhysiologyParameter_KeyDown"
-										LostFocus="OnUIPhysiologyParameter_LostFocus"
-										Unchecked="OnUIPhysiologyParameter_Changed" />
+										LostFocus="OnUIPhysiologyParameter_LostFocus" />
 
                   <Label
 										Name="lblElectricalAlternans"
@@ -1022,11 +1020,10 @@
 										Grid.Row="3"
 										Grid.Column="1"
 										VerticalAlignment="Center"
-										Checked="OnUIPhysiologyParameter_Changed"
+										IsCheckedChanged="OnUIPhysiologyParameter_Changed"
 										IsChecked="False"
 										KeyDown="OnUIPhysiologyParameter_KeyDown"
-										LostFocus="OnUIPhysiologyParameter_LostFocus"
-										Unchecked="OnUIPhysiologyParameter_Changed" />
+										LostFocus="OnUIPhysiologyParameter_LostFocus" />
 
                   <!--  Cardiac Axis Deviation  -->
                   <Label
@@ -1042,15 +1039,31 @@
 										LostFocus="OnUIPhysiologyParameter_LostFocus"
 										SelectionChanged="OnUIPhysiologyParameter_Changed" />
 
+                  <!--  Bifid P Wave  -->
+                  
+                  <Label
+	                  Name="lblBifidPWave"
+	                  Grid.Row="5"
+	                  Grid.Column="0" />
+                  <CheckBox
+	                  Name="chkBifidPWave"
+	                  Grid.Row="5"
+	                  Grid.Column="1"
+	                  VerticalAlignment="Center"
+	                  IsCheckedChanged="OnUIPhysiologyParameter_Changed"
+	                  IsChecked="False"
+	                  KeyDown="OnUIPhysiologyParameter_KeyDown"
+	                  LostFocus="OnUIPhysiologyParameter_LostFocus" />
+                  
                   <!--  QRS and QTc Intervals -->
 
                   <Label
 										Name="lblQRSInterval"
-										Grid.Row="5"
+										Grid.Row="6"
 										Grid.Column="0" />
                   <NumericUpDown
 										Name="numQRSInterval"
-										Grid.Row="5"
+										Grid.Row="6"
 										Grid.Column="1"
 										Classes="vitals"
 										Increment=".02"
@@ -1063,11 +1076,11 @@
 
                   <Label
 										Name="lblQTcInterval"
-										Grid.Row="6"
+										Grid.Row="7"
 										Grid.Column="0" />
                   <NumericUpDown
 										Name="numQTcInterval"
-										Grid.Row="6"
+										Grid.Row="7"
 										Grid.Column="1"
 										Classes="vitals"
 										Increment=".02"
@@ -1082,7 +1095,7 @@
                   <!--  P Wave Amplitude  -->
                   <HeaderedContentControl
 										Name="grpPWaveAmplitude"
-										Grid.Row="7"
+										Grid.Row="8"
 										Grid.Column="0"
 										Grid.ColumnSpan="2"
 										Background="#f2f2f2"
@@ -1270,7 +1283,7 @@
                   <!--  P` Wave Amplitude  -->
                   <HeaderedContentControl
 										Name="grpP2WaveAmplitude"
-										Grid.Row="8"
+										Grid.Row="9"
 										Grid.Column="0"
 										Grid.ColumnSpan="2"
 										Background="#f2f2f2"
@@ -1458,7 +1471,7 @@
                   <!--  Q Wave Amplitude -->
                   <HeaderedContentControl
 										Name="grpQWaveAmplitude"
-										Grid.Row="9"
+										Grid.Row="10"
 										Grid.Column="0"
 										Grid.ColumnSpan="2"
 										Background="#f2f2f2"
@@ -1646,7 +1659,7 @@
                   <!--  R Wave Amplitude  -->
                   <HeaderedContentControl
 										Name="grpRWaveAmplitude"
-										Grid.Row="10"
+										Grid.Row="11"
 										Grid.Column="0"
 										Grid.ColumnSpan="2"
 										Background="#f2f2f2"
@@ -1834,7 +1847,7 @@
                   <!--  S Wave Amplitude  -->
                   <HeaderedContentControl
 										Name="grpSWaveAmplitude"
-										Grid.Row="11"
+										Grid.Row="12"
 										Grid.Column="0"
 										Grid.ColumnSpan="2"
 										Background="#f2f2f2"
@@ -2022,7 +2035,7 @@
                    <!--  R' Wave Amplitude  -->
                   <HeaderedContentControl
 										Name="grpR2WaveAmplitude"
-										Grid.Row="12"
+										Grid.Row="13"
 										Grid.Column="0"
 										Grid.ColumnSpan="2"
 										Background="#f2f2f2"
@@ -2210,7 +2223,7 @@
                   <!--  T Wave Amplitude  -->
                   <HeaderedContentControl
 										Name="grpTWaveAmplitude"
-										Grid.Row="13"
+										Grid.Row="14"
 										Grid.Column="0"
 										Grid.ColumnSpan="2"
 										Background="#f2f2f2"
@@ -2398,7 +2411,7 @@
                   <!--  ST Segment Elevation  -->
                   <HeaderedContentControl
 										Name="grpSTSegmentElevation"
-										Grid.Row="14"
+										Grid.Row="15"
 										Grid.Column="0"
 										Grid.ColumnSpan="2"
 										Background="#f2f2f2"
@@ -2762,8 +2775,7 @@
             <CheckBox
 							Name="chkAutoApplyChanges"
 							HorizontalAlignment="Center"
-							Checked="OnAutoApplyChanges_Changed"
-							Unchecked="OnAutoApplyChanges_Changed" />
+							IsCheckedChanged="OnAutoApplyChanges_Changed" />
           </StackPanel>
         </Border>
       </ScrollViewer>

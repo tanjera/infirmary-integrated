@@ -2,8 +2,10 @@
 	x:Class="IISIM.DeviceDefib"
 	xmlns="https://github.com/avaloniaui"
 	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:local="using:IISIM"
 	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	x:DataType="local:DeviceDefib"
 	Name="wdwDeviceDefib"
 	Title="DeviceDefib"
 	Width="1200"
@@ -44,7 +46,7 @@
   </Window.Styles>
 
   <Window.KeyBindings>
-    <KeyBinding Gesture="Pause" Command="{Binding TogglePause}" />
+    <KeyBinding Gesture="Pause" Command="{Binding PauseSimulation}" />
 
     <KeyBinding Gesture="N" Command="{Binding AddNumeric}" />
     <KeyBinding Gesture="T" Command="{Binding AddTracing}" />

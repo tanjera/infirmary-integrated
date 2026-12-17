@@ -41,9 +41,6 @@ namespace IISIM {
 
         public DeviceEFM (App? app) : base (app) {
             InitializeComponent ();
-#if DEBUG
-            this.AttachDevTools ();
-#endif
 
             DataContext = this;
 

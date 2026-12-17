@@ -202,9 +202,6 @@ END OF TERMS AND CONDITIONS";
 
         public DialogEULA (App? app) {
             InitializeComponent ();
-#if DEBUG
-            this.AttachDevTools ();
-#endif
 
             DataContext = this;
             Instance = app;
