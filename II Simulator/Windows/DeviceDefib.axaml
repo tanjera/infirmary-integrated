@@ -20,6 +20,7 @@
     <Style Selector="Border.control" />
 
     <Style Selector="Button.round">
+	  <Setter Property="Foreground" Value="Black" />
       <Setter Property="HorizontalAlignment" Value="Stretch" />
       <Setter Property="VerticalAlignment" Value="Stretch" />
       <Setter Property="HorizontalContentAlignment" Value="Center" />
@@ -38,6 +39,7 @@
     </Style>
 
     <Style Selector="TextBlock.buttonsub">
+	    <Setter Property="Foreground" Value="Black" />
       <Setter Property="HorizontalAlignment" Value="Center" />
       <Setter Property="VerticalAlignment" Value="Center" />
       <Setter Property="FontSize" Value="16" />
@@ -81,7 +83,7 @@
 
   <DockPanel LastChildFill="True">
     <!--  Main Menu  -->
-    <Menu Background="White" DockPanel.Dock="Top">
+    <Menu Background="{DynamicResource ThemeBackgroundBrush}" DockPanel.Dock="Top">
       <MenuItem Name="menuDevice">
 	      <MenuItem Name="menuPauseSimulation" Click="MenuPauseSimulation_Click" 
 	                HotKey="Pause"

@@ -43,6 +43,8 @@ namespace IISE.Windows {
             
             InitializeComponent ();
 
+            UpdateThemeMenuChecks ();
+
             DataContext = this;
 
             _ = InitView ();
@@ -599,5 +601,28 @@ namespace IISE.Windows {
 
         private void MenuHelpAbout_Click (object sender, RoutedEventArgs e)
             => Instance?.WindowMain?.MenuHelpAbout_Click (sender, e);
+
+        private void MenuSetTheme_Click (object sender, RoutedEventArgs e) {
+            II.Settings.Instance.Themes theme = sender switch {
+                MenuItem { Name: "menuThemeLight" } => II.Settings.Instance.Themes.Light,
+                MenuItem { Name: "menuThemeDark" } => II.Settings.Instance.Themes.Dark,
+                _ => II.Settings.Instance.Themes.System
+            };
+
+            if (Instance is null) return;
+
+            Instance.Settings.Theme = theme;
+            Instance.Settings.Save ();
+            UpdateThemeMenuChecks ();
+            Instance.ApplyThemeVariant (theme);
+        }
+
+        private void UpdateThemeMenuChecks () {
+            if (Instance is null) return;
+
+            this.GetControl<MenuItem> ("menuThemeSystem").IsChecked = Instance.Settings.Theme == II.Settings.Instance.Themes.System;
+            this.GetControl<MenuItem> ("menuThemeLight").IsChecked = Instance.Settings.Theme == II.Settings.Instance.Themes.Light;
+            this.GetControl<MenuItem> ("menuThemeDark").IsChecked = Instance.Settings.Theme == II.Settings.Instance.Themes.Dark;
+        }
     }
 }

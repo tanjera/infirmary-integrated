@@ -56,8 +56,8 @@
 			Padding="5"
 			HorizontalAlignment="Stretch"
 			HorizontalContentAlignment="Center"
-			Background="White"
-			BorderBrush="Black"
+			Background="{DynamicResource ThemeBackgroundBrush}"
+			BorderBrush="{DynamicResource ThemeBorderBrush}"
 			BorderThickness="1"
 			Click="OnClick_Continue" />
   </Grid>

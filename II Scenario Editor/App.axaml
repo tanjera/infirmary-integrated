@@ -1,9 +1,19 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="IISE.App"
-             RequestedThemeVariant="Light">
+             x:Class="IISE.App">
+  <Application.Resources>
+    <SolidColorBrush x:Key="ThemeBackgroundBrush" Color="White" />
+    <SolidColorBrush x:Key="ThemeBorderBrush" Color="Black" />
+    <SolidColorBrush x:Key="ThemeGridSplitter" Color="#999999" />
+    <SolidColorBrush x:Key="ThemeTabBackgroundBrush" Color="#f2f2f2" />
+    <SolidColorBrush x:Key="ThemeTabStripBackgroundBrush" Color="#d2d2d2" />
+  </Application.Resources>
   <Application.Styles>
-    <FluentTheme />
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Dark" BaseHigh="#D4D4D8" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
   </Application.Styles>
   <NativeMenu.Menu>
     <NativeMenu>

@@ -1,10 +1,18 @@
 <Application
 	x:Class="IISIM.App"
 	xmlns="https://github.com/avaloniaui"
-	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-  RequestedThemeVariant="Light">
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Application.Resources>
+    <SolidColorBrush x:Key="ThemeBackgroundBrush" Color="White" />
+    <SolidColorBrush x:Key="ThemeBorderBrush" Color="Black" />
+    <SolidColorBrush x:Key="ThemeLinkBrush" Color="Blue" />
+  </Application.Resources>
   <Application.Styles>
-    <FluentTheme />
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Dark" BaseHigh="#D4D4D8" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
   </Application.Styles>
   <NativeMenu.Menu>
     <NativeMenu>

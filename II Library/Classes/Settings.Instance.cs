@@ -33,6 +33,8 @@ namespace II.Settings {
         public int DefibEnergyIncrement;
         public ToneSources DefibAudioSource;
 
+        public Themes Theme;
+
         public WindowStates UI = new WindowStates ();
 
         public bool MuteUpgrade;
@@ -49,6 +51,12 @@ namespace II.Settings {
             Defibrillator,
             ECG,
             SPO2
+        }
+
+        public enum Themes {
+            System,
+            Light,
+            Dark
         }
         
         public class WindowStates {
@@ -74,6 +82,8 @@ namespace II.Settings {
             DefibEnergyMaximum = 200;
             DefibEnergyIncrement = 20;
             DefibAudioSource = ToneSources.Defibrillator;
+
+            Theme = Themes.System;
 
             MuteUpgrade = false;
             MuteUpgradeDate = new DateTime (2000, 1, 1);
@@ -132,6 +142,9 @@ namespace II.Settings {
 
                         case "DefibAudioSource": DefibAudioSource = (ToneSources)Enum.Parse (typeof (ToneSources), pValue); break;
 
+                        // Appearance
+                        case "Theme": Theme = (Themes)Enum.Parse (typeof (Themes), pValue); break;
+
                         // Settings for muting whether new program upgrades are available for download
                         case "MuteUpgrade":
                             if (bool.TryParse (pValue, out parseBool))
@@ -186,6 +199,7 @@ namespace II.Settings {
             sw.WriteLine ($"DefibEnergyMaximum:{DefibEnergyMaximum}");
             sw.WriteLine ($"DefibEnergyIncrement:{DefibEnergyIncrement}");
             sw.WriteLine ($"DefibAudioSource:{DefibAudioSource}");
+            sw.WriteLine ($"Theme:{Theme}");
             sw.WriteLine ($"MuteUpgrade:{MuteUpgrade}");
             sw.WriteLine ($"MuteUpgradeDate:{Utility.DateTime_ToString (MuteUpgradeDate)}");
             

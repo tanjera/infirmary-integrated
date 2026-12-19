@@ -8,9 +8,9 @@
 
   <UserControl.Styles>
     <Style Selector="Menu">
-      <Setter Property="BorderBrush" Value="#bbbbbb" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}" />
       <Setter Property="BorderThickness" Value="0 0 0 1" />
-      <Setter Property="Background" Value="#f2f2f2" />
+      <Setter Property="Background" Value="{DynamicResource ThemeBackgroundBrush}" />
     </Style>
 
     <Style Selector="StackPanel.spgrp">
@@ -63,6 +63,22 @@
                   Header="_Edit">
       </MenuItem>
 
+      <MenuItem Name="menuView"
+                Header="_View">
+        <MenuItem Name="menuTheme"
+                  Header="_Theme">
+          <MenuItem Name="menuThemeSystem"
+                    Header="_System"
+                    Click="MenuSetTheme_Click" />
+          <MenuItem Name="menuThemeLight"
+                    Header="_Light"
+                    Click="MenuSetTheme_Click" />
+          <MenuItem Name="menuThemeDark"
+                    Header="_Dark"
+                    Click="MenuSetTheme_Click" />
+        </MenuItem>
+      </MenuItem>
+
       <MenuItem Name="menu_Help"
           Header="_Help">
         <MenuItem Name="menuAbout"
@@ -76,14 +92,14 @@
     <ScrollViewer Name="scrlProperties"
             VerticalScrollBarVisibility="Auto"
             HorizontalScrollBarVisibility="Auto"
-            Background="White">
+            Background="{DynamicResource ThemeBackgroundBrush}">
 
-      <StackPanel Background="White" Orientation="Vertical">
+      <StackPanel Background="{DynamicResource ThemeBackgroundBrush}" Orientation="Vertical">
 
         <!-- Information Pane -->
 
         <StackPanel HorizontalAlignment="Stretch"
-                    Background="#f2f2f2">
+                    Background="{DynamicResource ThemeBackgroundBrush}">
           <Label Name="lblActiveStep"
                  Content="Editing Step: "
                  FontSize="18"

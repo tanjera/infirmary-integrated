@@ -16,7 +16,7 @@
   <DockPanel LastChildFill="True">
 
     <!--  Main Menu  -->
-    <Menu Background="White" DockPanel.Dock="Top">
+    <Menu Background="{DynamicResource ThemeBackgroundBrush}" DockPanel.Dock="Top">
 
       <MenuItem Name="menuDevice">
 	      <MenuItem Name="menuPauseSimulation" Click="MenuPauseSimulation_Click" 

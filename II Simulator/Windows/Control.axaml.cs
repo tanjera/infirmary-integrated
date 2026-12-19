@@ -156,6 +156,11 @@ namespace IISIM {
                 Instance.Settings.AudioEnabled ? Instance.Language.Localize ("BOOLEAN:On") : Instance.Language.Localize ("BOOLEAN:Off"));
             this.GetControl<MenuItem> ("menuSetLanguage").Header = Instance.Language.Localize ("PE:MenuSetLanguage");
 
+            this.GetControl<MenuItem> ("menuSetTheme").Header = Instance.Language.Localize ("MENU:ThemeSet");
+            this.GetControl<MenuItem> ("menuThemeSystem").Header = Instance.Language.Localize ("MENU:ThemeSystem");
+            this.GetControl<MenuItem> ("menuThemeLight").Header = Instance.Language.Localize ("MENU:ThemeLight");
+            this.GetControl<MenuItem> ("menuThemeDark").Header = Instance.Language.Localize ("MENU:ThemeDark");
+
             this.GetControl<MenuItem> ("menuHelp").Header = Instance.Language.Localize ("PE:MenuHelp");
             this.GetControl<MenuItem> ("menuCheckUpdate").Header = Instance.Language.Localize ("PE:MenuCheckUpdates");
             this.GetControl<MenuItem> ("menuAbout").Header = Instance.Language.Localize ("PE:MenuAboutProgram");
@@ -276,6 +281,8 @@ namespace IISIM {
                     Tag = v.ToString (),
                     Content = Instance.Language.Localize (FetalHeart_Rhythms.LookupString (v))
                 });
+            
+            UpdateThemeMenuChecks ();
         }
 
         private async Task InitUpgrade () {
@@ -696,7 +703,7 @@ namespace IISIM {
             }
 
             Instance.Settings.AudioEnabled = toSet;
-
+            
             await Dispatcher.UIThread.InvokeAsync (() => {
                 this.GetControl<MenuItem> ("menuToggleAudio").Header = String.Format ("{0}: {1}",
                     Instance.Language.Localize ("PE:MenuToggleAudio"),
@@ -1981,6 +1988,28 @@ namespace IISIM {
 
         private void MenuSetLanguage_Click (object s, RoutedEventArgs e)
             => _ = DialogLanguage (true);
+
+        private void MenuSetTheme_Click (object s, RoutedEventArgs e) {
+            II.Settings.Instance.Themes theme = s switch {
+                MenuItem { Name: "menuThemeLight" } => II.Settings.Instance.Themes.Light,
+                MenuItem { Name: "menuThemeDark" } => II.Settings.Instance.Themes.Dark,
+                _ => II.Settings.Instance.Themes.System
+            };
+
+            Instance.Settings.Theme = theme;
+            Instance.Settings.Save ();
+            
+            UpdateThemeMenuChecks ();
+            Instance.ApplyThemeVariant (theme);
+        }
+
+        private void UpdateThemeMenuChecks () {
+            if (Instance is null) return;
+
+            this.GetControl<MenuItem> ("menuThemeSystem").IsChecked = Instance.Settings.Theme == II.Settings.Instance.Themes.System;
+            this.GetControl<MenuItem> ("menuThemeLight").IsChecked = Instance.Settings.Theme == II.Settings.Instance.Themes.Light;
+            this.GetControl<MenuItem> ("menuThemeDark").IsChecked = Instance.Settings.Theme == II.Settings.Instance.Themes.Dark;
+        }
 
         private void MenuMirrorDeactivate_Click (object s, RoutedEventArgs e)
             => _ = MirrorDeactivate ();

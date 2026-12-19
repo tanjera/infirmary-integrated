@@ -15,13 +15,13 @@
 
   <Window.Styles>
     <Style Selector="TabControl">
-      <Setter Property="Background" Value="#f2f2f2" />
+      <Setter Property="Background" Value="{DynamicResource ThemeTabBackgroundBrush}" />
       <Setter Property="Padding" Value="0" />
       <Setter Property="Margin" Value="0" />
     </Style>
 
     <Style Selector="TabControl WrapPanel">
-      <Setter Property="Background" Value="#d2d2d2" />
+      <Setter Property="Background" Value="{DynamicResource ThemeTabStripBackgroundBrush}" />
     </Style>
 
     <Style Selector="TabItem">
@@ -33,16 +33,15 @@
     </Style>
 
     <Style Selector="TabItem:focus">
-      <Setter Property="Background" Value="#f2f2f2" />
+      <Setter Property="Background" Value="{DynamicResource ThemeTabBackgroundBrush}" />
     </Style>
 
     <Style Selector="TabItem:pointerover /template/ Border#PART_LayoutRoot">
-      <Setter Property="Background" Value="#f2f2f2" />
+      <Setter Property="Background" Value="{DynamicResource ThemeTabBackgroundBrush}" />
     </Style>
     
     <Style Selector="TabItem:selected">
-      <Setter Property="Foreground" Value="#000000" />
-      <Setter Property="Background" Value="#f2f2f2" />
+      <Setter Property="Background" Value="{DynamicResource ThemeTabBackgroundBrush}" />
     </Style>
   </Window.Styles>
 

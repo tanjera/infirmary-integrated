@@ -67,6 +67,8 @@ namespace IISIM {
             
             II.File.Init ();                                            // Init file structure (for config file, temp files)
             Settings.Load ();                                           // Load config file
+            ActualThemeVariantChanged += (_, _) => UpdateThemeBrushes (); // Re-resolve brushes when the OS appearance changes (System mode)
+            ApplyThemeVariant (Settings.Theme);                         // Apply the saved appearance theme (System/Light/Dark)
             Language = new (Settings.Language);                         // Load localization dictionary based on settings
 
             try {                                                       // try/catch in case LibVLC is not installed, fails, etc.
@@ -118,6 +120,31 @@ namespace IISIM {
                 Timer_Simulation.Unpause ();
                 Settings.State = II.Settings.Instance.States.Running;
             }
+        }
+
+        public void ApplyThemeVariant (II.Settings.Instance.Themes theme) {
+            /* System = follow the OS appearance (null), Light/Dark = override */
+            RequestedThemeVariant = theme switch {
+                II.Settings.Instance.Themes.Light => Avalonia.Styling.ThemeVariant.Light,
+                II.Settings.Instance.Themes.Dark => Avalonia.Styling.ThemeVariant.Dark,
+                _ => null
+            };
+            UpdateThemeBrushes ();
+        }
+
+        private void UpdateThemeBrushes () {
+            /* Resolve the effective appearance (requested, or the OS one for "System") */
+            var variant = RequestedThemeVariant ?? ActualThemeVariant;
+            bool light = variant != Avalonia.Styling.ThemeVariant.Dark;
+
+            if (Resources ["ThemeBackgroundBrush"] is Avalonia.Media.SolidColorBrush background)
+                background.Color = light ? Avalonia.Media.Colors.White : Avalonia.Media.Color.Parse ("#2B2B2B");
+
+            if (Resources ["ThemeBorderBrush"] is Avalonia.Media.SolidColorBrush border)
+                border.Color = light ? Avalonia.Media.Colors.Black : Avalonia.Media.Color.Parse ("#B0B0B0");
+
+            if (Resources ["ThemeLinkBrush"] is Avalonia.Media.SolidColorBrush link)
+                link.Color = light ? Avalonia.Media.Colors.Blue : Avalonia.Media.Color.Parse ("#64B5F6");
         }
         
         public void OnMenuAbout_Click (object sender, EventArgs e) {

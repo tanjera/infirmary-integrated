@@ -14,8 +14,8 @@
 	mc:Ignorable="d">
   <Window.Styles>
     <Style Selector="Label.url">
-      <Setter Property="Foreground" Value="Blue" />
-      <Setter Property="BorderBrush" Value="Blue" />
+      <Setter Property="Foreground" Value="{DynamicResource ThemeLinkBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeLinkBrush}" />
       <Setter Property="BorderThickness" Value="0, 0, 0, 1" />
     </Style>
   </Window.Styles>
