@@ -99,6 +99,8 @@ namespace IISE.Windows {
 
             PropertyDouble pdblT = this.GetControl<PropertyDouble> ("pdblT");
             PropertyDouble pdblCO = this.GetControl<PropertyDouble> ("pdblCO");
+            PropertyDouble pdblSystolicAmplitude = this.GetControl<PropertyDouble> ("pdblSystolicAmplitude");
+            PropertyDouble pdblDiastolicAmplitude = this.GetControl<PropertyDouble> ("pdblDiastolicAmplitude");
             PropertyDouble pdblQRSInterval = this.GetControl<PropertyDouble> ("pdblQRSInterval");
             PropertyDouble pdblQTcInterval = this.GetControl<PropertyDouble> ("pdblQTcInterval");
             PropertyDouble pdblInspiratoryRatio = this.GetControl<PropertyDouble> ("pdblInspiratoryRatio");
@@ -148,6 +150,8 @@ namespace IISE.Windows {
 
             pdblT.Init (PropertyDouble.Keys.T, 0.2, 0, 100);
             pdblCO.Init (PropertyDouble.Keys.CO, 0.1, 0, 20);
+            pdblSystolicAmplitude.Init (PropertyDouble.Keys.SystolicAmplitude, 0.1, -5.0, 5.0);
+            pdblDiastolicAmplitude.Init (PropertyDouble.Keys.DiastolicAmplitude, 0.1, -5.0, 5.0);
             pdblQRSInterval.Init (PropertyDouble.Keys.QRSInterval, 0.02, 0.04, 0.4);
             pdblQTcInterval.Init (PropertyDouble.Keys.QTcInterval, 0.02, 0.2, 0.8);
             pdblInspiratoryRatio.Init (PropertyDouble.Keys.RRInspiratoryRatio, 0.1, 0.1, 10);
@@ -201,6 +205,8 @@ namespace IISE.Windows {
 
             pdblT.PropertyChanged += UpdatePhysiology;
             pdblCO.PropertyChanged += UpdatePhysiology;
+            pdblSystolicAmplitude.PropertyChanged += UpdatePhysiology;
+            pdblDiastolicAmplitude.PropertyChanged += UpdatePhysiology;
             pdblQRSInterval.PropertyChanged += UpdatePhysiology;
             pdblQTcInterval.PropertyChanged += UpdatePhysiology;
             pdblInspiratoryRatio.PropertyChanged += UpdatePhysiology;
@@ -272,6 +278,8 @@ namespace IISE.Windows {
                     default: break;
                     case PropertyDouble.Keys.T: Physiology.T = e.Value ?? 0d; break;
                     case PropertyDouble.Keys.CO: Physiology.CO = e.Value ?? 0d; break;
+                    case PropertyDouble.Keys.SystolicAmplitude: Physiology.SystolicAmplitude = e.Value ?? 0d; break;
+                    case PropertyDouble.Keys.DiastolicAmplitude: Physiology.DiastolicAmplitude = e.Value ?? 0d; break;
                     case PropertyDouble.Keys.QRSInterval: Physiology.QRSInterval = e.Value ?? 0d; break;
                     case PropertyDouble.Keys.QTcInterval: Physiology.QTcInterval = e.Value ?? 0d; break;
                     case PropertyDouble.Keys.RRInspiratoryRatio: Physiology.RRIEI = e.Value ?? 0d; break;
@@ -439,6 +447,8 @@ namespace IISE.Windows {
             
             PropertyDouble pdblT = this.GetControl<PropertyDouble> ("pdblT");
             PropertyDouble pdblCO = this.GetControl<PropertyDouble> ("pdblCO");
+            PropertyDouble pdblSystolicAmplitude = this.GetControl<PropertyDouble> ("pdblSystolicAmplitude");
+            PropertyDouble pdblDiastolicAmplitude = this.GetControl<PropertyDouble> ("pdblDiastolicAmplitude");
             PropertyDouble pdblQRSInterval = this.GetControl<PropertyDouble> ("pdblQRSInterval");
             PropertyDouble pdblQTcInterval = this.GetControl<PropertyDouble> ("pdblQTcInterval");
             PropertyDouble pdblInspiratoryRatio = this.GetControl<PropertyDouble> ("pdblInspiratoryRatio");
@@ -494,6 +504,8 @@ namespace IISE.Windows {
 
             pdblT.IsEnabled = (Physiology != null);
             pdblCO.IsEnabled = (Physiology != null);
+            pdblSystolicAmplitude.IsEnabled = (Physiology != null);
+            pdblDiastolicAmplitude.IsEnabled = (Physiology != null);
             pdblQRSInterval.IsEnabled = (Physiology != null);
             pdblQTcInterval.IsEnabled = (Physiology != null);
             pdblInspiratoryRatio.IsEnabled = (Physiology != null);
@@ -544,6 +556,8 @@ namespace IISE.Windows {
 
                 await pdblT.Set (Physiology.VitalSignsSettings.T);
                 await pdblCO.Set (Physiology.VitalSignsSettings.CO);
+                await pdblSystolicAmplitude.Set (Physiology.SystolicAmplitude ?? 1d);
+                await pdblDiastolicAmplitude.Set (Physiology.DiastolicAmplitude ?? 1d);
                 await pdblQRSInterval.Set (Physiology.QRSInterval);
                 await pdblQTcInterval.Set (Physiology.QTcInterval);
                 await pdblInspiratoryRatio.Set (Physiology.VitalSignsSettings.RRIEI);

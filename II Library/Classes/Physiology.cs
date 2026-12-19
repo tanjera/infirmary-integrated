@@ -827,8 +827,8 @@ namespace II {
             sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "PMP", VitalSignsSettings.PMP));
             sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "ICP", VitalSignsSettings.ICP));
             sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "IAP", VitalSignsSettings.IAP));
-            sWrite.AppendLine (String.Format (CultureInfo.InvariantCulture, "{0}{1}:{2}", dent, "SystolicAmplitude", SystolicAmplitude));
-            sWrite.AppendLine (String.Format (CultureInfo.InvariantCulture, "{0}{1}:{2}", dent, "DiastolicAmplitude", DiastolicAmplitude));
+            sWrite.AppendLine (String.Format (CultureInfo.InvariantCulture, "{0}{1}:{2}", dent, "SystolicAmplitude", SystolicAmplitude ?? 1d));
+            sWrite.AppendLine (String.Format (CultureInfo.InvariantCulture, "{0}{1}:{2}", dent, "DiastolicAmplitude", DiastolicAmplitude ?? 1d));
 
             // Respiratory profile
             sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "Mechanically_Ventilated", MechanicallyVentilated));

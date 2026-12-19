@@ -145,6 +145,8 @@
             <iic:PropertyBP x:Name="pbpPBP" />
             <iic:PropertyInt x:Name="pintICP" />
             <iic:PropertyInt x:Name="pintIAP" />
+            <iic:PropertyDouble x:Name="pdblSystolicAmplitude" />
+            <iic:PropertyDouble x:Name="pdblDiastolicAmplitude" />
           </StackPanel>
         </Expander>
 

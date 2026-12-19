@@ -17,6 +17,8 @@ namespace IISE.Controls {
         public enum Keys {
             T,
             CO,
+            SystolicAmplitude,
+            DiastolicAmplitude,
             QRSInterval,
             QTcInterval,
             RRInspiratoryRatio,
@@ -52,7 +54,10 @@ namespace IISE.Controls {
                 default: break;
                 case Keys.T: lblKey.Content = "Temperature: "; break;
                 case Keys.CO: lblKey.Content = "Cardiac Output: "; break;
-
+                
+                case Keys.SystolicAmplitude: lblKey.Content = "Systolic Amplitude (Multiplier): "; break;
+                case Keys.DiastolicAmplitude: lblKey.Content = "Diastolic Amplitude (Multiplier): "; break;
+                
                 case Keys.QRSInterval:
                     lblKey.Content = "QRS Interval: ";
                     numValue.FormatString = "0.00";
