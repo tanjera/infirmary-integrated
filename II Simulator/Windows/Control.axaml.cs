@@ -196,6 +196,11 @@ namespace IISIM {
             this.GetControl<Label> ("lblPSP").Content = $"{Instance.Language.Localize ("PE:PulmonaryArteryPressure")}:";
             this.GetControl<Label> ("lblICP").Content = $"{Instance.Language.Localize ("PE:IntracranialPressure")}:";
             this.GetControl<Label> ("lblIAP").Content = $"{Instance.Language.Localize ("PE:IntraabdominalPressure")}:";
+            
+            this.GetControl<Label> ("lblSystolicAmplitude").Content 
+                = $"{Instance.Language.Localize ("PE:SystolicAmplitude")} ({Instance.Language.Localize ("PE:Multiplier").ToLowerInvariant()}):";
+            this.GetControl<Label> ("lblDiastolicAmplitude").Content 
+                = $"{Instance.Language.Localize ("PE:DiastolicAmplitude")} ({Instance.Language.Localize ("PE:Multiplier").ToLowerInvariant()}):";
 
             this.GetControl<Label> ("lblGroupRespiratoryProfile").Content = Instance.Language.Localize ("PE:RespiratoryProfile");
             this.GetControl<Label> ("lblRespiratoryRhythm").Content = $"{Instance.Language.Localize ("PE:RespiratoryRhythm")}:";
@@ -246,41 +251,68 @@ namespace IISIM {
             this.GetControl<CheckBox> ("chkAutoApplyChanges").IsChecked = Instance.Settings.AutoApplyChanges;
             this.GetControl<Button> ("btnParametersReset").IsEnabled = !Instance.Settings.AutoApplyChanges;
 
+            // Selected: holds ComboBox selections for persistence when rebuilding ItemCollections e.g. during
+            // language changes.
+            int selected;
+            
+            ComboBox cmbCardiacRhythm = this.GetControl<ComboBox> ("comboCardiacRhythm");
+            ItemCollection icCardiacRhythms = cmbCardiacRhythm.Items;
+            selected = cmbCardiacRhythm.SelectedIndex;
 
-            ItemCollection icCardiacRhythms = this.GetControl<ComboBox> ("comboCardiacRhythm").Items;
+            icCardiacRhythms.Clear ();
             foreach (CardiacRhythms.Values v in Enum.GetValues (typeof (CardiacRhythms.Values)))
                 icCardiacRhythms.Add (new ComboBoxItem () {
                     Content = Instance.Language.Localize (CardiacRhythms.LookupString (v))
                 });
+            cmbCardiacRhythm.SelectedIndex = selected;
 
-            ItemCollection icRespiratoryRhythms = this.GetControl<ComboBox> ("comboRespiratoryRhythm").Items;
+            ComboBox cmbRespiratoryRhythm = this.GetControl<ComboBox> ("comboRespiratoryRhythm");
+            ItemCollection icRespiratoryRhythms = cmbRespiratoryRhythm.Items;
+            selected = cmbRespiratoryRhythm.SelectedIndex;
+
+            icRespiratoryRhythms.Clear ();
             foreach (Respiratory_Rhythms.Values v in Enum.GetValues (typeof (Respiratory_Rhythms.Values)))
                 icRespiratoryRhythms.Add (new ComboBoxItem () {
                     Tag = v.ToString (),
                     Content = Instance.Language.Localize (Respiratory_Rhythms.LookupString (v))
                 });
+            cmbRespiratoryRhythm.SelectedIndex = selected;
 
-            ItemCollection icPACatheterPlacement = this.GetControl<ComboBox> ("comboPACatheterPlacement").Items;
+            ComboBox cmbPACatheterPlacement = this.GetControl<ComboBox> ("comboPACatheterPlacement");
+            ItemCollection icPACatheterPlacement = cmbPACatheterPlacement.Items;
+            selected = cmbPACatheterPlacement.SelectedIndex;
+
+            icPACatheterPlacement.Clear ();
             foreach (PulmonaryArteryRhythms.Values v in Enum.GetValues (typeof (PulmonaryArteryRhythms.Values)))
                 icPACatheterPlacement.Add (new ComboBoxItem () {
                     Tag = v.ToString (),
                     Content = Instance.Language.Localize (PulmonaryArteryRhythms.LookupString (v))
                 });
+            cmbPACatheterPlacement.SelectedIndex = selected;
 
-            
-            ItemCollection icCardiacAxes = this.GetControl<ComboBox> ("comboCardiacAxis").Items;
+            ComboBox cmbCardiacAxis = this.GetControl<ComboBox> ("comboCardiacAxis");
+            ItemCollection icCardiacAxes = cmbCardiacAxis.Items;
+            selected = cmbCardiacAxis.SelectedIndex;
+
+            icCardiacAxes.Clear ();
             foreach (Cardiac_Axes.Values v in Enum.GetValues (typeof (Cardiac_Axes.Values)))
                 icCardiacAxes.Add (new ComboBoxItem () {
                     Tag = v.ToString (),
                     Content = Instance.Language.Localize (Cardiac_Axes.LookupString (v))
                 });
+            cmbCardiacAxis.SelectedIndex = selected;
 
-            ItemCollection icFetalHeartRhythms = this.GetControl<ComboBox> ("comboFHRRhythm").Items;
+            ComboBox cmbFHRRhythm = this.GetControl<ComboBox> ("comboFHRRhythm");
+            ItemCollection icFetalHeartRhythms = cmbFHRRhythm.Items;
+            selected = cmbFHRRhythm.SelectedIndex;
+
+            icFetalHeartRhythms.Clear ();
             foreach (FetalHeart_Rhythms.Values v in Enum.GetValues (typeof (FetalHeart_Rhythms.Values)))
                 icFetalHeartRhythms.Add (new ComboBoxItem () {
                     Tag = v.ToString (),
                     Content = Instance.Language.Localize (FetalHeart_Rhythms.LookupString (v))
                 });
+            cmbFHRRhythm.SelectedIndex = selected;
             
             UpdateThemeMenuChecks ();
         }
@@ -1393,7 +1425,7 @@ namespace IISIM {
                 (int)(this.GetControl<NumericUpDown> ("numADBP")?.Value ?? 0),
                 Physiology.CalculateMAP ((int)(this.GetControl<NumericUpDown> ("numASBP")?.Value ?? 0), (int)(this.GetControl<NumericUpDown> ("numADBP")?.Value ?? 0)),
 
-                (float)(this.GetControl<NumericUpDown> ("numCO")?.Value ?? 0),
+                (double)(this.GetControl<NumericUpDown> ("numCO")?.Value ?? 0),
 
                 (PulmonaryArteryRhythms.Values)(Enum.GetValues (typeof (PulmonaryArteryRhythms.Values)).GetValue (
                     comboPACatheterPlacement.SelectedIndex < 0 ? 0 : comboPACatheterPlacement.SelectedIndex)
@@ -1406,6 +1438,9 @@ namespace IISIM {
 
                 (int)(this.GetControl<NumericUpDown> ("numICP")?.Value ?? 0),
                 (int)(this.GetControl<NumericUpDown> ("numIAP")?.Value ?? 0),
+                
+                (double)(this.GetControl<NumericUpDown> ("numSystolicAmplitude")?.Value ?? 1m),
+                (double)(this.GetControl<NumericUpDown> ("numDiastolicAmplitude")?.Value ?? 1m),
 
                 // Cardiac Profile
                 (int)(this.GetControl<NumericUpDown> ("numPacemakerCaptureThreshold")?.Value ?? 0),
@@ -1482,6 +1517,21 @@ namespace IISIM {
                 ],
                 
                 [
+                    (double)(this.GetControl<NumericUpDown>("numSAmp_I")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numSAmp_II")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numSAmp_III")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numSAmp_aVR")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numSAmp_aVL")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numSAmp_aVF")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numSAmp_V1")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numSAmp_V2")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numSAmp_V3")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numSAmp_V4")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numSAmp_V5")?.Value ?? 1),
+                    (double)(this.GetControl<NumericUpDown>("numSAmp_V6")?.Value ?? 1)
+                ],
+                
+                [
                     (double)(this.GetControl<NumericUpDown>("numR2Amp_I")?.Value ?? 1),
                     (double)(this.GetControl<NumericUpDown>("numR2Amp_II")?.Value ?? 1),
                     (double)(this.GetControl<NumericUpDown>("numR2Amp_III")?.Value ?? 1),
@@ -1496,20 +1546,6 @@ namespace IISIM {
                     (double)(this.GetControl<NumericUpDown>("numR2Amp_V6")?.Value ?? 0)
                 ],
                 
-                [
-                    (double)(this.GetControl<NumericUpDown>("numSAmp_I")?.Value ?? 1),
-                    (double)(this.GetControl<NumericUpDown>("numSAmp_II")?.Value ?? 1),
-                    (double)(this.GetControl<NumericUpDown>("numSAmp_III")?.Value ?? 1),
-                    (double)(this.GetControl<NumericUpDown>("numSAmp_aVR")?.Value ?? 1),
-                    (double)(this.GetControl<NumericUpDown>("numSAmp_aVL")?.Value ?? 1),
-                    (double)(this.GetControl<NumericUpDown>("numSAmp_aVF")?.Value ?? 1),
-                    (double)(this.GetControl<NumericUpDown>("numSAmp_V1")?.Value ?? 1),
-                    (double)(this.GetControl<NumericUpDown>("numSAmp_V2")?.Value ?? 1),
-                    (double)(this.GetControl<NumericUpDown>("numSAmp_V3")?.Value ?? 1),
-                    (double)(this.GetControl<NumericUpDown>("numSAmp_V4")?.Value ?? 1),
-                    (double)(this.GetControl<NumericUpDown>("numSAmp_V5")?.Value ?? 1),
-                    (double)(this.GetControl<NumericUpDown>("numSAmp_V6")?.Value ?? 1)
-                ],
                 [
                     (double)(this.GetControl<NumericUpDown>("numTAmp_I")?.Value ?? 1),
                     (double)(this.GetControl<NumericUpDown>("numTAmp_II")?.Value ?? 1),
@@ -1591,6 +1627,8 @@ namespace IISIM {
 
                     _applyBuffer.ICP,
                     _applyBuffer.IAP,
+                    _applyBuffer.SystolicAmplitude,
+                    _applyBuffer.DiastolicAmplitude,
 
                     _applyBuffer.PacemakerThreshold,
                     _applyBuffer.PulsusParadoxus,
@@ -1606,8 +1644,8 @@ namespace IISIM {
                     _applyBuffer.P2Amplitude,
                     _applyBuffer.QAmplitude,
                     _applyBuffer.RAmplitude,
-                    _applyBuffer.R2Amplitude,
                     _applyBuffer.SAmplitude,
+                    _applyBuffer.R2Amplitude,
                     _applyBuffer.TAmplitude,
                     
                     _applyBuffer.STElevation);
@@ -1700,6 +1738,8 @@ namespace IISIM {
                     this.GetControl<NumericUpDown> ("numPDP").Value = p.VitalSignsSettings.PDP;
                     this.GetControl<NumericUpDown> ("numICP").Value = p.VitalSignsSettings.ICP;
                     this.GetControl<NumericUpDown> ("numIAP").Value = p.VitalSignsSettings.IAP;
+                    this.GetControl<NumericUpDown> ("numSystolicAmplitude").Value = (decimal)(p.SystolicAmplitude ?? 1d);
+                    this.GetControl<NumericUpDown> ("numDiastolicAmplitude").Value = (decimal)(p.DiastolicAmplitude ?? 1d);
 
                     // Cardiac profile
                     this.GetControl<NumericUpDown> ("numPacemakerCaptureThreshold").Value = p.PacemakerThreshold;
@@ -1741,29 +1781,29 @@ namespace IISIM {
                     
                     if (p.P2Amplitude is not null) {
                         this.GetControl<NumericUpDown> ("numP2Amp_I").Value =
-                            (decimal)p.PAmplitude [(int)Lead.Values.ECGI];
+                            (decimal)p.P2Amplitude [(int)Lead.Values.ECGI];
                         this.GetControl<NumericUpDown> ("numP2Amp_II").Value =
-                            (decimal)p.PAmplitude [(int)Lead.Values.ECGII];
+                            (decimal)p.P2Amplitude [(int)Lead.Values.ECGII];
                         this.GetControl<NumericUpDown> ("numP2Amp_III").Value =
-                            (decimal)p.PAmplitude [(int)Lead.Values.ECGIII];
+                            (decimal)p.P2Amplitude [(int)Lead.Values.ECGIII];
                         this.GetControl<NumericUpDown> ("numP2Amp_aVR").Value =
-                            (decimal)p.PAmplitude [(int)Lead.Values.ECGAVR];
+                            (decimal)p.P2Amplitude [(int)Lead.Values.ECGAVR];
                         this.GetControl<NumericUpDown> ("numP2Amp_aVL").Value =
-                            (decimal)p.PAmplitude [(int)Lead.Values.ECGAVL];
+                            (decimal)p.P2Amplitude [(int)Lead.Values.ECGAVL];
                         this.GetControl<NumericUpDown> ("numP2Amp_aVF").Value =
-                            (decimal)p.PAmplitude [(int)Lead.Values.ECGAVF];
+                            (decimal)p.P2Amplitude [(int)Lead.Values.ECGAVF];
                         this.GetControl<NumericUpDown> ("numP2Amp_V1").Value =
-                            (decimal)p.PAmplitude [(int)Lead.Values.ECGV1];
+                            (decimal)p.P2Amplitude [(int)Lead.Values.ECGV1];
                         this.GetControl<NumericUpDown> ("numP2Amp_V2").Value =
-                            (decimal)p.PAmplitude [(int)Lead.Values.ECGV2];
+                            (decimal)p.P2Amplitude [(int)Lead.Values.ECGV2];
                         this.GetControl<NumericUpDown> ("numP2Amp_V3").Value =
-                            (decimal)p.PAmplitude [(int)Lead.Values.ECGV3];
+                            (decimal)p.P2Amplitude [(int)Lead.Values.ECGV3];
                         this.GetControl<NumericUpDown> ("numP2Amp_V4").Value =
-                            (decimal)p.PAmplitude [(int)Lead.Values.ECGV4];
+                            (decimal)p.P2Amplitude [(int)Lead.Values.ECGV4];
                         this.GetControl<NumericUpDown> ("numP2Amp_V5").Value =
-                            (decimal)p.PAmplitude [(int)Lead.Values.ECGV5];
+                            (decimal)p.P2Amplitude [(int)Lead.Values.ECGV5];
                         this.GetControl<NumericUpDown> ("numP2Amp_V6").Value =
-                            (decimal)p.PAmplitude [(int)Lead.Values.ECGV6];
+                            (decimal)p.P2Amplitude [(int)Lead.Values.ECGV6];
                     }
 
                     if (p.QAmplitude is not null) {
@@ -1847,31 +1887,31 @@ namespace IISIM {
                             (decimal)p.SAmplitude [(int)Lead.Values.ECGV6];
                     }
                     
-                    if (p.RAmplitude is not null) {
+                    if (p.R2Amplitude is not null) {
                         this.GetControl<NumericUpDown> ("numR2Amp_I").Value =
-                            (decimal)p.RAmplitude [(int)Lead.Values.ECGI];
+                            (decimal)p.R2Amplitude [(int)Lead.Values.ECGI];
                         this.GetControl<NumericUpDown> ("numR2Amp_II").Value =
-                            (decimal)p.RAmplitude [(int)Lead.Values.ECGII];
+                            (decimal)p.R2Amplitude [(int)Lead.Values.ECGII];
                         this.GetControl<NumericUpDown> ("numR2Amp_III").Value =
-                            (decimal)p.RAmplitude [(int)Lead.Values.ECGIII];
+                            (decimal)p.R2Amplitude [(int)Lead.Values.ECGIII];
                         this.GetControl<NumericUpDown> ("numR2Amp_aVR").Value =
-                            (decimal)p.RAmplitude [(int)Lead.Values.ECGAVR];
+                            (decimal)p.R2Amplitude [(int)Lead.Values.ECGAVR];
                         this.GetControl<NumericUpDown> ("numR2Amp_aVL").Value =
-                            (decimal)p.RAmplitude [(int)Lead.Values.ECGAVL];
+                            (decimal)p.R2Amplitude [(int)Lead.Values.ECGAVL];
                         this.GetControl<NumericUpDown> ("numR2Amp_aVF").Value =
-                            (decimal)p.RAmplitude [(int)Lead.Values.ECGAVF];
+                            (decimal)p.R2Amplitude [(int)Lead.Values.ECGAVF];
                         this.GetControl<NumericUpDown> ("numR2Amp_V1").Value =
-                            (decimal)p.RAmplitude [(int)Lead.Values.ECGV1];
+                            (decimal)p.R2Amplitude [(int)Lead.Values.ECGV1];
                         this.GetControl<NumericUpDown> ("numR2Amp_V2").Value =
-                            (decimal)p.RAmplitude [(int)Lead.Values.ECGV2];
+                            (decimal)p.R2Amplitude [(int)Lead.Values.ECGV2];
                         this.GetControl<NumericUpDown> ("numR2Amp_V3").Value =
-                            (decimal)p.RAmplitude [(int)Lead.Values.ECGV3];
+                            (decimal)p.R2Amplitude [(int)Lead.Values.ECGV3];
                         this.GetControl<NumericUpDown> ("numR2Amp_V4").Value =
-                            (decimal)p.RAmplitude [(int)Lead.Values.ECGV4];
+                            (decimal)p.R2Amplitude [(int)Lead.Values.ECGV4];
                         this.GetControl<NumericUpDown> ("numR2Amp_V5").Value =
-                            (decimal)p.RAmplitude [(int)Lead.Values.ECGV5];
+                            (decimal)p.R2Amplitude [(int)Lead.Values.ECGV5];
                         this.GetControl<NumericUpDown> ("numR2Amp_V6").Value =
-                            (decimal)p.RAmplitude [(int)Lead.Values.ECGV6];
+                            (decimal)p.R2Amplitude [(int)Lead.Values.ECGV6];
                     }
                     
                     if (p.TAmplitude is not null) {

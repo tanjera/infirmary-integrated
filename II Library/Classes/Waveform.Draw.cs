@@ -82,9 +82,14 @@ namespace II.Waveform {
             DampenAmplitude_PulsusParadoxus (p, ref amplitude);
             DampenAmplitude_DiastolicFillTime (p, ref amplitude);
 
+            List<PointD> t;
+
+            t = Plotting.StretchBySystoleRatio (Dictionary.SPO2Rhythm, p);
+            t = Plotting.AmplifyHemodynamics (t, Dictionary.SPO2Rhythm, p);
+
             return Plotting.Concatenate (new List<PointD> (),
-                Plotting.StretchBySystoleRatio (Dictionary.SPO2Rhythm, p), 
-                amplitude);
+                t, amplitude);
+            
         }
 
         public static List<PointD> RR_Rhythm (Physiology p, bool inspire, int resolution) {
@@ -108,12 +113,25 @@ namespace II.Waveform {
             DampenAmplitude_PulsusParadoxus (p, ref amplitude);
             VaryAmplitude_Random (0.1d, ref amplitude);
 
+            
+            List<PointD> t;
+            
+            t = Plotting.Stretch ( // Lerp to change waveform based on intracranial compliance due to ICP
+                Plot.Lerp (Dictionary.ICPHighCompliance, Dictionary.ICPLowCompliance,
+                    Math.Clamp (Math.InverseLerp (15, 25, p.ICP), 0, 1)), // ICP compliance coefficient
+                p.GetHRInterval);
+            
+            /* Don't apply AmplifyHemodynamics() here! It will likely just give undesired results for the end user on
+             * the ICP waveform, since ICP waves are reflections of vessel expansion within the cranium affected by
+             * intracranial pressure vs. tissue compliance. The end user will expect compliance to decrease with
+             * increasing pressures, but not "systolic" and "diastolic" portions of the waveform to be altered by
+             * nuanced cardiac hemodynamics.
+             */ 
+
             return Plotting.Concatenate (new List<PointD> (),
-                Plotting.Stretch (  // Lerp to change waveform based on intracranial compliance due to ICP
-                    Plot.Lerp (Dictionary.ICPHighCompliance, Dictionary.ICPLowCompliance,
-                        Math.Clamp (Math.InverseLerp (15, 25, p.ICP), 0, 1)),    // ICP compliance coefficient
-                    p.GetHRInterval),
-                amplitude);
+                t, amplitude);
+            
+            
         }
 
         public static List<PointD> IAP_Rhythm (bool isInspiration, Physiology p, double amplitude) {
@@ -121,12 +139,16 @@ namespace II.Waveform {
             DampenAmplitude_PulsusAlternans (p, ref amplitude);
             DampenAmplitude_PulsusParadoxus (p, ref amplitude);
             VaryAmplitude_Random (0.1d, ref amplitude);
+            
+            List<PointD> t;
 
             // Abdominal pressure increase on inspiration
+            t = Plotting.Stretch (Dictionary.IAPDefault,
+                isInspiration ? p.GetRRIntervalInspiratory : p.GetRRIntervalExpiratory);
+            t = Plotting.AmplifyHemodynamics (t, Dictionary.IAPDefault, p);
+
             return Plotting.Concatenate (new List<PointD> (),
-                Plotting.Stretch (Dictionary.IAPDefault, 
-                    isInspiration ? p.GetRRIntervalInspiratory : p.GetRRIntervalExpiratory),
-                amplitude);
+                t, amplitude);
         }
 
         public static List<PointD> ABP_Rhythm (Physiology p, double amplitude) {
@@ -135,51 +157,74 @@ namespace II.Waveform {
             DampenAmplitude_PulsusParadoxus (p, ref amplitude);
             DampenAmplitude_DiastolicFillTime (p, ref amplitude);
 
+            List<PointD> t;
+            
+            t = Plotting.StretchBySystoleRatio (Dictionary.ABPDefault, p);
+            t = Plotting.AmplifyHemodynamics (t, Dictionary.ABPDefault, p);
+                
             return Plotting.Concatenate (new List<PointD> (),
-                Plotting.StretchBySystoleRatio(Dictionary.ABPDefault, p),
-                amplitude);
+                t, amplitude);
         }
 
         public static List<PointD> CVP_Rhythm (Physiology p, double amplitude) {
             MagnifyAmplitude_IntrathoracicPressure (p, ref amplitude);
             DampenAmplitude_EctopicBeat (p, ref amplitude);
             DampenAmplitude_DiastolicFillTime (p, ref amplitude);
+            
+            List<PointD> t;
+            
+            if (p.CardiacRhythm.HasAtrialPulse && !p.CardiacRhythm.AberrantBeat) {
+                t = Plotting.StretchBySystoleRatio (Dictionary.CVPAtrioventricular, p);
+                t = Plotting.AmplifyHemodynamics (t, Dictionary.CVPAtrioventricular, p);
 
-            if (p.CardiacRhythm.HasAtrialPulse && !p.CardiacRhythm.AberrantBeat)
                 return Plotting.Concatenate (new List<PointD> (),
-                    Plotting.StretchBySystoleRatio (Dictionary.CVPAtrioventricular, p),
-                    amplitude);
-            else
+                    t, amplitude);
+            } else {
+                t = Plotting.StretchBySystoleRatio (Dictionary.CVPVentricular, p);
+                t = Plotting.AmplifyHemodynamics (t, Dictionary.CVPVentricular, p);
+
                 return Plotting.Concatenate (new List<PointD> (),
-                    Plotting.StretchBySystoleRatio (Dictionary.CVPVentricular, p),
-                    amplitude);
+                    t, amplitude);
+            }
         }
 
         public static List<PointD> RV_Rhythm (Physiology p, double amplitude) {
             MagnifyAmplitude_IntrathoracicPressure (p, ref amplitude);
             DampenAmplitude_EctopicBeat (p, ref amplitude);
 
+            List<PointD> t;
+            
+            t = Plotting.StretchBySystoleRatio (Dictionary.RVDefault, p);
+            t = Plotting.AmplifyHemodynamics (t, Dictionary.RVDefault, p);
+
             return Plotting.Concatenate (new List<PointD> (),
-                Plotting.StretchBySystoleRatio (Dictionary.RVDefault, p),
-                amplitude);
+                t, amplitude);
         }
 
         public static List<PointD> PA_Rhythm (Physiology p, double amplitude) {
             MagnifyAmplitude_IntrathoracicPressure (p, ref amplitude);
             DampenAmplitude_EctopicBeat (p, ref amplitude);
+            
+            List<PointD> t;
+            
+            t = Plotting.StretchBySystoleRatio (Dictionary.PADefault, p);
+            t = Plotting.AmplifyHemodynamics (t, Dictionary.PADefault, p);
 
             return Plotting.Concatenate (new List<PointD> (),
-                Plotting.StretchBySystoleRatio (Dictionary.PADefault, p),
-                amplitude);
+                t, amplitude);
         }
 
         public static List<PointD> PCW_Rhythm (Physiology p, double amplitude) {
             MagnifyAmplitude_IntrathoracicPressure (p, ref amplitude);
             DampenAmplitude_EctopicBeat (p, ref amplitude);
 
+            List<PointD> t;
+            
+            t = Plotting.StretchBySystoleRatio (Dictionary.PCWDefault, p);
+            t = Plotting.AmplifyHemodynamics (t, Dictionary.PCWDefault, p);
+
             return Plotting.Concatenate (new List<PointD> (),
-                Plotting.StretchBySystoleRatio (Dictionary.PCWDefault, p),
-                amplitude);
+                t, amplitude);
         }
 
         public static List<PointD> IABP_Balloon_Rhythm (Physiology p, double amplitude) {
@@ -193,18 +238,31 @@ namespace II.Waveform {
             DampenAmplitude_PulsusAlternans (p, ref amplitude);
             DampenAmplitude_PulsusParadoxus (p, ref amplitude);
 
-            if (!p.CardiacRhythm.HasVentricularPulse)
+            List<PointD> t;
+
+            if (!p.CardiacRhythm.HasVentricularPulse) {
+                t = Plotting.Stretch (Dictionary.IABPArterialNonpulsatile, p.GetHRInterval);
+                t = Plotting.AmplifyHemodynamics (t, Dictionary.IABPArterialNonpulsatile, p);
+
                 return Plotting.Concatenate (new List<PointD> (),
-                    Plotting.Stretch (Dictionary.IABPArterialNonpulsatile, p.GetHRInterval),
-                    amplitude);
-            else if (p.CardiacRhythm.AberrantBeat)
+                    t, amplitude);
+
+            } else if (p.CardiacRhythm.AberrantBeat) {
+                t = Plotting.Stretch (Dictionary.IABPArterialEctopic, p.GetHRInterval);
+                t = Plotting.AmplifyHemodynamics (t, Dictionary.IABPArterialEctopic, p);
+
                 return Plotting.Concatenate (new List<PointD> (),
-                    Plotting.Stretch (Dictionary.IABPArterialEctopic, p.GetHRInterval),
-                    amplitude);
-            else
+                    t, amplitude);
+                
+            } else {
+                t = Plotting.Stretch (Dictionary.IABPArterialDefault,
+                    Physiology.CalculateHRInterval (p
+                        .GetLastVS (Physiology.PhysiologyEventTypes.CardiacVentricularElectric).HR));
+                t = Plotting.AmplifyHemodynamics (t, Dictionary.IABPArterialDefault, p);
+
                 return Plotting.Concatenate (new List<PointD> (),
-                    Plotting.Stretch (Dictionary.IABPArterialDefault, Physiology.CalculateHRInterval (p.GetLastVS (Physiology.PhysiologyEventTypes.CardiacVentricularElectric).HR)),
-                    amplitude);
+                    t, amplitude);
+            }
         }
 
         public static List<PointD> FHR_Rhythm (Physiology p) {
@@ -671,7 +729,7 @@ namespace II.Waveform {
             // Always Amplify() before TransformToLead()
             
             t = Plotting.StretchBySystoleRatio (Dictionary.ECGIdioventricular, p);
-            t = Plotting.Amplify (t, Dictionary.ECGIdioventricular, p, l);
+            t = Plotting.AmplifyElectrophysiology (t, Dictionary.ECGIdioventricular, p, l);
             t = Plotting.TransformToLead (t, BaseLeadCoeff [(int)l.Value, (int)WavePart.QRST]);
             
             return Plotting.Concatenate (new List<PointD> (), 

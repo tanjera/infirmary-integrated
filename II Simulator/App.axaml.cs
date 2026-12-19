@@ -140,6 +140,9 @@ namespace IISIM {
             if (Resources ["ThemeBackgroundBrush"] is Avalonia.Media.SolidColorBrush background)
                 background.Color = light ? Avalonia.Media.Colors.White : Avalonia.Media.Color.Parse ("#2B2B2B");
 
+            if (Resources ["ThemeNestedBackgroundBrush"] is Avalonia.Media.SolidColorBrush nested)
+                nested.Color = light ? Avalonia.Media.Color.Parse ("#f2f2f2") : Avalonia.Media.Color.Parse ("#2B2B2B");
+            
             if (Resources ["ThemeBorderBrush"] is Avalonia.Media.SolidColorBrush border)
                 border.Color = light ? Avalonia.Media.Colors.Black : Avalonia.Media.Color.Parse ("#B0B0B0");
 

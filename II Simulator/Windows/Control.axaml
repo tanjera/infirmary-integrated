@@ -61,6 +61,10 @@
       </Setter>
     </Style>
 	  
+	  <Style Selector="HeaderedContentControl.nested">
+		  <Setter Property="Background" Value="{DynamicResource ThemeNestedBackgroundBrush}" />
+	  </Style>
+	  
 	<Style Selector="Grid.groupbox">
 	  <Setter Property="Margin" Value="3, 10, 3, 3" />
 	</Style>
@@ -699,6 +703,7 @@
                     <RowDefinition />
                     <RowDefinition />
                     <RowDefinition />
+                    <RowDefinition />
                   </Grid.RowDefinitions>
                   <Grid.ColumnDefinitions>
                     <ColumnDefinition />
@@ -874,6 +879,41 @@
 										Maximum="50"
 										Minimum="-50"
 										ValueChanged="OnUIPhysiologyParameter_Changed" />
+                  
+                  <Label
+	                  Name="lblSystolicAmplitude"
+	                  Grid.Row="8"
+	                  Grid.Column="0" />
+                  <NumericUpDown
+	                  Name="numSystolicAmplitude"
+	                  Grid.Row="8"
+	                  Grid.Column="1"
+	                  Classes="vitals"
+	                  FormatString="{}{0:#0.0}"
+	                  Increment="0.1"
+	                  KeyDown="OnUIPhysiologyParameter_KeyDown"
+	                  LostFocus="OnUIPhysiologyParameter_LostFocus"
+	                  Maximum="5"
+	                  Minimum="-5"
+	                  ValueChanged="OnUIPhysiologyParameter_Changed" />
+                  
+                  
+                  <Label
+	                  Name="lblDiastolicAmplitude"
+	                  Grid.Row="9"
+	                  Grid.Column="0" />
+                  <NumericUpDown
+	                  Name="numDiastolicAmplitude"
+	                  Grid.Row="9"
+	                  Grid.Column="1"
+	                  Classes="vitals"
+	                  FormatString="{}{0:#0.0}"
+	                  Increment="0.1"
+	                  KeyDown="OnUIPhysiologyParameter_KeyDown"
+	                  LostFocus="OnUIPhysiologyParameter_LostFocus"
+	                  Maximum="5"
+	                  Minimum="-5"
+	                  ValueChanged="OnUIPhysiologyParameter_Changed" />
                 </Grid>
               </Expander>
             </Border>
@@ -1110,7 +1150,7 @@
 										Grid.Row="8"
 										Grid.Column="0"
 										Grid.ColumnSpan="2"
-										Classes="groupbox"
+										Classes="nested groupbox"
 										Header="Header">
                     <Grid Classes="groupbox">
                       <Grid.RowDefinitions>
@@ -1297,7 +1337,7 @@
 										Grid.Row="9"
 										Grid.Column="0"
 										Grid.ColumnSpan="2"
-										Classes="groupbox"
+										Classes="nested groupbox"
 										Header="Header">
                     <Grid Classes="groupbox">
                       <Grid.RowDefinitions>
@@ -1484,7 +1524,7 @@
 										Grid.Row="10"
 										Grid.Column="0"
 										Grid.ColumnSpan="2"
-										Classes="groupbox"
+										Classes="nested groupbox"
 										Header="Header">
                     <Grid Classes="groupbox">
                       <Grid.RowDefinitions>
@@ -1671,7 +1711,7 @@
 										Grid.Row="11"
 										Grid.Column="0"
 										Grid.ColumnSpan="2"
-										Classes="groupbox"
+										Classes="nested groupbox"
 										Header="Header">
                     <Grid Classes="groupbox">
                       <Grid.RowDefinitions>
@@ -1858,7 +1898,7 @@
 										Grid.Row="12"
 										Grid.Column="0"
 										Grid.ColumnSpan="2"
-										Classes="groupbox"
+										Classes="nested groupbox"
 										Header="Header">
                     <Grid Classes="groupbox">
                       <Grid.RowDefinitions>
@@ -2045,7 +2085,7 @@
 										Grid.Row="13"
 										Grid.Column="0"
 										Grid.ColumnSpan="2"
-										Classes="groupbox"
+										Classes="nested groupbox"
 										Header="Header">
                     <Grid Classes="groupbox">
                       <Grid.RowDefinitions>
@@ -2232,7 +2272,7 @@
 										Grid.Row="14"
 										Grid.Column="0"
 										Grid.ColumnSpan="2"
-										Classes="groupbox"
+										Classes="nested groupbox"
 										Header="Header">
                     <Grid Classes="groupbox">
                       <Grid.RowDefinitions>
@@ -2419,7 +2459,7 @@
 										Grid.Row="15"
 										Grid.Column="0"
 										Grid.ColumnSpan="2"
-										Classes="groupbox"
+										Classes="nested groupbox"
 										Header="Header">
                     <Grid Classes="groupbox">
                       <Grid.RowDefinitions>

@@ -32,6 +32,7 @@ namespace II {
         public CardiacRhythms CardiacRhythm = new ();
         public Respiratory_Rhythms RespiratoryRhythm = new ();
         public PulmonaryArteryRhythms PulmonaryArteryPlacement = new ();
+        public double? SystolicAmplitude, DiastolicAmplitude;
 
         /* Respiratory profile (partial) */
         public bool MechanicallyVentilated;
@@ -203,6 +204,7 @@ namespace II {
                     22, 12, 16,
                     8,
                     1,
+                    1d, 1d,
 
                     // Cardiac profile
                     50,
@@ -686,6 +688,8 @@ namespace II {
                             case "PMP": VitalSignsSettings.PMP = int.Parse (pValue); break;
                             case "ICP": VitalSignsSettings.ICP = int.Parse (pValue); break;
                             case "IAP": VitalSignsSettings.IAP = int.Parse (pValue); break;
+                            case "SystolicAmplitude": SystolicAmplitude = double.Parse (pValue, CultureInfo.InvariantCulture); break;
+                            case "DiastolicAmplitude": DiastolicAmplitude = double.Parse (pValue, CultureInfo.InvariantCulture); break;
 
                             // Respiratory profile
                             case "Mechanically_Ventilated": MechanicallyVentilated = bool.Parse (pValue); break;
@@ -823,6 +827,8 @@ namespace II {
             sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "PMP", VitalSignsSettings.PMP));
             sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "ICP", VitalSignsSettings.ICP));
             sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "IAP", VitalSignsSettings.IAP));
+            sWrite.AppendLine (String.Format (CultureInfo.InvariantCulture, "{0}{1}:{2}", dent, "SystolicAmplitude", SystolicAmplitude));
+            sWrite.AppendLine (String.Format (CultureInfo.InvariantCulture, "{0}{1}:{2}", dent, "DiastolicAmplitude", DiastolicAmplitude));
 
             // Respiratory profile
             sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "Mechanically_Ventilated", MechanicallyVentilated));
@@ -918,6 +924,7 @@ namespace II {
                     PulmonaryArteryRhythms.Values paPlacement,
                     int psp, int pdp, int pmp,
                     int icp, int iap,
+                    double? sysAmp, double? diastAmp,
 
                     // Cardiac profile
                     int pacerThreshold,
@@ -930,8 +937,8 @@ namespace II {
                     double []? p2Amp,
                     double []? qAmp,
                     double []? rAmp,
-                    double []? r2Amp,
                     double []? sAmp,
+                    double []? r2Amp,
                     double []? tAmp,
                     double []? stElev) {
             Updated = DateTime.UtcNow;
@@ -970,6 +977,8 @@ namespace II {
             VitalSignsSettings.PMP = pmp;
             VitalSignsSettings.ICP = icp;
             VitalSignsSettings.IAP = iap;
+            SystolicAmplitude = sysAmp;
+            DiastolicAmplitude = diastAmp;
 
             // Cardiac profile
             PacemakerThreshold = pacerThreshold;

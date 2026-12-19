@@ -34,8 +34,85 @@ namespace II.Waveform {
             // to the lead coefficient.
             return Multiply (original, coeff);
         }
+
+        public static List<PointD> AmplifyHemodynamics (List<PointD> original, Plot reference, Physiology p) {
+            // Modify each vertex in place for a single hemodynamic waveform, assuming the hemodynamic progression
+            // is presented in sections of null/default -> systolic -> diastolic -> null/default
+            
+            // Amplitude changes are ramped in/out for the section at its boundaries. Spillover of amplification
+            // (systolic <-> diastolic) implemented
+
+            double edgeSmooth = 0.1d;                               // The % of the section to lerp/smooth
+            int totSys = 0, totDiast = 0;
+            int stSys = -1, endSys = -1, stDiast = -1, endDiast = -1;
+            int totVert = System.Math.Min (original.Count, reference.Vertices.Count);
+
+            // Iterate forwards, get totals and starting section indices
+            for (int i = 0; i < totVert; i++) {
+                if (reference.Vertices[i].Waveform == Vertex.Waveforms.Systolic) {
+                    totSys += 1;
+                    if (stSys < 0) {
+                        stSys = i;
+                    }
+                } else if (reference.Vertices[i].Waveform == Vertex.Waveforms.Diastolic){
+                    totDiast +=1;
+                    if (stDiast < 0) {
+                        stDiast = i;
+                    }
+                }
+            }
+            
+            // Iterate backwards, get ending section indices
+            for (int i = totVert - 1; i >= 0; i--) {   
+                if (endSys < 0 && reference.Vertices[i].Waveform == Vertex.Waveforms.Systolic) {
+                    endSys = i;
+                } else if (endDiast < 0 && reference.Vertices[i].Waveform == Vertex.Waveforms.Diastolic){
+                    endDiast = i;
+                }
+            }
+
+            // Iterate over vertices, amplify as needed and apply smoothing implementation
+            for (int i = 0; i < totVert; i++) {
+                switch (reference.Vertices[i].Waveform) {
+                    
+                    case Vertex.Waveforms.Systolic:
+                        // Note: smoothing the start of systole just gives visual artifact- don't do it
+                        
+                        if (i > System.Math.Floor(endSys - (totSys * edgeSmooth))) {
+                            // Smooth the end edge of systole with growing effect of diastolic amplitude
+                            double il = Math.InverseLerp (endSys, System.Math.Floor (endSys - (totSys * edgeSmooth)), i);
+                            original [i].Y = (original[i].Y * (1 - il) * (p.DiastolicAmplitude ?? 1d)) 
+                                             + (original[i].Y * (p.SystolicAmplitude ?? 1d) * il);
+                        } else {
+                            // Apply amplitude to main/center range of systole
+                            original [i].Y *= p.SystolicAmplitude ?? 1d;
+                        }
+                        break;
+                    
+                    case Vertex.Waveforms.Diastolic:
+                        
+                        if (i < System.Math.Ceiling(stDiast - (totDiast * edgeSmooth))) {
+                            // Smooth the starting edge of diastole
+                            double il = Math.InverseLerp (stDiast, System.Math.Ceiling (stDiast + (totDiast * edgeSmooth)), i);
+                            original [i].Y = (original[i].Y * (1 - il) * (p.SystolicAmplitude ?? 1d)) 
+                                             + (original[i].Y * (p.DiastolicAmplitude ?? 1d) * il);
+                        } else if (i > System.Math.Floor(endDiast - (totDiast * edgeSmooth))) {
+                            // Smooth the end edge of diastole
+                            double il = Math.InverseLerp (endDiast, System.Math.Floor (endDiast - (totDiast * edgeSmooth)), i);
+                            original [i].Y = (original[i].Y * (1 - il)) + (original[i].Y * (p.DiastolicAmplitude ?? 1d) * il);
+                        } else {
+                            // Apply amplitude to main/center range of diastole
+                            original [i].Y *= p.DiastolicAmplitude ?? 1d;
+                        }
+                        
+                        break;
+                }
+            }
+            
+            return original;
+        }
         
-        public static List<PointD> Amplify (List<PointD> original, Plot reference, Physiology p, Lead l) {
+        public static List<PointD> AmplifyElectrophysiology (List<PointD> original, Plot reference, Physiology p, Lead l) {
             // Modify each vertex in place, applying every matching factor in list order.
             
             /* Note re: amplitude effects for waves that do *not* return to baseline (such as Q/R/S):
