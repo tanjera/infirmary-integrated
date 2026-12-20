@@ -4,6 +4,8 @@ using Avalonia.Controls.ApplicationLifetimes;
 
 using System;
 
+using Velopack;
+
 namespace IISIM {
 
     internal class Program {
@@ -12,6 +14,10 @@ namespace IISIM {
         // SynchronizationContext-reliant code before AppMain is called: things aren't initialized
         // yet and stuff might break.
         public static void Main (string [] args) {
+            // Bootstrap Velopack so any pending updates are applied before the app starts.
+            // This must run before Avalonia initializes.
+            VelopackApp.Build ().Run ();
+
             BuildAvaloniaApp ()
             .StartWithClassicDesktopLifetime (args);
         }

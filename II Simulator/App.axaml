@@ -4,9 +4,10 @@
 	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <Application.Resources>
     <SolidColorBrush x:Key="ThemeBackgroundBrush" Color="White" />
-    <SolidColorBrush x:Key="ThemeNestedBackgroundBrush" Color="White" />
-    <SolidColorBrush x:Key="ThemeBorderBrush" Color="Black" />
-    <SolidColorBrush x:Key="ThemeLinkBrush" Color="Blue" />
+    <SolidColorBrush x:Key="ThemeNestedBackgroundBrush" Color="#f2f2f2" />
+    <SolidColorBrush x:Key="SystemRegionBrush" Color="#f2f2f2" />
+    <SolidColorBrush x:Key="ThemeBorderBrush" Color="#D0D0D0" />
+    <SolidColorBrush x:Key="ThemeLinkBrush" Color="#1976D2" />
   </Application.Resources>
   <Application.Styles>
     <FluentTheme>
@@ -14,6 +15,24 @@
         <ColorPaletteResources x:Key="Dark" BaseHigh="#D4D4D8" />
       </FluentTheme.Palettes>
     </FluentTheme>
+
+    <Style Selector="TextBlock.item">
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Margin" Value="5,2" />
+    </Style>
+
+    <Style Selector="TextBox.item">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="Margin" Value="5,1" />
+    </Style>
+
+    <Style Selector="Label.url">
+      <Setter Property="Foreground" Value="{DynamicResource ThemeLinkBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeLinkBrush}" />
+      <Setter Property="BorderThickness" Value="0, 0, 0, 1" />
+    </Style>
   </Application.Styles>
   <NativeMenu.Menu>
     <NativeMenu>

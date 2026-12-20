@@ -34,14 +34,14 @@ namespace Tests {
 
                 string saved = source.Save ();
 
-                Assert.AreEqual (InvariantValues (source.PAmplitude), GetFieldValue (saved, "PAmplitude"));
-                Assert.AreEqual (InvariantValues (source.P2Amplitude), GetFieldValue (saved, "P2Amplitude"));
-                Assert.AreEqual (InvariantValues (source.QAmplitude), GetFieldValue (saved, "QAmplitude"));
-                Assert.AreEqual (InvariantValues (source.RAmplitude), GetFieldValue (saved, "RAmplitude"));
-                Assert.AreEqual (InvariantValues (source.SAmplitude), GetFieldValue (saved, "SAmplitude"));
-                Assert.AreEqual (InvariantValues (source.R2Amplitude), GetFieldValue (saved, "R2Amplitude"));
-                Assert.AreEqual (InvariantValues (source.TAmplitude), GetFieldValue (saved, "TAmplitude"));
-                Assert.AreEqual (InvariantValues (source.STElevation), GetFieldValue (saved, "STElevation"));
+                Assert.AreEqual (InvariantValues (source.PAmplitude), GetFieldValue (saved, "P_Amplitude"));
+                Assert.AreEqual (InvariantValues (source.P2Amplitude), GetFieldValue (saved, "P2_Amplitude"));
+                Assert.AreEqual (InvariantValues (source.QAmplitude), GetFieldValue (saved, "Q_Amplitude"));
+                Assert.AreEqual (InvariantValues (source.RAmplitude), GetFieldValue (saved, "R_Amplitude"));
+                Assert.AreEqual (InvariantValues (source.SAmplitude), GetFieldValue (saved, "S_Amplitude"));
+                Assert.AreEqual (InvariantValues (source.R2Amplitude), GetFieldValue (saved, "R2_Amplitude"));
+                Assert.AreEqual (InvariantValues (source.TAmplitude), GetFieldValue (saved, "T_Amplitude"));
+                Assert.AreEqual (InvariantValues (source.STElevation), GetFieldValue (saved, "ST_Elevation"));
 
                 loaded.PAmplitude = new double [AmplitudeLength];
                 loaded.P2Amplitude = new double [AmplitudeLength];

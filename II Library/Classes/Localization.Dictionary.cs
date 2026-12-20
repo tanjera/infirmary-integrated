@@ -412,13 +412,17 @@ namespace II.Localization {
 			{"MIRROR:ErrorServerInaccessible",                            "The mirroring server could not be reached. Please ensure the server address was entered correctly and that you are connected to the network."},
 			{"MIRROR:ErrorServerEmptyResponse",                           "The mirroring server gave an invalid response. Please ensure you entered the correct accession key, password, and server address."},
 			{"UPGRADE:Upgrade",                                           "Upgrade Infirmary Integrated"},
+			{"UPGRADE:UpdateTitle",                                       "Update Available"},
+			{"UPGRADE:Ignore30Days",                                      "Ignore for 30 days"},
 			{"UPGRADE:NoUpdateAvailable",                                 "Your version of Infirmary Integrated is up to date."},
 			{"UPGRADE:UpdateAvailable",                                   "A new version of Infirmary Integrated is available. Would you like to upgrade now?"},
 			{"UPGRADE:DownloadInstall",                                   "Download and Install Now"},
-			{"UPGRADE:OpenDownloadPage",                                  "Open Download Website"},
 			{"UPGRADE:Later",                                             "Remind Me Later"},
 			{"UPGRADE:Mute",                                              "Don't Remind Me"},
 			{"UPGRADE:Downloading",                                       "Download in process. The installer will run when it is finished downloading."},
+			{"UPGRADE:Updating",                                          "Updating. This may take a few minutes."},
+			{"UPGRADE:RestartNeeded",                                     "The update was installed. The application will restart now."},
+			{"NOTIFY:Close",                                              "Close"},
 		};
 
 		static Dictionary<string, string> AMH = new Dictionary<string, string> () {
@@ -826,13 +830,17 @@ namespace II.Localization {
 			{"MIRROR:ErrorServerInaccessible",                            "የማንጸባረቂያ አገልጋዩ ሊደረስበት አልቻለም። እባክዎ የአገልጋይ አድራሻው በትክክል መገባቱን እና ከአውታረ መረቡ ጋር መገናኘትዎን ያረጋግጡ።"},
 			{"MIRROR:ErrorServerEmptyResponse",                           "የማንጸባረቂያ አገልጋዩ የተሳሳተ ምላሽ ሰጥቷል። እባክዎን ትክክለኛውን የመግቢያ ቁልፍ፣ የይለፍ ቃል እና የአገልጋይ አድራሻ ማስገባትዎን ያረጋግጡ።"},
 			{"UPGRADE:Upgrade",                                           "አሻሽል"},
+			{"UPGRADE:UpdateTitle",                                       "ዝማኔ ይገኛል"},
+			{"UPGRADE:Ignore30Days",                                      "ለ30 ቀናት ችላ በል"},
 			{"UPGRADE:NoUpdateAvailable",                                 "የመተግበሪያዎ ስሪት ወቅታዊ ነው"},
 			{"UPGRADE:UpdateAvailable",                                   "የመተግበሪያው አዲስ ስሪት ይገኛል። አሁን ማዘመን ይፈልጋሉ?"},
 			{"UPGRADE:DownloadInstall",                                   "አሁን ያውርዱ እና ይጫኑ"},
-			{"UPGRADE:OpenDownloadPage",                                  "ድር ጣቢያ ይክፈቱ"},
 			{"UPGRADE:Later",                                             "መጨረሻ ላይ አስታውሰኝ"},
 			{"UPGRADE:Mute",                                              "ድጋሜ አትነግረኝ"},
 			{"UPGRADE:Downloading",                                       "ማውረዱ በሂደት ላይ ነው። ጫኝው መጫኑን ሲያጠናቅቅ ይሠራል።"},
+			{"UPGRADE:Updating",                                          "በማዘመን ላይ። ይህ ጥቂት ደቂቃዎችን ሊወስድ ይችላል።"},
+			{"UPGRADE:RestartNeeded",                                     "ዝማኔው ተጭኗል። መተግበሪያው አሁን እንደገና ይጀምራል።"},
+			{"NOTIFY:Close",                                              "ውጣ"},
 		};
 
 		static Dictionary<string, string> ARA = new Dictionary<string, string> () {
@@ -1240,13 +1248,17 @@ namespace II.Localization {
 			{"MIRROR:ErrorServerInaccessible",                            "تعذر الوصول إلى خادم النسخ المتطابق. يرجى التأكد من إدخال عنوان الخادم بشكل صحيح وأنك متصل بالشبكة."},
 			{"MIRROR:ErrorServerEmptyResponse",                           "أعطت خدمة النسخ الاحتياطي استجابة غير صالحة. يرجى التأكد من إدخال مفتاح الوصول وكلمة المرور وعنوان الخادم بشكل صحيح."},
 			{"UPGRADE:Upgrade",                                           "تطوير"},
+			{"UPGRADE:UpdateTitle",                                       "يتوفر تحديث"},
+			{"UPGRADE:Ignore30Days",                                      "تجاهل لمدة 30 يومًا"},
 			{"UPGRADE:NoUpdateAvailable",                                 "إصدار التطبيق الخاص بك محدث"},
 			{"UPGRADE:UpdateAvailable",                                   "يتوفر إصدار جديد من البرنامج. هل ترغب في تحديث الآن؟"},
 			{"UPGRADE:DownloadInstall",                                   "تحميل وتثبيت الآن"},
-			{"UPGRADE:OpenDownloadPage",                                  "افتح الموقع"},
 			{"UPGRADE:Later",                                             "ذكرني لاحقا"},
 			{"UPGRADE:Mute",                                              "لا تقل لي مرة أخرى"},
 			{"UPGRADE:Downloading",                                       "التنزيل قيد التنفيذ. سيتم تشغيل المثبت عند الانتهاء من التنزيل."},
+			{"UPGRADE:Updating",                                          "جارٍ التحديث. قد يستغرق هذا بضع دقائق."},
+			{"UPGRADE:RestartNeeded",                                     "تم تثبيت التحديث. سيتم إعادة تشغيل التطبيق الآن."},
+			{"NOTIFY:Close",                                              "مخرج"},
 		};
 
 		static Dictionary<string, string> DEU = new Dictionary<string, string> () {
@@ -1654,13 +1666,17 @@ namespace II.Localization {
 			{"MIRROR:ErrorServerInaccessible",                            "Der Spiegelungsserver konnte nicht erreicht werden. Bitte stellen Sie sicher, dass die Serveradresse korrekt eingegeben wurde und dass Sie mit dem Netzwerk verbunden sind."},
 			{"MIRROR:ErrorServerEmptyResponse",                           "Der Spiegelungsserver hat eine ungültige Antwort gesendet. Bitte stellen Sie sicher, dass Sie den korrekten Zugangsschlüssel, das korrekte Passwort und die korrekte Serveradresse eingegeben haben."},
 			{"UPGRADE:Upgrade",                                           "Aktualisierung"},
+			{"UPGRADE:UpdateTitle",                                       "Update verfügbar"},
+			{"UPGRADE:Ignore30Days",                                      "30 Tage lang ignorieren"},
 			{"UPGRADE:NoUpdateAvailable",                                 "Ihre App-Version ist aktuell."},
 			{"UPGRADE:UpdateAvailable",                                   "Eine neue Version des Programms ist verfügbar. Möchten Sie jetzt ein Upgrade durchführen?"},
 			{"UPGRADE:DownloadInstall",                                   "Jetzt herunterladen und installieren"},
-			{"UPGRADE:OpenDownloadPage",                                  "Webseite öffnen"},
 			{"UPGRADE:Later",                                             "Erinnere mich später"},
 			{"UPGRADE:Mute",                                              "Sag es mir nicht noch einmal"},
 			{"UPGRADE:Downloading",                                       "Der herunterladen wird ausgeführt. Das Installationsprogramm wird ausgeführt, wenn der herunterladen abgeschlossen ist."},
+			{"UPGRADE:Updating",                                          "Aktualisierung läuft. Dies kann einige Minuten dauern."},
+			{"UPGRADE:RestartNeeded",                                     "Das Update wurde installiert. Die Anwendung wird nun neu gestartet."},
+			{"NOTIFY:Close",                                              "Ausgang"},
 		};
 
 		static Dictionary<string, string> FAS = new Dictionary<string, string> () {
@@ -2068,13 +2084,17 @@ namespace II.Localization {
 			{"MIRROR:ErrorServerInaccessible",                            "دسترسی به سرور قرینه‌سازی امکان‌پذیر نیست. لطفاً مطمئن شوید که آدرس سرور به درستی وارد شده و به شبکه متصل هستید."},
 			{"MIRROR:ErrorServerEmptyResponse",                           "سرور جایگزین پاسخ نامعتبری داد. لطفاً مطمئن شوید که کلید دسترسی، رمز عبور و آدرس سرور را به درستی وارد کرده‌اید."},
 			{"UPGRADE:Upgrade",                                           "ارتقا"},
+			{"UPGRADE:UpdateTitle",                                       "به‌روزرسانی موجود است"},
+			{"UPGRADE:Ignore30Days",                                      "نادیده گرفتن برای ۳۰ روز"},
 			{"UPGRADE:NoUpdateAvailable",                                 "نسخه برنامه شما به روز است"},
 			{"UPGRADE:UpdateAvailable",                                   "نسخه جدیدی از برنامه موجود است. آیا اکنون می خواهید بروزرسانی کنید؟"},
 			{"UPGRADE:DownloadInstall",                                   "اکنون بارگیری و نصب کنید"},
-			{"UPGRADE:OpenDownloadPage",                                  "باز کردن وب سایت"},
 			{"UPGRADE:Later",                                             "بعدا به من یادآوری کن"},
 			{"UPGRADE:Mute",                                              "دیگر به من نگو"},
 			{"UPGRADE:Downloading",                                       "بارگیری در حال انجام است. پس از اتمام بارگیری ، نصب خواهد شد."},
+			{"UPGRADE:Updating",                                          "در حال به‌روزرسانی. این ممکن است چند دقیقه طول بکشد."},
+			{"UPGRADE:RestartNeeded",                                     "به‌روزرسانی نصب شد. برنامه اکنون مجدداً راه‌اندازی خواهد شد."},
+			{"NOTIFY:Close",                                              "خارج شوید"},
 		};
 
 		static Dictionary<string, string> SPA = new Dictionary<string, string> () {
@@ -2482,13 +2502,17 @@ namespace II.Localization {
 			{"MIRROR:ErrorServerInaccessible",                            "No se pudo acceder al servidor de duplicación. Asegúrese de que la dirección del servidor se haya ingresado correctamente y de que esté conectado a la red."},
 			{"MIRROR:ErrorServerEmptyResponse",                           "El servidor de duplicación ha dado una respuesta no válida. Asegúrese de haber ingresado la clave de acceso, la contraseña y la dirección del servidor correctamente."},
 			{"UPGRADE:Upgrade",                                           "Mejorar"},
+			{"UPGRADE:UpdateTitle",                                       "Actualización disponible"},
+			{"UPGRADE:Ignore30Days",                                      "Ignorar durante 30 días"},
 			{"UPGRADE:NoUpdateAvailable",                                 "Su versión de Infirmary Integrated está actualizada."},
 			{"UPGRADE:UpdateAvailable",                                   "Una nueva versión del programa está disponible. ¿Desea actualizar ahora?"},
 			{"UPGRADE:DownloadInstall",                                   "Descargue e instale ahora"},
-			{"UPGRADE:OpenDownloadPage",                                  "Abrir sitio web"},
 			{"UPGRADE:Later",                                             "Recuérdame más tarde"},
 			{"UPGRADE:Mute",                                              "No me digas mas"},
 			{"UPGRADE:Downloading",                                       "La descarga está en progreso. El instalador se ejecutará una vez que se complete la descarga."},
+			{"UPGRADE:Updating",                                          "Actualizando. Esto puede tardar unos minutos."},
+			{"UPGRADE:RestartNeeded",                                     "La actualización se ha instalado. La aplicación se reiniciará ahora."},
+			{"NOTIFY:Close",                                              "Salida"},
 		};
 
 		static Dictionary<string, string> FRA = new Dictionary<string, string> () {
@@ -2896,13 +2920,17 @@ namespace II.Localization {
 			{"MIRROR:ErrorServerInaccessible",                            "Impossible de joindre le serveur de mise en réflexion. Veuillez vérifier que l'adresse du serveur est correcte et que vous êtes connecté au réseau."},
 			{"MIRROR:ErrorServerEmptyResponse",                           "Le serveur réflexion a renvoyé une réponse invalide. Veuillez vérifier que vous avez saisi la clé d'accès, le mot de passe et l'adresse du serveur corrects."},
 			{"UPGRADE:Upgrade",                                           "Améliorer"},
+			{"UPGRADE:UpdateTitle",                                       "Mise à jour disponible"},
+			{"UPGRADE:Ignore30Days",                                      "Ignorer pendant 30 jours"},
 			{"UPGRADE:NoUpdateAvailable",                                 "Votre version d'Infirmary Integrated est à jour."},
 			{"UPGRADE:UpdateAvailable",                                   "Une nouvelle version du programme est disponible. Voulez-vous mettre à jour maintenant?"},
 			{"UPGRADE:DownloadInstall",                                   "Téléchargez et installez maintenant"},
-			{"UPGRADE:OpenDownloadPage",                                  "Site ouvert"},
 			{"UPGRADE:Later",                                             "Rappelle-moi plus tard"},
 			{"UPGRADE:Mute",                                              "Ne me dis plus"},
 			{"UPGRADE:Downloading",                                       "Le téléchargement est en cours. Le programme d'installation s'exécutera une fois le téléchargement terminé."},
+			{"UPGRADE:Updating",                                          "Mise à jour en cours. Cela peut prendre quelques minutes."},
+			{"UPGRADE:RestartNeeded",                                     "La mise à jour a été installée. L'application va redémarrer."},
+			{"NOTIFY:Close",                                              "Sortir"},
 		};
 
 		static Dictionary<string, string> HEB = new Dictionary<string, string> () {
@@ -3310,13 +3338,17 @@ namespace II.Localization {
 			{"MIRROR:ErrorServerInaccessible",                            "לא ניתן היה להגיע לשרת השיקוף. אנא ודא שכתובת השרת הוזנה כהלכה ושאתה מחובר לרשת."},
 			{"MIRROR:ErrorServerEmptyResponse",                           "שרת השיקוף נתן תגובה לא חוקית. אנא ודא שהזנת את מפתח הגישה, הסיסמה וכתובת השרת הנכונים."},
 			{"UPGRADE:Upgrade",                                           "שדרג"},
+			{"UPGRADE:UpdateTitle",                                       "עדכון זמין"},
+			{"UPGRADE:Ignore30Days",                                      "התעלם למשך 30 יום"},
 			{"UPGRADE:NoUpdateAvailable",                                 "הגרסה שלך של Infirmary Integrated מעודכנת"},
 			{"UPGRADE:UpdateAvailable",                                   "גרסה חדשה של האפליקציה זמינה. האם ברצונך לעדכן עכשיו?"},
 			{"UPGRADE:DownloadInstall",                                   "הורד והתקן כעת"},
-			{"UPGRADE:OpenDownloadPage",                                  "אתר פתוח"},
 			{"UPGRADE:Later",                                             "תזכרו לי אחר כך"},
 			{"UPGRADE:Mute",                                              "אל תגיד לי שוב"},
 			{"UPGRADE:Downloading",                                       "ההורדה מתבצעת. המתקין יפעל לאחר סיום ההורדה."},
+			{"UPGRADE:Updating",                                          "עדכון. ייתכן שייקח מספר דקות."},
+			{"UPGRADE:RestartNeeded",                                     "העדכון הותקן. האפליקציה תופעל מחדש כעת."},
+			{"NOTIFY:Close",                                              "יְצִיאָה"},
 		};
 
 		static Dictionary<string, string> HIN = new Dictionary<string, string> () {
@@ -3724,13 +3756,17 @@ namespace II.Localization {
 			{"MIRROR:ErrorServerInaccessible",                            "मिररिंग सर्वर तक नहीं पहुंचा जा सका। कृपया सुनिश्चित करें कि आपने सर्वर का पता सही दर्ज किया है और आप नेटवर्क से जुड़े हुए हैं।"},
 			{"MIRROR:ErrorServerEmptyResponse",                           "मिररिंग सर्वर ने गलत प्रतिक्रिया दी है। कृपया सुनिश्चित करें कि आपने सही एक्सेस कुंजी, पासवर्ड और सर्वर पता दर्ज किया है।"},
 			{"UPGRADE:Upgrade",                                           "अपग्रेड"},
+			{"UPGRADE:UpdateTitle",                                       "अपडेट उपलब्ध है"},
+			{"UPGRADE:Ignore30Days",                                      "30 दिनों के लिए अनदेखा करें"},
 			{"UPGRADE:NoUpdateAvailable",                                 "इंफर्मरी इंटीग्रेटेड का आपका संस्करण अप टू डेट है"},
 			{"UPGRADE:UpdateAvailable",                                   "कार्यक्रम का एक नया संस्करण उपलब्ध है। क्या आप अभी अपग्रेड करना चाहते हैं?"},
 			{"UPGRADE:DownloadInstall",                                   "अभी डाउनलोड करें और इंस्टॉल करें"},
-			{"UPGRADE:OpenDownloadPage",                                  "वेबसाइट खोलें"},
 			{"UPGRADE:Later",                                             "मुझे बाद में याद दिलाना"},
 			{"UPGRADE:Mute",                                              "मुझे फिर से मत बताना"},
 			{"UPGRADE:Downloading",                                       "डाउनलोड प्रगति पर है। डाउनलोड पूरा होने के बाद इंस्टॉलर चलेगा।"},
+			{"UPGRADE:Updating",                                          "अपडेट किया जा रहा है। इसमें कुछ मिनट लग सकते हैं।"},
+			{"UPGRADE:RestartNeeded",                                     "अपडेट इंस्टॉल हो गया है। अब एप्लिकेशन रीस्टार्ट होगा।"},
+			{"NOTIFY:Close",                                              "बाहर निकलना"},
 		};
 
 		static Dictionary<string, string> ITA = new Dictionary<string, string> () {
@@ -4138,13 +4174,17 @@ namespace II.Localization {
 			{"MIRROR:ErrorServerInaccessible",                            "Impossibile raggiungere il server di riflessione. Assicurati che l'indirizzo del server sia stato inserito correttamente e di essere connesso alla rete."},
 			{"MIRROR:ErrorServerEmptyResponse",                           "Il server di riflessione ha fornito una risposta non valida. Assicurati di aver inserito la chiave di accesso, la password e l'indirizzo del server corretti."},
 			{"UPGRADE:Upgrade",                                           "Aggiornamento"},
+			{"UPGRADE:UpdateTitle",                                       "Aggiornamento disponibile"},
+			{"UPGRADE:Ignore30Days",                                      "Ignora per 30 giorni"},
 			{"UPGRADE:NoUpdateAvailable",                                 "La tua versione di Infirmary Integrated è aggiornata."},
 			{"UPGRADE:UpdateAvailable",                                   "È disponibile una nuova versione del programma. Vuoi aggiornare ora?"},
 			{"UPGRADE:DownloadInstall",                                   "Scarica e installa ora"},
-			{"UPGRADE:OpenDownloadPage",                                  "Apri il sito web"},
 			{"UPGRADE:Later",                                             "Ricordamelo più tardi"},
 			{"UPGRADE:Mute",                                              "Non dirmelo più"},
 			{"UPGRADE:Downloading",                                       "Il trasferimento è in corso. Il programma di installazione verrà eseguito al termine del trasferimento."},
+			{"UPGRADE:Updating",                                          "Aggiornamento in corso. L'operazione potrebbe richiedere alcuni minuti."},
+			{"UPGRADE:RestartNeeded",                                     "L'aggiornamento è stato installato. L'applicazione verrà riavviata."},
+			{"NOTIFY:Close",                                              "Uscita"},
 		};
 
 		static Dictionary<string, string> KOR = new Dictionary<string, string> () {
@@ -4552,13 +4592,17 @@ namespace II.Localization {
 			{"MIRROR:ErrorServerInaccessible",                            "미러링 서버에 연결할 수 없습니다. 서버 주소를 올바르게 입력했는지, 네트워크에 연결되어 있는지 확인하십시오."},
 			{"MIRROR:ErrorServerEmptyResponse",                           "미러링 서버에서 잘못된 응답이 전송되었습니다. 액세스 키, 암호 및 서버 주소를 정확하게 입력했는지 확인하십시오."},
 			{"UPGRADE:Upgrade",                                           "업그레이드"},
+			{"UPGRADE:UpdateTitle",                                       "업데이트 사용 가능"},
+			{"UPGRADE:Ignore30Days",                                      "30일 동안 무시"},
 			{"UPGRADE:NoUpdateAvailable",                                 "최신 버전의 애플리케이션이 있습니다."},
 			{"UPGRADE:UpdateAvailable",                                   "새로운 버전의 프로그램을 사용할 수 있습니다. 지금 업그레이드 하시겠습니까?"},
 			{"UPGRADE:DownloadInstall",                                   "지금 다운로드하여 설치"},
-			{"UPGRADE:OpenDownloadPage",                                  "웹 사이트 열기"},
 			{"UPGRADE:Later",                                             "나중에 상기시켜 줘"},
 			{"UPGRADE:Mute",                                              "다시 말 하지마"},
 			{"UPGRADE:Downloading",                                       "다운로드가 진행 중입니다. 다운로드가 완료되면 설치 관리자가 실행됩니다."},
+			{"UPGRADE:Updating",                                          "업데이트 중입니다. 몇 분 정도 소요될 수 있습니다."},
+			{"UPGRADE:RestartNeeded",                                     "업데이트가 설치되었습니다. 애플리케이션이 다시 시작됩니다."},
+			{"NOTIFY:Close",                                              "출구"},
 		};
 
 		static Dictionary<string, string> POR = new Dictionary<string, string> () {
@@ -4966,13 +5010,17 @@ namespace II.Localization {
 			{"MIRROR:ErrorServerInaccessible",                            "Não foi possível contatar o servidor de reflexão. Certifique-se de que o endereço do servidor foi inserido corretamente e que você está conectado à rede."},
 			{"MIRROR:ErrorServerEmptyResponse",                           "O servidor de reflexão retornou uma resposta inválida. Certifique-se de ter inserido a chave de acesso, a senha e o endereço do servidor corretamente."},
 			{"UPGRADE:Upgrade",                                           "Melhorar"},
+			{"UPGRADE:UpdateTitle",                                       "Atualização disponível"},
+			{"UPGRADE:Ignore30Days",                                      "Ignorar por 30 dias"},
 			{"UPGRADE:NoUpdateAvailable",                                 "Sua versão da Enfermaria Integrada está atualizada."},
 			{"UPGRADE:UpdateAvailable",                                   "Uma nova versão do programa está disponível. Deseja atualizar agora?"},
 			{"UPGRADE:DownloadInstall",                                   "Baixe e instale agora"},
-			{"UPGRADE:OpenDownloadPage",                                  "Abrir site"},
 			{"UPGRADE:Later",                                             "Lembre-me mais tarde"},
 			{"UPGRADE:Mute",                                              "Não me diga de novo"},
 			{"UPGRADE:Downloading",                                       "A transferência está em processo. O instalador será executado quando terminar a transferência."},
+			{"UPGRADE:Updating",                                          "Atualizando. Isso pode levar alguns minutos."},
+			{"UPGRADE:RestartNeeded",                                     "A atualização foi instalada. O aplicativo será reiniciado agora."},
+			{"NOTIFY:Close",                                              "Saída"},
 		};
 
 		static Dictionary<string, string> RUS = new Dictionary<string, string> () {
@@ -5380,13 +5428,17 @@ namespace II.Localization {
 			{"MIRROR:ErrorServerInaccessible",                            "Не удалось подключиться к серверу зеркалирования. Убедитесь, что адрес сервера введен правильно и что вы подключены к сети."},
 			{"MIRROR:ErrorServerEmptyResponse",                           "Сервер зеркалирования выдал неверный ответ. Пожалуйста, убедитесь, что вы ввели правильный ключ доступа, пароль и адрес сервера."},
 			{"UPGRADE:Upgrade",                                           "Обновить"},
+			{"UPGRADE:UpdateTitle",                                       "Доступно обновление"},
+			{"UPGRADE:Ignore30Days",                                      "Игнорировать на 30 дней"},
 			{"UPGRADE:NoUpdateAvailable",                                 "У вас актуальная версия приложения."},
 			{"UPGRADE:UpdateAvailable",                                   "Доступна новая версия программы. Хотите обновить сейчас?"},
 			{"UPGRADE:DownloadInstall",                                   "Скачать и установить сейчас"},
-			{"UPGRADE:OpenDownloadPage",                                  "Открытый сайт"},
 			{"UPGRADE:Later",                                             "Напомни мне позже"},
 			{"UPGRADE:Mute",                                              "Не говори мне снова"},
 			{"UPGRADE:Downloading",                                       "Загрузка продолжается. Когда загрузка будет завершена, установщик запустится."},
+			{"UPGRADE:Updating",                                          "Обновление. Это может занять несколько минут."},
+			{"UPGRADE:RestartNeeded",                                     "Обновление установлено. Приложение перезапустится."},
+			{"NOTIFY:Close",                                              "Выход"},
 		};
 
 		static Dictionary<string, string> SWA = new Dictionary<string, string> () {
@@ -5794,13 +5846,17 @@ namespace II.Localization {
 			{"MIRROR:ErrorServerInaccessible",                            "Seva ya kuakisi haikuweza kufikiwa. Tafadhali hakikisha anwani ya seva imeingizwa kwa usahihi na kwamba umeunganishwa kwenye mtandao."},
 			{"MIRROR:ErrorServerEmptyResponse",                           "Seva ya kuakisi ilitoa jibu batili. Tafadhali hakikisha umeingiza ufunguo sahihi wa kuingia, nenosiri, na anwani ya seva."},
 			{"UPGRADE:Upgrade",                                           "Boresha"},
+			{"UPGRADE:UpdateTitle",                                       "Sasisho linapatikana"},
+			{"UPGRADE:Ignore30Days",                                      "Puuza kwa siku 30"},
 			{"UPGRADE:NoUpdateAvailable",                                 "Toleo lako la programu ni ya sasa."},
 			{"UPGRADE:UpdateAvailable",                                   "Toleo jipya la programu hiyo linapatikana. Je! Ungependa kusasisha sasa?"},
 			{"UPGRADE:DownloadInstall",                                   "Pakua na usanikishe sasa"},
-			{"UPGRADE:OpenDownloadPage",                                  "Fungua tovuti"},
 			{"UPGRADE:Later",                                             "Nikumbushe baadaye"},
 			{"UPGRADE:Mute",                                              "Usiniambie tena"},
 			{"UPGRADE:Downloading",                                       "Upakuaji unaendelea. Kisakinishi kitaendesha wakati imekamilika kupakua."},
+			{"UPGRADE:Updating",                                          "Inasasisha. Hii inaweza kuchukua dakika chache."},
+			{"UPGRADE:RestartNeeded",                                     "Sasisho lilisakinishwa. Programu itaanza upya sasa."},
+			{"NOTIFY:Close",                                              "Utgång"},
 		};
 
 		static Dictionary<string, string> ZHO = new Dictionary<string, string> () {
@@ -6208,13 +6264,17 @@ namespace II.Localization {
 			{"MIRROR:ErrorServerInaccessible",                            "镜像服务器无法连接。请确保服务器地址输入正确，并且您已连接到网络。"},
 			{"MIRROR:ErrorServerEmptyResponse",                           "镜像服务器返回了无效响应。请确保您输入了正确的访问密钥、密码和服务器地址。"},
 			{"UPGRADE:Upgrade",                                           "升级"},
+			{"UPGRADE:UpdateTitle",                                       "有可用更新"},
+			{"UPGRADE:Ignore30Days",                                      "忽略30天"},
 			{"UPGRADE:NoUpdateAvailable",                                 "您的应用程序版本是最新的。"},
 			{"UPGRADE:UpdateAvailable",                                   "该程序有新版本。 您要现在更新吗？"},
 			{"UPGRADE:DownloadInstall",                                   "立即下载并安装"},
-			{"UPGRADE:OpenDownloadPage",                                  "开启网站"},
 			{"UPGRADE:Later",                                             "稍后提醒我"},
 			{"UPGRADE:Mute",                                              "不要再告诉我"},
 			{"UPGRADE:Downloading",                                       "正在下载。 下载完成后，安装程序将运行。"},
+			{"UPGRADE:Updating",                                          "正在更新，这可能需要几分钟时间。"},
+			{"UPGRADE:RestartNeeded",                                     "更新已安装。应用程序现在将重新启动。"},
+			{"NOTIFY:Close",                                              "出口"},
 		};
 
 	}

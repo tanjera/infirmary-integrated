@@ -12,21 +12,7 @@
 	Icon="avares://infirmary-integrated/Resources/Icon_II.ico"
 	mc:Ignorable="d">
 
-  <Window.Styles>
-    <Style Selector="TextBlock.item">
-      <Setter Property="TextWrapping" Value="Wrap" />
-      <Setter Property="HorizontalAlignment" Value="Left" />
-      <Setter Property="VerticalAlignment" Value="Center" />
-      <Setter Property="Margin" Value="5,2" />
-    </Style>
-
-    <Style Selector="TextBox.item">
-      <Setter Property="HorizontalAlignment" Value="Stretch" />
-      <Setter Property="Margin" Value="5,1" />
-    </Style>
-  </Window.Styles>
-
-  <Grid Margin="15,5" HorizontalAlignment="Stretch">
+  <Grid Margin="15,10" HorizontalAlignment="Stretch">
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto" />
       <RowDefinition Height="Auto" />

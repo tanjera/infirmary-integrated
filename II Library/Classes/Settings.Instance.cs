@@ -39,6 +39,11 @@ namespace II.Settings {
 
         public bool MuteUpgrade;
         public DateTime MuteUpgradeDate;
+        
+        
+        // URL of the Velopack update feed (static HTTP server serving RELEASES and packages).
+        // If empty, automatic update checks are disabled.
+        public static readonly string VelopackFeedUrl = "https://infirmary-integrated.com/packages/vpk/";
 
         public enum States {
             Running,
@@ -154,7 +159,7 @@ namespace II.Settings {
                         case "MuteUpgradeDate":
                             MuteUpgradeDate = Utility.DateTime_FromString (pValue);
                             break;
-                        
+
                         case "WindowStates_Control":
                             UI.Control = Window.Load (pValue);
                             break;

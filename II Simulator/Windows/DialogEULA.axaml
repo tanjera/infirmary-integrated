@@ -12,19 +12,6 @@
 	Topmost="True"
 	Icon="avares://infirmary-integrated/Resources/Icon_II.ico"
 	mc:Ignorable="d">
-
-  <Window.Styles>
-    <Style Selector="Border.grp">
-      <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}" />
-      <Setter Property="BorderThickness" Value="0, 0, 0, 1" />
-    </Style>
-
-    <Style Selector="Label.url">
-      <Setter Property="Foreground" Value="{DynamicResource ThemeLinkBrush}" />
-      <Setter Property="BorderBrush" Value="{DynamicResource ThemeLinkBrush}" />
-      <Setter Property="BorderThickness" Value="0, 0, 0, 1" />
-    </Style>
-  </Window.Styles>
   <Grid
 		Margin="15,10"
 		HorizontalAlignment="Stretch"

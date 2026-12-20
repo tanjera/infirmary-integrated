@@ -141,13 +141,16 @@ namespace IISIM {
                 background.Color = light ? Avalonia.Media.Colors.White : Avalonia.Media.Color.Parse ("#2B2B2B");
 
             if (Resources ["ThemeNestedBackgroundBrush"] is Avalonia.Media.SolidColorBrush nested)
-                nested.Color = light ? Avalonia.Media.Color.Parse ("#f2f2f2") : Avalonia.Media.Color.Parse ("#2B2B2B");
-            
+                nested.Color = light ? Avalonia.Media.Color.Parse ("#f2f2f2") : Avalonia.Media.Color.Parse ("#2b2b2b");
+
+            if (Resources ["SystemRegionBrush"] is Avalonia.Media.SolidColorBrush systemRegion)
+                systemRegion.Color = light ? Avalonia.Media.Color.Parse ("#f2f2f2") : Avalonia.Media.Color.Parse ("#383838");
+
             if (Resources ["ThemeBorderBrush"] is Avalonia.Media.SolidColorBrush border)
-                border.Color = light ? Avalonia.Media.Colors.Black : Avalonia.Media.Color.Parse ("#B0B0B0");
+                border.Color = light ? Avalonia.Media.Color.Parse ("#D0D0D0") : Avalonia.Media.Color.Parse ("#B0B0B0");
 
             if (Resources ["ThemeLinkBrush"] is Avalonia.Media.SolidColorBrush link)
-                link.Color = light ? Avalonia.Media.Colors.Blue : Avalonia.Media.Color.Parse ("#64B5F6");
+                link.Color = light ? Avalonia.Media.Color.Parse ("#1976D2") : Avalonia.Media.Color.Parse ("#64B5F6");
         }
         
         public void OnMenuAbout_Click (object sender, EventArgs e) {

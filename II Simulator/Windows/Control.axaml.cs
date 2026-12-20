@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Reflection;
+using System.Reflection.Metadata.Ecma335;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -323,31 +323,29 @@ namespace IISIM {
                 return;
             }
 
-            // Newer version available? Check Server, populate status bar, prompt user for upgrade
-            await Instance.Server.Get_LatestVersion ();
+            await InitUpgradeVelopack ();
+        }
 
-            string version = Assembly.GetExecutingAssembly ()?.GetName ()?.Version?.ToString (3) ?? "0.0.0";
-            bool upgradeAvailable = Utility.IsNewerVersion (version, Instance.Server.UpgradeVersion);
+        /// <summary>
+        /// Shows a notification card in the top-right corner of the window.
+        /// </summary>
+        /// <param name="message">The notification text to display.</param>
+        /// <param name="autoDismiss">If true, the card dismisses itself after a short delay.</param>
+        public void ShowNotification (string message, bool autoDismiss = true) {
+            ShowNotification (new NotificationOptions {
+                Message = message,
+                AutoDismiss = autoDismiss
+            });
+        }
 
-            if (!upgradeAvailable) {            // If no update available, no status update; remove any notification muting
-                Instance.Settings.MuteUpgrade = false;
-                Instance.Settings.Save ();
+        public void ShowNotification (NotificationOptions options) {
+            ArgumentNullException.ThrowIfNull (options);
+            if (!Dispatcher.UIThread.CheckAccess ()) {
+                Dispatcher.UIThread.Post (() => ShowNotification (options));
                 return;
-            } 
-
-            if (Instance.Settings.MuteUpgrade) {
-                if (DateTime.Compare (Instance.Settings.MuteUpgradeDate,
-                        DateTime.Now - new TimeSpan (30, 0, 0, 0)) < 0) {
-                    Instance.Settings.MuteUpgrade = false; // Reset the notification mute every 30 days
-                    Instance.Settings.Save ();
-                } else {
-                    // Mutes update popup notification
-                    return;
-                }
             }
 
-            // Show the upgrade dialog to the user
-            await DialogUpgrade ();
+            Notifications.Show (this.GetControl<StackPanel> ("stackNotifications"), options);
         }
 
         private void InitMirroring () {
@@ -677,44 +675,6 @@ namespace IISIM {
             });
         }
 
-        private async Task DialogUpgrade () {
-            await Dispatcher.UIThread.InvokeAsync (async () => {
-                DialogUpgrade.UpgradeOptions decision = IISIM.DialogUpgrade.UpgradeOptions.None;
-
-                DialogUpgrade dlg = new (Instance);
-                dlg.Activate ();
-
-                dlg.OnUpgradeRoute += (s, ea) => decision = ea.Route;
-
-                if (!this.IsVisible)                    // Avalonia's parent must be visible to attach a window
-                    this.Show ();
-
-                await dlg.ShowDialog (this);
-
-                dlg.Close();
-
-                switch (decision) {
-                    default:
-                    case IISIM.DialogUpgrade.UpgradeOptions.None:
-                    case IISIM.DialogUpgrade.UpgradeOptions.Delay:
-                        return;
-
-                    case IISIM.DialogUpgrade.UpgradeOptions.Mute:
-                        if (Instance is not null) {
-                            Instance.Settings.MuteUpgrade = true;
-                            Instance.Settings.MuteUpgradeDate = DateTime.Now;
-                            Instance.Settings.Save ();
-                        }
-                        return;
-
-                    case IISIM.DialogUpgrade.UpgradeOptions.Website:
-                        if (!String.IsNullOrEmpty (Instance?.Server.UpgradeWebpage))
-                            InterOp.OpenBrowser (Instance.Server.UpgradeWebpage);
-                        return;
-                }
-            });
-        }
-
         public async Task ToggleAudio () {
             if (Instance is null) {
                 Debug.WriteLine ($"Null return at {this.Name}.{nameof (ToggleAudio)}");
@@ -758,35 +718,7 @@ namespace IISIM {
                 return;
             }
 
-            // Check with server for updated version of Infirmary Integrated - notify user either way
-            await Instance.Server.Get_LatestVersion ();
-
-            string version = Assembly.GetExecutingAssembly ()?.GetName ()?.Version?.ToString (3) ?? "0.0.0";
-            if (Utility.IsNewerVersion (version, Instance.Server.UpgradeVersion)) {
-                await DialogUpgrade ();
-            } else {
-                await Dispatcher.UIThread.InvokeAsync (async () => {
-                    DialogMessage dlg = new (Instance) {
-                        Title =  Instance.Language.Localize ("UPGRADE:Upgrade"),
-                        Message = Instance.Language.Localize ("UPGRADE:NoUpdateAvailable"),
-                        Indicator = DialogMessage.Indicators.Information,
-                        Option = DialogMessage.Options.Ok,
-                    };
-                    dlg.Activate ();
-
-                    if (!this.IsVisible)                    // Avalonia's parent must be visible to attach a window
-                        this.Show ();
-
-                    await dlg.AsyncShow (this);
-                });
-            }
-        }
-
-        private Task OpenUpgrade () {
-            if (!String.IsNullOrEmpty (Instance?.Server.UpgradeWebpage))
-                InterOp.OpenBrowser (Instance.Server.UpgradeWebpage);
-
-            return Task.CompletedTask;
+            await CheckUpgradeVelopack ();
         }
 
         private async Task MirrorDeactivate () {
@@ -2066,9 +1998,6 @@ namespace IISIM {
         private void MenuCheckUpdate_Click (object s, RoutedEventArgs e)
             => _ = CheckUpgrade ();
 
-        private void MenuUpdate_Click (object s, RoutedEventArgs e)
-            => _ = OpenUpgrade ();
-
         private void ButtonDeviceMonitor_Click (object s, RoutedEventArgs e)
             => _ = InitDeviceMonitor ();
 
@@ -2124,6 +2053,13 @@ namespace IISIM {
                 } else {
                     WindowState = Instance.Settings.UI.Control.WindowState ?? WindowState;
                 }
+            }
+
+            var workingArea = Screens.ScreenFromWindow (this)?.WorkingArea;
+
+            if (workingArea is not null) {
+                MaxWidth = workingArea.Value.Width;
+                MaxHeight = workingArea.Value.Height;
             }
         }
         

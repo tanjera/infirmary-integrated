@@ -20,10 +20,7 @@ namespace II.Server {
     public partial class Server {
         public Timer? TimerSimulation;
         
-        /* Variables for checking for updates, running bootstrapper */
-        public string UpgradeVersion = String.Empty;
-        public string UpgradeWebpage = String.Empty;
-
+        
         public enum ServerResponse {
             NA,
             Success,
@@ -37,23 +34,6 @@ namespace II.Server {
 
         public static string FormatForPHP (string inc)
             => inc.Replace ("#", "_").Replace ("$", "_");
-
-        public async Task Get_LatestVersion () {
-            HttpClient hc = new ();
-
-            try {
-                string resp = await hc.GetStringAsync ("http://server.infirmary-integrated.com/version.php");
-
-                using (StringReader sr = new (resp)) {
-                    UpgradeVersion = (await sr.ReadLineAsync ())?.Trim () ?? "0.0";
-                    UpgradeWebpage = (await sr.ReadLineAsync ())?.Trim () ?? "";
-                }
-
-                hc.Dispose ();
-            } catch {
-                hc.Dispose ();
-            }
-        }
 
         public async Task<(ServerResponse, Scenario.Step?)> Get_StepMirror (Mirror m) {
             HttpClient hc = new ();

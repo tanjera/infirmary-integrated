@@ -12,14 +12,7 @@
   Topmost="True"
 	Icon="avares://infirmary-integrated/Resources/Icon_II.ico"
 	mc:Ignorable="d">
-  <Window.Styles>
-    <Style Selector="Label.url">
-      <Setter Property="Foreground" Value="{DynamicResource ThemeLinkBrush}" />
-      <Setter Property="BorderBrush" Value="{DynamicResource ThemeLinkBrush}" />
-      <Setter Property="BorderThickness" Value="0, 0, 0, 1" />
-    </Style>
-  </Window.Styles>
-  <Grid Margin="10,5,50,10" HorizontalAlignment="Center">
+  <Grid Margin="15,10" HorizontalAlignment="Center">
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto" />
     </Grid.RowDefinitions>

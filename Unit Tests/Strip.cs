@@ -174,7 +174,7 @@ namespace Tests {
         }
 
         private static Strip CreateStrip (params PointD [] points) {
-            Strip strip = new (II.Lead.Values.ECG_I, 1d, null);
+            Strip strip = new (II.Lead.Values.ECGI, 1d, null);
             strip.Points!.AddRange (points);
             return strip;
         }
