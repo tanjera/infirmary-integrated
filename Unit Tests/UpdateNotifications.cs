@@ -156,6 +156,21 @@ namespace Tests {
         }
 
         [TestMethod]
+        public void DelayUpdatesClearsMuteStampsDateAndSavesOnce () {
+            DateTime now = new (2026, 12, 20);
+            Settings settings = new () { MuteUpgrade = true, MuteUpgradeDate = now.AddDays (-10) };
+            int saves = 0;
+            Action save = () => saves++;
+
+            MainControl.DelayUpdates (settings, save, now);
+            Assert.IsFalse (settings.MuteUpgrade);
+            Assert.AreEqual (now, settings.MuteUpgradeDate);
+            Assert.AreEqual (1, saves);
+            Assert.IsTrue (MainControl.ShouldShowUpdate (true, false, settings, save, now));
+            Assert.AreEqual (1, saves);
+        }
+
+        [TestMethod]
         public void ManualNoUpdateShowsLocalizedNotificationAndPreservesOtherCards () {
             MainControl control = new ();
             StackPanel stack = control.GetControl<StackPanel> ("stackNotifications");
@@ -194,12 +209,12 @@ namespace Tests {
             int previousUpdate = 0, currentUpdate = 0, muted = 0;
             control.ShowNotification ("Basic", false);
 
-            control.ShowUpdateCard (Localize, () => previousUpdate++, true, () => muted++);
+            control.ShowUpdateCard (Localize, () => previousUpdate++, true, () => { }, () => muted++);
             Border oldCard = (Border) stack.Children [0]!;
             TextBlock title = oldCard.GetVisualDescendants ().OfType<TextBlock> ()
                 .Single (text => text.Classes.Contains ("notificationTitle"));
             Assert.AreEqual (16d, title.FontSize);
-            control.ShowUpdateCard (Localize, () => currentUpdate++, true, () => muted++);
+            control.ShowUpdateCard (Localize, () => currentUpdate++, true, () => { }, () => muted++);
             Border card = (Border) stack.Children [0]!;
             Assert.AreEqual (2, stack.Children.Count);
             Assert.AreNotSame (oldCard, card);
@@ -213,7 +228,7 @@ namespace Tests {
             Assert.AreEqual (1, stack.Children.Count);
             Assert.IsTrue (stack.IsVisible);
 
-            control.ShowUpdateCard (Localize, () => currentUpdate++, true, () => muted++);
+            control.ShowUpdateCard (Localize, () => currentUpdate++, true, () => { }, () => muted++);
             card = (Border) stack.Children [0]!;
             Assert.AreEqual (3, card.GetVisualDescendants ().OfType<Button> ().Count (button => button.Classes.Contains ("notificationAction")));
             ActionButton (card, 0).RaiseEvent (new RoutedEventArgs (Button.ClickEvent));
@@ -223,34 +238,36 @@ namespace Tests {
         }
 
         [TestMethod]
-        public void LaterAndCloseDoNotMuteButIgnoreSavesImmediately () {
+        public void LaterClearsMuteAndSavesOnceButCloseDoesNot () {
             MainControl control = new ();
             StackPanel stack = control.GetControl<StackPanel> ("stackNotifications");
             DateTime now = new (2026, 12, 20);
-            Settings settings = new ();
+            Settings settings = new () { MuteUpgrade = true, MuteUpgradeDate = now.AddDays (-5) };
             int saves = 0;
+            Action delay = () => MainControl.DelayUpdates (settings, () => saves++, now);
             Action mute = () => MainControl.MuteUpdates (settings, () => saves++, now);
 
-            control.ShowUpdateCard (Localize, () => { }, false, mute);
+            control.ShowUpdateCard (Localize, () => { }, false, delay, mute);
             Border card = (Border) stack.Children [0]!;
             Assert.IsFalse (ActionButton (card, 0).IsEnabled);
             ActionButton (card, 1).RaiseEvent (new RoutedEventArgs (Button.ClickEvent));
             Assert.IsFalse (settings.MuteUpgrade);
-            Assert.AreEqual (0, saves);
+            Assert.AreEqual (now, settings.MuteUpgradeDate);
+            Assert.AreEqual (1, saves);
 
-            control.ShowUpdateCard (Localize, () => { }, true, mute);
+            control.ShowUpdateCard (Localize, () => { }, true, delay, mute);
             card = (Border) stack.Children [0]!;
             card.GetVisualDescendants ().OfType<Button> ().Single (button => button.Name == "notificationClose")
                 .RaiseEvent (new RoutedEventArgs (Button.ClickEvent));
             Assert.IsFalse (settings.MuteUpgrade);
-            Assert.AreEqual (0, saves);
+            Assert.AreEqual (1, saves);
 
-            control.ShowUpdateCard (Localize, () => { }, true, mute);
+            control.ShowUpdateCard (Localize, () => { }, true, delay, mute);
             card = (Border) stack.Children [0]!;
             ActionButton (card, 2).RaiseEvent (new RoutedEventArgs (Button.ClickEvent));
             Assert.IsTrue (settings.MuteUpgrade);
             Assert.AreEqual (now, settings.MuteUpgradeDate);
-            Assert.AreEqual (1, saves);
+            Assert.AreEqual (2, saves);
             Assert.IsFalse (stack.IsVisible);
         }
 

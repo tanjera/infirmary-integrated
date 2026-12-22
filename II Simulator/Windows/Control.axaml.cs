@@ -115,7 +115,7 @@ namespace IISIM {
                 if (Instance?.AudioLib is null)
                     await MessageAudioUnavailable ();
 
-                await InitUpgrade ();
+                await InitUpgradeVelopack ();
             });
 
         }
@@ -315,15 +315,6 @@ namespace IISIM {
             cmbFHRRhythm.SelectedIndex = selected;
             
             UpdateThemeMenuChecks ();
-        }
-
-        private async Task InitUpgrade () {
-            if (Instance is null) {
-                Debug.WriteLine ($"Null return at {this.Name}.{nameof (InitUpgrade)}");
-                return;
-            }
-
-            await InitUpgradeVelopack ();
         }
 
         /// <summary>

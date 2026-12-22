@@ -37,6 +37,12 @@ namespace IISIM {
 			return true;
 		}
 
+        internal static void DelayUpdates (II.Settings.Instance settings, Action save, DateTime now) {
+            settings.MuteUpgrade = false;
+            settings.MuteUpgradeDate = now;
+            save ();
+        }
+        
 		internal static void MuteUpdates (II.Settings.Instance settings, Action save, DateTime now) {
 			settings.MuteUpgrade = true;
 			settings.MuteUpgradeDate = now;
@@ -69,19 +75,20 @@ namespace IISIM {
 
 		private async Task PresentUpdate (App app, Action updateNow, bool updateEnabled = true) {
 			await Dispatcher.UIThread.InvokeAsync (() => ShowUpdateCard (app.Language.Localize, updateNow, updateEnabled,
-				() => MuteUpdates (app.Settings, app.Settings.Save, DateTime.Now)));
+                () => DelayUpdates (app.Settings, app.Settings.Save, DateTime.Now),
+                () => MuteUpdates (app.Settings, app.Settings.Save, DateTime.Now)));
 		}
 
-		internal void ShowUpdateCard (Func<string, string> localize, Action updateNow, bool updateEnabled, Action mute) {
+		internal void ShowUpdateCard (Func<string, string> localize, Action updateNow, bool updateEnabled, Action delay, Action mute) {
 			if (!Dispatcher.UIThread.CheckAccess ()) {
-				Dispatcher.UIThread.Post (() => ShowUpdateCard (localize, updateNow, updateEnabled, mute));
+				Dispatcher.UIThread.Post (() => ShowUpdateCard (localize, updateNow, updateEnabled, delay, mute));
 				return;
 			}
 
 			_updateNotification?.Dismiss?.Invoke ();
 			List<NotificationAction> actions = new () {
 				new (localize ("UPGRADE:DownloadInstall"), updateNow, updateEnabled),
-				new (localize ("UPGRADE:Later"), () => { }),
+				new (localize ("UPGRADE:Later"), delay),
 				new (localize ("UPGRADE:Mute"), mute)
 			};
             
@@ -105,7 +112,7 @@ namespace IISIM {
 				this.Show ();
 
 			ShowNotification (new NotificationOptions {
-				Title = localize ("UPGRADE:Upgrade"),
+                Title = localize ("UPGRADE:NoUpgrade"),
 				Message = localize ("UPGRADE:NoUpdateAvailable"),
 				StyleClass = "noUpdate"
 			});
@@ -220,25 +227,7 @@ namespace IISIM {
 					}),
 				ex => Debug.WriteLine ($"Velopack update check failed: {ex.Message}"));
 		}
-
-		/// <summary>
-		/// Handles the "Update Now" decision by downloading and applying the pending Velopack update.
-		/// </summary>
-		public void VelopackUpdateNow () {
-			if (!VelopackEnabled || _veloUpdateManager is null || !_veloUpdateManager.IsInstalled) {
-				Debug.WriteLine ("Velopack update is unavailable for this installation.");
-				return;
-			}
-
-			if (_pendingVelopackUpdates is null)
-				return;
-
-			if (_veloDownloadInProgress)
-				return; // A download is already running
-
-			_ = VelopackDownloadAndApply (_pendingVelopackUpdates);
-		}
-
+        
 		private void StartVelopackDownload (UpdateManager manager, UpdateInfo info) {
 			if (!_veloDownloadInProgress)
 				_ = VelopackDownloadAndApply (manager, info);
@@ -275,84 +264,58 @@ namespace IISIM {
 				window.Close ();
 			};
 		}
-
-		/// <summary>
-		/// Downloads the pending Velopack updates (with a progress window), then prompts
-		/// the user to restart and applies them via Velopack.
-		/// </summary>
-		private Task VelopackDownloadAndApply (UpdateInfo info) =>
-			_veloUpdateManager is null ? Task.CompletedTask : VelopackDownloadAndApply (_veloUpdateManager, info);
-
+        
 		private async Task VelopackDownloadAndApply (UpdateManager manager, UpdateInfo info) {
 			_veloDownloadInProgress = true;
 			var cts = new CancellationTokenSource ();
 			_veloDownloadCts = cts;
 
-			var progressBar = new ProgressBar {
-				Minimum = 0,
-				Maximum = 100,
-				Value = 0,
-				HorizontalAlignment = HorizontalAlignment.Stretch,
-				Margin = new Thickness (0, 0, 0, 10),
-			};
-
-			var btnCancel = new Button {
-				Content = Localize ("BUTTON:Cancel"),
-				HorizontalAlignment = HorizontalAlignment.Center,
-				Padding = new Thickness (20, 6),
-			};
-			var window = new Window {
+			var dlgProgress = new DialogProgress (Instance) {
 				Title = Localize ("UPGRADE:Updating"),
-				Content = new StackPanel {
-					Spacing = 0,
-					Children = {
-						new TextBlock {
-							Text = Localize ("UPGRADE:Downloading"),
-							Margin = new Thickness (0, 0, 0, 8),
-						},
-						progressBar,
-						btnCancel,
-					},
-				},
-				Width = 360,
-				Height = 140,
-				SizeToContent = SizeToContent.Manual,
-				WindowStartupLocation = WindowStartupLocation.CenterScreen,
-				CanResize = false,
+				Message = Localize ("UPGRADE:Downloading"),
+				Indicator = DialogProgress.Indicators.Information,
+				Option = DialogProgress.Options.OkCancel,
+				ShowProgressBar = true,
 			};
 
-			Action closeProgress = ConfigureProgressCancellation (window, btnCancel, cts);
+			var download = Task.Run (() => manager.DownloadUpdatesAsync (info,
+				progress => dlgProgress.SetProgress (progress), cts.Token));
+
+			// Close the dialog automatically when the download finishes (successfully or not);
+			// the user may also dismiss it earlier with Continue, leaving the download running.
+			_ = download.ContinueWith (_ => {
+				Dispatcher.UIThread.Post (() => {
+					if (dlgProgress.IsVisible)
+						dlgProgress.Close ();
+				});
+			});
 
 			try {
-				await Dispatcher.UIThread.InvokeAsync (() => {
-					window.Activate ();
-					if (!this.IsVisible)
-						this.Show ();
-					window.Show ();
-				});
+				var response = await dlgProgress.AsyncShow (this);
 
-				await RunUpdateDownload (async () => {
-					await Task.Run (() => manager.DownloadUpdatesAsync (info,
-						progress => Dispatcher.UIThread.Post (() => progressBar.Value = progress), cts.Token));
-					await Dispatcher.UIThread.InvokeAsync (closeProgress);
-				}, cts.Token, VelopackRestartPrompt,
+				if (response == DialogProgress.Responses.Cancel)
+					cts.Cancel ();              // Stop the download; the pending update remains available.
+
+				await RunUpdateDownload (async () => await download, cts.Token, VelopackRestartPrompt,
 					() => manager.ApplyUpdatesAndRestart (info.TargetFullRelease, new string[0]), async ex => {
 					await Dispatcher.UIThread.InvokeAsync (() => {
-						closeProgress ();
-						var dlgError = new DialogMessage (Instance) {
+						var dlgUpgrade = new DialogMessage (Instance) {
 							Title = Localize ("UPGRADE:Upgrade"),
 							Message = $"{Localize ("UPGRADE:UpdateAvailable")}\n{ex.Message}",
 							Indicator = DialogMessage.Indicators.Error,
 							Option = DialogMessage.Options.Ok,
 						};
-						dlgError.Activate ();
+						dlgUpgrade.Activate ();
 						if (!this.IsVisible)
 							this.Show ();
-						return dlgError.AsyncShow (this);
+						return dlgUpgrade.AsyncShow (this);
 					});
 				});
 			} finally {
-				await Dispatcher.UIThread.InvokeAsync (closeProgress);
+				await Dispatcher.UIThread.InvokeAsync (() => {
+					if (dlgProgress.IsVisible)
+						dlgProgress.Close ();
+				});
 				_veloDownloadCts = null;
 				_veloDownloadInProgress = false;
 				cts.Dispose ();

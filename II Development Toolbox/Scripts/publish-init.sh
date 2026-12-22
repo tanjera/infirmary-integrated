@@ -34,9 +34,12 @@ SCRIPT_PATH=$( pwd )
 cd ../..
 SOLUTION_PATH=$( pwd )
 
-VERSION_DOTNET="net10.0";
-ARCHITECTURES=( "win-x64" "win-arm64" "linux-x64" "linux-arm64" "osx-x64" "osx-arm64" )
 
+IISIM_CSPROJ="${SOLUTION_PATH}/II Simulator/II Simulator.csproj"
+IISE_CSPROJ="${SOLUTION_PATH}/II Scenario Editor/II Scenario Editor.csproj"
+
+
+ARCHITECTURES=( "win-x64" "win-arm64" "linux-x64" "linux-arm64" "osx-x64" "osx-arm64" )
 OUT_PREFIX="\n${BCyan}>>>>>${Reset} "
 
 # Location of published executable files in the build structure
@@ -44,6 +47,21 @@ RELEASE_PATH="$SOLUTION_PATH/Release"
 PUB_FOLDER="infirmary-integrated"
 PUB_SIMEXE="infirmary-integrated/infirmary-integrated/infirmary-integrated"
 PUB_SCENEDEXE="infirmary-integrated/infirmary-integrated-scenario-editor/infirmary-integrated-scenario-editor"
+
+# Locations for Velopack (after flattening by traversing up the directory structure by 1 level)
+VPK_SIMRELEASE="$RELEASE_PATH/vpk-iisim"
+VPK_SIMDIR="infirmary-integrated/infirmary-integrated"
+VPK_SIMEXE="infirmary-integrated"
+VPK_SIMICON_ICO="Icon_II.ico"
+VPK_SIMICON_ICO="Icon_II.icns"
+VPK_SIMICON_PNG="Icon_II.png"
+
+VPK_IISERELEASE="$RELEASE_PATH/vpk-iise"
+VPK_IISEDIR="infirmary-integrated/infirmary-integrated-scenario-editor"
+VPK_IISEEXE="infirmary-integrated-scenario-editor"
+VPK_IISEICON_ICO="Icon_IISE.ico"
+VPK_IISEICON_ICO="Icon_IISE.icns"
+VPK_IISEICON_PNG="Icon_IISE.png"
 
 # Location of package information templates (for .deb, .rpm, .app)
 PACKAGE_FS="$SOLUTION_PATH/Package, Linux/_filesystem"
@@ -57,6 +75,19 @@ OSX_SIM_ICON_FILE="Icon_II.icns"
 OSX_SCENED_INFO_PLIST="$SOLUTION_PATH/Package, MacOS/Infirmary Integrated Scenario Editor/Info.plist"
 OSX_SCENED_ICON_PATH="$SOLUTION_PATH/Package, MacOS/Infirmary Integrated Scenario Editor/Icon_IISE.icns"
 OSX_SCENED_ICON_FILE="Icon_IISE.icns"
+
+
+# ####
+# Get versioning information from solution files
+# ####
+
+IISIM_VERSION=$(grep -oP '(?<=<Version>).*?(?=</Version>)' "${IISIM_CSPROJ}")
+IISE_VERSION=$(grep -oP '(?<=<Version>).*?(?=</Version>)' "${IISE_CSPROJ}")
+VERSION_DOTNET=$(grep -oP '(?<=<TargetFramework>).*?(?=</TargetFramework>)' "${IISIM_CSPROJ}")
+
+echo -e "Found Infirmary Integrated version ${IISIM_VERSION}"
+echo -e "Found Infirmary Integrated Scenario Editor version ${IISE_VERSION}"
+echo -e "Using dotnet version ${VERSION_DOTNET}"
 
 
 # ####
@@ -83,13 +114,10 @@ fi
 
 
 # ####
-# Set up directories to use, gather user information
+# Set up directories to use
 # ####
 
 mkdir -p "$RELEASE_PATH"
-
-echo -ne "${OUT_PREFIX}What version number should this build use? "
-read VERSION
 
 # ####
 # Clean build locations for projects
@@ -166,25 +194,25 @@ for arch in ${ARCHITECTURES[*]}; do
         DIR_VLCX64="${DIR_WORKING}/infirmary-integrated/infirmary-integrated/libvlc/win-x64"
         DIR_VLCX86="${DIR_WORKING}/infirmary-integrated/infirmary-integrated/libvlc/win-x86"
 
-        VLC_FOLDERS_ITER=( "control" "demux" "gui" "keystore" "logger" "lua" "meta_engine" "misc" "mux" 
-                            "packetizer" "services_discovery"  "spu" "stream_extractor" "stream_filter" 
-                            "stream_out" "text_renderer" "video_chroma" "video_filter" "video_output" 
+        VLC_FOLDERS_ITER=( "control" "demux" "gui" "keystore" "logger" "lua" "meta_engine" "misc" "mux"
+                            "packetizer" "services_discovery"  "spu" "stream_extractor" "stream_filter"
+                            "stream_out" "text_renderer" "video_chroma" "video_filter" "video_output"
                             "video_splitter" "visualization" )
-        VLC_FILES_ITER=( "liba52_plugin.dll" "libadpcm_plugin.dll" "libaes3_plugin.dll" "libaom_plugin.dll" 
-                            "libaraw_plugin.dll" "libaribsub_plugin.dll" "libcc_plugin.dll" "libcdg_plugin.dll" 
-                            "libcrystalhd_plugin.dll" "libcvdsub_plugin.dll" "libd3d11va_plugin.dll" 
-                            "libdav1d_plugin.dll" "libdca_plugin.dll" "libddummy_plugin.dll" "libdmo_plugin.dll" 
-                            "libdvbsub_plugin.dll" "libdxva2_plugin.dll" "libedummy_plugin.dll" "libfaad_plugin.dll" 
-                            "libflac_plugin.dll" "libfluidsynth_plugin.dll" "libg711_plugin.dll" "libjpeg_plugin.dll" 
-                            "libkate_plugin.dll" "liblibass_plugin.dll" "liblibmpeg2_plugin.dll" "liblpcm_plugin.dll" 
-                            "libmft_plugin.dll" "libmpg123_plugin.dll" "liboggspots_plugin.dll" "libopus_plugin.dll" 
-                            "libpng_plugin.dll" "libqsv_plugin.dll" "librawvideo_plugin.dll" "librtpvideo_plugin.dll" 
-                            "libschroedinger_plugin.dll" "libscte18_plugin.dll" "libscte27_plugin.dll" 
-                            "libsdl_image_plugin.dll" "libspdif_plugin.dll" "libspeex_plugin.dll" "libspudec_plugin.dll" 
-                            "libstl_plugin.dll" "libsubsdec_plugin.dll" "libsubstx3g_plugin.dll" "libsubsusf_plugin.dll" 
-                            "libsvcdsub_plugin.dll" "libt140_plugin.dll" "libtextst_plugin.dll" "libtheora_plugin.dll" 
-                            "libttml_plugin.dll" "libtwolame_plugin.dll" "libuleaddvaudio_plugin.dll" "libvorbis_plugin.dll" 
-                            "libvpx_plugin.dll" "libwebvtt_plugin.dll" "libx26410b_plugin.dll" "libx264_plugin.dll" 
+        VLC_FILES_ITER=( "liba52_plugin.dll" "libadpcm_plugin.dll" "libaes3_plugin.dll" "libaom_plugin.dll"
+                            "libaraw_plugin.dll" "libaribsub_plugin.dll" "libcc_plugin.dll" "libcdg_plugin.dll"
+                            "libcrystalhd_plugin.dll" "libcvdsub_plugin.dll" "libd3d11va_plugin.dll"
+                            "libdav1d_plugin.dll" "libdca_plugin.dll" "libddummy_plugin.dll" "libdmo_plugin.dll"
+                            "libdvbsub_plugin.dll" "libdxva2_plugin.dll" "libedummy_plugin.dll" "libfaad_plugin.dll"
+                            "libflac_plugin.dll" "libfluidsynth_plugin.dll" "libg711_plugin.dll" "libjpeg_plugin.dll"
+                            "libkate_plugin.dll" "liblibass_plugin.dll" "liblibmpeg2_plugin.dll" "liblpcm_plugin.dll"
+                            "libmft_plugin.dll" "libmpg123_plugin.dll" "liboggspots_plugin.dll" "libopus_plugin.dll"
+                            "libpng_plugin.dll" "libqsv_plugin.dll" "librawvideo_plugin.dll" "librtpvideo_plugin.dll"
+                            "libschroedinger_plugin.dll" "libscte18_plugin.dll" "libscte27_plugin.dll"
+                            "libsdl_image_plugin.dll" "libspdif_plugin.dll" "libspeex_plugin.dll" "libspudec_plugin.dll"
+                            "libstl_plugin.dll" "libsubsdec_plugin.dll" "libsubstx3g_plugin.dll" "libsubsusf_plugin.dll"
+                            "libsvcdsub_plugin.dll" "libt140_plugin.dll" "libtextst_plugin.dll" "libtheora_plugin.dll"
+                            "libttml_plugin.dll" "libtwolame_plugin.dll" "libuleaddvaudio_plugin.dll" "libvorbis_plugin.dll"
+                            "libvpx_plugin.dll" "libwebvtt_plugin.dll" "libx26410b_plugin.dll" "libx264_plugin.dll"
                             "libx265_plugin.dll" "libzvbi_plugin.dll" )
 
         for folder in ${VLC_FOLDERS_ITER[*]}; do
@@ -220,7 +248,7 @@ for arch in ${ARCHITECTURES[*]}; do
     # Package the projects using appropriate file formats per OS
     # ####
 
-    PACK_NAME="infirmary-integrated-${VERSION}-${arch}"
+    PACK_NAME="infirmary-integrated-${IISIM_VERSION}-${arch}"
 
     if [[ $arch == win* ]]; then
         PACK_PATH="${SOLUTION_PATH}/Release/${PACK_NAME}.zip"
@@ -237,16 +265,40 @@ for arch in ${ARCHITECTURES[*]}; do
         zip -r "${RELEASE_PATH}/${PACK_NAME}.zip" "Infirmary Integrated"
     elif [[ $arch == linux* ]]; then
         PACK_PATH="${SOLUTION_PATH}/Release/${PACK_NAME}.tar.gz"
-        if [ -f "${PACK_PATH}" ]; then            
+        if [ -f "${PACK_PATH}" ]; then
             rm "${PACK_PATH}"
         fi
 
         echo -e "${OUT_PREFIX}Packaging into ${RELEASE_PATH}/${PACK_NAME}.tar.gz\n"
         cd "${DIR_WORKING}"
-        tar -czvf "${RELEASE_PATH}/${PACK_NAME}.tar.gz" "infirmary-integrated"        
+        tar -czvf "${RELEASE_PATH}/${PACK_NAME}.tar.gz" "infirmary-integrated"
+
+        echo -e "${OUT_PREFIX}Creating Velopack release ${VELOPACK_PATH} for ${arch}\n"
+        cd "${DIR_WORKING}"
+
+        vpk pack \
+            --runtime "${arch}" \
+            --packId "infirmary-integrated" \
+            --packVersion "${IISIM_VERSION}" \
+            --packTitle "Infirmary Integrated" \
+            --icon "${DIR_WORKING}/${VPK_SIMDIR}/${VPK_SIMICON_PNG}" \
+            --mainExe "${VPK_SIMEXE}" \
+            --outputDir "${VPK_SIMRELEASE}" \
+            --packDir "${DIR_WORKING}/${VPK_SIMDIR}/"
+
+        vpk pack \
+            --runtime "${arch}" \
+            --packId "infirmary-integrated-scenario-editor" \
+            --packVersion "${IISE_VERSION}" \
+            --packTitle "Infirmary Integrated Scenario Editor" \
+            --icon "${DIR_WORKING}/${VPK_IISEDIR}/${VPK_IISEICON_PNG}" \
+            --mainExe "${VPK_IISEEXE}" \
+            --outputDir "${VPK_IISERELEASE}" \
+            --packDir "${DIR_WORKING}/${VPK_IISEDIR}/"
+
     fi
-    
-    
+
+
     # ####
     # Specific publishing packages per OS
     #
@@ -255,7 +307,7 @@ for arch in ${ARCHITECTURES[*]}; do
     # MacOS packaging consists of creating a proper file structure and zipping appropriately
     # ####
 
-    
+
     if [[ $arch == osx* ]]; then
 
         # ####
@@ -293,7 +345,7 @@ for arch in ${ARCHITECTURES[*]}; do
         # ####
 
         echo -e "${OUT_PREFIX}Packaging zip ${PACK_NAME}.zip\n"
-        
+
         cd "$DIR_WORKING"
 
         if [ -f "${RELEASE_PATH}/${PACK_NAME}.zip" ]; then

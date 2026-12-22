@@ -23,6 +23,11 @@ Code Signing Certificate*
 # NetBeans
 II Server/nbproject/private/
 
+# Junie - Jetbrains AI
+.junie/*
+!.junie/AGENTS.md
+!.junie/guidelines.md
+
 # Build results
 [Dd]ebug/
 [Dd]ebugPublic/

@@ -83,8 +83,12 @@ namespace IISE {
             if (!II.Settings.Instance.Exists () || !(Instance?.Settings.AcceptedEULA ?? false)) {
                 DialogEULA ();
             }
-            
-            _ = InitScenario ();
+
+            Dispatcher.UIThread.InvokeAsync (async () => {
+                await InitScenario ();
+
+                await InitUpgradeVelopack ();
+            });
         }
         
         public async Task DialogAbout () {
@@ -188,7 +192,7 @@ namespace IISE {
                 DialogMessage dlg = new() {
                     Title = "No Steps Loaded",
                     Message = "The loaded Scenario has no Step. This may result in unintended Simulator functionality such as empty tracings and no vital signs showing. Please add a Step!",
-                    Option = DialogMessage.Options.OK,
+                    Option = DialogMessage.Options.Ok,
                     Indicator = DialogMessage.Indicators.InfirmaryIntegratedScenarioEditor
                 };
                 
@@ -201,7 +205,7 @@ namespace IISE {
                 DialogMessage dlg = new() {
                     Title = "Failed to Save: No Steps Found",
                     Message = "The Scenario has no Steps and cannot be saved yet. Saving a file without Steps will result in unintended simulator functionality such as empty tracings and no vital signs showing. Please add a Step in order to save!",
-                    Option = DialogMessage.Options.OK,
+                    Option = DialogMessage.Options.Ok,
                     Indicator = DialogMessage.Indicators.InfirmaryIntegratedScenarioEditor
                 };
                 
@@ -336,7 +340,7 @@ namespace IISE {
             DialogMessage dlg = new () {
                 Title = "Unable to Load File",
                 Message = "The selected file was unable to be loaded. Perhaps the file was damaged or edited outside of Infirmary Integrated.",
-                Option = DialogMessage.Options.OK,
+                Option = DialogMessage.Options.Ok,
                 Indicator = DialogMessage.Indicators.InfirmaryIntegratedScenarioEditor
             };
             await dlg.AsyncShow (this);
@@ -368,6 +372,28 @@ namespace IISE {
             sw.Close ();
         }
 
+        /// <summary>
+        /// Shows a notification card in the top-right corner of the window.
+        /// </summary>
+        /// <param name="message">The notification text to display.</param>
+        /// <param name="autoDismiss">If true, the card dismisses itself after a short delay.</param>
+        public void ShowNotification (string message, bool autoDismiss = true) {
+            ShowNotification (new NotificationOptions {
+                Message = message,
+                AutoDismiss = autoDismiss
+            });
+        }
+
+        public void ShowNotification (NotificationOptions options) {
+            ArgumentNullException.ThrowIfNull (options);
+            if (!Dispatcher.UIThread.CheckAccess ()) {
+                Dispatcher.UIThread.Post (() => ShowNotification (options));
+                return;
+            }
+
+            Notifications.Show (this.GetControl<StackPanel> ("stackNotifications"), options);
+        }
+        
         public void MenuFileNew_Click (object sender, RoutedEventArgs e)
             => _ = NewScenario ();
 

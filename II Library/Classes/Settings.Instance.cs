@@ -43,7 +43,8 @@ namespace II.Settings {
         
         // URL of the Velopack update feed (static HTTP server serving RELEASES and packages).
         // If empty, automatic update checks are disabled.
-        public static readonly string VelopackFeedUrl = "https://infirmary-integrated.com/packages/vpk/";
+        public static readonly string VelopackFeedUrl = "https://infirmary-integrated.com/packages/vpk-iisim/";
+        public static readonly string VelopackFeedUrlScenarioEditor = "https://infirmary-integrated.com/packages/vpk-iise/";
 
         public enum States {
             Running,

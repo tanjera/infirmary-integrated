@@ -20,6 +20,8 @@ using II;
 namespace IISE {
 
     public partial class DialogMessage : Window {
+        public App? Instance;
+        
         public string? Message { get; set; }
         public Indicators Indicator { get; set; }
         public Options Option { get; set; }
@@ -27,29 +29,38 @@ namespace IISE {
 
         public enum Indicators {
             None,
-            InfirmaryIntegratedScenarioEditor
+            InfirmaryIntegratedScenarioEditor,
+            Error,
+            Information
         }
 
         public enum Options {
-            OK,
+            Ok,
             YesNo
         }
 
         public enum Responses {
-            OK,
+            Ok,
             Yes,
             No
         }
 
         public string [] IconSources = {
             "",
-            "avares://infirmary-integrated-scenario-editor/Resources/Icon_IISE.ico"
+            "avares://infirmary-integrated-scenario-editor/Resources/Icon_IISE.ico",
+            "avares://infirmary-integrated-scenario-editor/Third_Party/Icon_Error_128.png",
+            "avares://infirmary-integrated-scenario-editor/Third_Party/Icon_Clipboard_128.png"
         };
 
         public DialogMessage () {
             InitializeComponent ();
+        }
 
-            Init ();
+        public DialogMessage (App? app) {
+            InitializeComponent ();
+
+            DataContext = this;
+            Instance = app;
         }
 
         private void InitializeComponent () {
@@ -76,11 +87,11 @@ namespace IISE {
 
             switch (Option) {
                 default:
-                case Options.OK:
+                case Options.Ok:
                     btnRight.IsVisible = true;
                     btnRight.Content = "OK";
 
-                    _response = Responses.OK;            // Default response
+                    _response = Responses.Ok;            // Default response
                     break;
 
                 case Options.YesNo:
@@ -116,7 +127,7 @@ namespace IISE {
 
         public void btnRight_Click (object sender, RoutedEventArgs e) {
             switch (Option) {
-                case Options.OK: _response = Responses.OK; break;
+                case Options.Ok: _response = Responses.Ok; break;
                 case Options.YesNo: _response = Responses.Yes; break;
             }
 

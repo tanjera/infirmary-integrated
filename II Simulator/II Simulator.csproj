@@ -8,15 +8,14 @@
     <AssemblyName>infirmary-integrated</AssemblyName>
     <Copyright>© 2017-2026, Ibi Keller</Copyright>
     <Authors>Ibi Keller</Authors>
-    <Version>2.9.1</Version>
+    <Version>2.9.2</Version>
     <Company>Infirmary Integrated</Company>
     <PackageLicenseFile>License.md</PackageLicenseFile>
     <PackageProjectUrl>https://www.infirmary-integrated.com/</PackageProjectUrl>
-    <PackageIcon>Icon_Infirmary_64.png</PackageIcon>
-    <PackageIconUrl />
+    <PackageIcon>Resources\Icon_II.png</PackageIcon>
     <RepositoryUrl>https://github.com/tanjera/infirmary-integrated</RepositoryUrl>
     <Description>Medical device simulator for training healthcare professionals.</Description>
-    <ApplicationIcon>Icon_II.ico</ApplicationIcon>
+    <ApplicationIcon>Resources\Icon_II.ico</ApplicationIcon>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <RootNamespace>IISIM</RootNamespace>
     <PackageReadmeFile>Readme.md</PackageReadmeFile>
@@ -76,6 +75,10 @@
     <Compile Update="Windows\Splash.axaml.cs">
       <DependentUpon>WindowSplash.axaml</DependentUpon>
     </Compile>
+    <Compile Update="Windows\DialogProgress.axaml.cs">
+      <DependentUpon>DialogProgress.axaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Update="Properties\Resources.resx">
@@ -89,22 +92,12 @@
     <AvaloniaResource Include="Third_Party\**" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\Assets\Icon_Infirmary_64.png">
-      <Pack>True</Pack>
-      <PackagePath></PackagePath>
-    </None>
-    <None Include="..\License.md">
-      <Pack>True</Pack>
-      <PackagePath></PackagePath>
-    </None>
-    <None Include="..\Readme.md">
-      <Pack>True</Pack>
-      <PackagePath>\</PackagePath>
-    </None>
+    <None Include="..\License.md" Pack="true" PackagePath="\" />
+    <None Include="..\Readme.md" Pack="true" PackagePath="\" />
   </ItemGroup>
   <ItemGroup>
-    <None Update="Icon_II.ico">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
+    <None Update="Resources\Icon_II.ico" Link="Icon_II.ico" CopyToOutputDirectory="Always" Pack="true" />
+    <None Update="Resources\Icon_II.icns" Link="Icon_II.icns" CopyToOutputDirectory="Always" Pack="true" />
+    <None Update="Resources\Icon_II.png" Link="Icon_II.png" CopyToOutputDirectory="Always" Pack="true" />
   </ItemGroup>
 </Project>
