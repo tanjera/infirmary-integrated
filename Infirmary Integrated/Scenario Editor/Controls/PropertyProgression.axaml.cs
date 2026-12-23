@@ -53,7 +53,7 @@ namespace IISE.Controls {
             Button btnDelete = this.GetControl<Button> ("btnDelete");
 
             lblDescription.Content = $"{Localize ("SE:Description")}: ";
-            btnDelete.Content = Localize ("SE:DeleteThisProgression");
+            btnDelete.Content = Localize ("SE:DeleteProgression");
 
             return;
 

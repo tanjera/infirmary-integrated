@@ -50,46 +50,44 @@ namespace II.Settings {
 
             CVP, ABP, PA, ICP, IAP
         }
-
-        // TODO: Implement localization pathway functions
         
         public static Dictionary<Numeric, string> NumericLookup = new () {
-                { Numeric.ECG, "Electrocardiograph (ECG)" },
-                { Numeric.T, "Temperature (T)"},
-                { Numeric.RR, "Respiratory Rate (RR)"},
-                { Numeric.ETCO2, "End-tidal Carbon Dioxide (ETCO2)" },
-                { Numeric.SPO2, "Pulse Oximetry (SpO2)" },
-                { Numeric.NIBP, "Non-invasive Blood Pressure (NiBP)" },
-                { Numeric.ABP, "Arterial Blood Pressure (ABP)"},
-                { Numeric.CVP, "Central Venous Pressure (CVP)"},
-                { Numeric.CO, "Cardiac Output (CO)"},
-                { Numeric.PA, "Pulmonary Arterial Pressures (PA)"},
-                { Numeric.ICP, "Intra-cranial Pressure (ICP)"},
-                { Numeric.IAP, "Intra-abdominal Pressure (IAP)"},
-                { Numeric.Defib, "Defibrillator Settings" }
+                { Numeric.ECG, "NUMERIC:ECG" },
+                { Numeric.T, "NUMERIC:T"},
+                { Numeric.RR, "NUMERIC:RR"},
+                { Numeric.ETCO2, "NUMERIC:ETCO2" },
+                { Numeric.SPO2, "NUMERIC:SPO2" },
+                { Numeric.NIBP, "NUMERIC:NIBP" },
+                { Numeric.ABP, "NUMERIC:ABP"},
+                { Numeric.CVP, "NUMERIC:CVP"},
+                { Numeric.CO, "NUMERIC:CO"},
+                { Numeric.PA, "NUMERIC:PA"},
+                { Numeric.ICP, "NUMERIC:ICP"},
+                { Numeric.IAP, "NUMERIC:IAP"},
+                { Numeric.Defib, "NUMERIC:DEFIB" }
             };
         
         public static Dictionary<Tracing, string> TracingLookup = new () {
-            { Tracing.ECGI, "Electrocardiograph (ECG): Lead I"},
-            { Tracing.ECGII, "Electrocardiograph (ECG): Lead II"},
-            { Tracing.ECGIII, "Electrocardiograph (ECG): Lead III"},
-            { Tracing.ECGAVR, "Electrocardiograph (ECG): Lead aVR"},
-            { Tracing.ECGAVL, "Electrocardiograph (ECG): Lead aVL"},
-            { Tracing.ECGAVF, "Electrocardiograph (ECG): Lead aVF"},
-            { Tracing.ECGV1, "Electrocardiograph (ECG): Lead V1"},
-            { Tracing.ECGV2, "Electrocardiograph (ECG): Lead V2"},
-            { Tracing.ECGV3, "Electrocardiograph (ECG): Lead V3"},
-            { Tracing.ECGV4, "Electrocardiograph (ECG): Lead V4"},
-            { Tracing.ECGV5, "Electrocardiograph (ECG): Lead V5"},
-            { Tracing.ECGV6, "Electrocardiograph (ECG): Lead V6"},
-            { Tracing.RR, "Respiratory Rate (RR)"},
-            { Tracing.ETCO2, "End-tidal Carbon Dioxide (ETCO2)" },
-            { Tracing.SPO2, "Pulse Oximetry (SpO2)" },
-            { Tracing.ABP, "Arterial Blood Pressure (ABP)"},
-            { Tracing.CVP, "Central Venous Pressure (CVP)"},
-            { Tracing.PA, "Pulmonary Arterial Pressures (PA)"},
-            { Tracing.ICP, "Intra-cranial Pressure (ICP)"},
-            { Tracing.IAP, "Intra-abdominal Pressure (IAP)"},
+            { Tracing.ECGI, "LEAD:ECGI"},
+            { Tracing.ECGII, "LEAD:ECGII"},
+            { Tracing.ECGIII, "LEAD:ECGIII"},
+            { Tracing.ECGAVR, "LEAD:ECGAVR"},
+            { Tracing.ECGAVL, "LEAD:ECGAVL"},
+            { Tracing.ECGAVF, "LEAD:ECGAVF"},
+            { Tracing.ECGV1, "LEAD:ECGV1"},
+            { Tracing.ECGV2, "LEAD:ECGV2"},
+            { Tracing.ECGV3, "LEAD:ECGV3"},
+            { Tracing.ECGV4, "LEAD:ECGV4"},
+            { Tracing.ECGV5, "LEAD:ECGV5"},
+            { Tracing.ECGV6, "LEAD:ECGV6"},
+            { Tracing.RR, "LEAD:RR"},
+            { Tracing.ETCO2, "LEAD:ETCO2" },
+            { Tracing.SPO2, "LEAD:SPO2" },
+            { Tracing.ABP, "LEAD:ABP"},
+            { Tracing.CVP, "LEAD:CVP"},
+            { Tracing.PA, "LEAD:PA"},
+            { Tracing.ICP, "LEAD:ICP"},
+            { Tracing.IAP, "LEAD:IAP"},
         };
 
         public Device (Devices d) {

@@ -3,7 +3,8 @@ using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
 
 using System;
-using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
@@ -14,7 +15,27 @@ using II.Settings;
 
 namespace IISE.Controls {
 
+    public class NumericOption : INotifyPropertyChanged {
+        public Device.Numeric Numeric { get; init; }
+        public string Key { get; init; } = "";        // Localization key, e.g. "NUMERIC:ECG"
+
+        private string _display = "";
+        public string Display {                       // Localized display text
+            get => _display;
+            set {
+                _display = value;
+                PropertyChanged?.Invoke (this, new PropertyChangedEventArgs (nameof (Display)));
+            }
+        }
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        public override string ToString () => Display;
+    }
+
     public partial class PropertyNumeric : UserControl {
+        public IISIM.App? Instance;
+        
         private bool isInitiated = false;
 
         public int Index;
@@ -25,6 +46,8 @@ namespace IISE.Controls {
         private Label? plblIndex;
         private ComboBox? pcmbNumeric;
         private CheckBox? pchkTransducer;
+
+        private ObservableCollection<NumericOption> _numericOptions = new ();
         
         public new event EventHandler<PropertyNumericEventArgs>? PropertyChanged;
 
@@ -44,6 +67,16 @@ namespace IISE.Controls {
             InitializeComponent ();
         }
 
+        protected override void OnLoaded (RoutedEventArgs e) {
+            base.OnLoaded (e);
+
+            // Need to wait until the parent is assigned in OnLoaded() to grab App.Language
+            if (TopLevel.GetTopLevel (this) is ScenarioEditor se)
+                Instance = se.Instance;
+
+            _ = InitStrings ();         // Localize strings
+        }
+        
         private void InitializeComponent () {
             AvaloniaXamlLoader.Load (this);
         }
@@ -73,22 +106,24 @@ namespace IISE.Controls {
             if (plblIndex is not null && pcmbNumeric is not null && pchkTransducer is not null) {
                 plblIndex.Content = $"{Index + 1}:";
 
+                _numericOptions.Clear ();
+
                 foreach (Device.Numeric n in Enum.GetValues<Device.Numeric> ()) {
                     if (II.Settings.Device.CanUse (Device, n)) {
-                        pcmbNumeric.Items.Add (new ComboBoxItem () {
-                            Content = II.Settings.Device.NumericLookup [n]
-                        });    
+                        string key = II.Settings.Device.NumericLookup [n];
+                        _numericOptions.Add (new NumericOption () {
+                            Numeric = n,
+                            Key = key
+                        });
                     }
                 }
 
-                pcmbNumeric.SelectedItem = pcmbNumeric.ItemsView.Where (
-                        o => (o as ComboBoxItem)?.Content?.ToString () == II.Settings.Device.NumericLookup [Numeric])
-                    ?.First ();
+                pcmbNumeric.ItemsSource = _numericOptions;
+                pcmbNumeric.SelectedItem = _numericOptions.FirstOrDefault (o => o.Numeric == Numeric);
 
                 pchkTransducer.IsChecked = Numeric_Zeroed;
                 
-                switch (II.Settings.Device.NumericLookup
-                            .First(o => o.Value == (pcmbNumeric.SelectedItem as ComboBoxItem)?.Content?.ToString()).Key) {
+                switch ((pcmbNumeric.SelectedItem as NumericOption)?.Numeric) {
                     default:
                         pchkTransducer.IsVisible = false;
                         break;
@@ -113,6 +148,18 @@ namespace IISE.Controls {
             }
         }
 
+        public async Task InitStrings () {
+            await ReferenceView ();
+
+            pchkTransducer?.Content = Localize ("SE:TransducerZeroed");
+            
+            foreach (NumericOption opt in _numericOptions)
+                opt.Display = Localize (opt.Key) ?? opt.Key;
+        }
+
+        private string? Localize (string s)
+            => Instance?.Language?.Localize (s);
+
         public void Set (PropertyNumericEventArgs? pnea) {
             if (pnea is null)
                 return;
@@ -132,9 +179,7 @@ namespace IISE.Controls {
 
                 plblIndex.Content = $"{Index + 1}:";
                 
-                pcmbNumeric.SelectedItem = pcmbNumeric.ItemsView.Where (
-                        o => (o as ComboBoxItem)?.Content?.ToString () == II.Settings.Device.NumericLookup [pnea.Numeric])
-                    ?.First ();
+                pcmbNumeric.SelectedItem = _numericOptions.FirstOrDefault (o => o.Numeric == pnea.Numeric);
 
                 switch (pnea.Numeric) {
                     default:
@@ -176,8 +221,7 @@ namespace IISE.Controls {
             pcmbNumeric = this.GetControl<ComboBox> ("cmbNumeric");
             pchkTransducer = this.GetControl<CheckBox> ("chkTransducer");
 
-            switch (II.Settings.Device.NumericLookup
-                        .First(o => o.Value == (pcmbNumeric.SelectedItem as ComboBoxItem)?.Content?.ToString()).Key) {
+            switch ((pcmbNumeric.SelectedItem as NumericOption)?.Numeric) {
                 default:
                     pchkTransducer.IsVisible = false;
                     break;
@@ -197,8 +241,7 @@ namespace IISE.Controls {
             pcmbNumeric = this.GetControl<ComboBox> ("cmbNumeric");
             pchkTransducer = this.GetControl<CheckBox>("chkTransducer");
             
-            Numeric = II.Settings.Device.NumericLookup
-                .First(o => o.Value == (pcmbNumeric.SelectedItem as ComboBoxItem)?.Content?.ToString()).Key;
+            Numeric = (pcmbNumeric.SelectedItem as NumericOption)?.Numeric ?? Numeric;
             Numeric_Zeroed = pchkTransducer.IsChecked ?? false;
             
             PropertyNumericEventArgs pnea = new() {

@@ -28,7 +28,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Infirmary Integrated\Infirmary Integrated.csproj" />
+    <ProjectReference Include="..\Infirmary Integrated\Infirmary Integrated.csproj" Aliases="Simulator" />
   </ItemGroup>
 
   <Import Project="..\Library\Library.projitems" Label="Shared" />

@@ -3,7 +3,8 @@ using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
 
 using System;
-using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
@@ -14,7 +15,27 @@ using II.Settings;
 
 namespace IISE.Controls {
 
+    public class TracingOption : INotifyPropertyChanged {
+        public Device.Tracing Tracing { get; init; }
+        public string Key { get; init; } = "";        // Localization key, e.g. "LEAD:ECGI"
+
+        private string _display = "";
+        public string Display {                       // Localized display text
+            get => _display;
+            set {
+                _display = value;
+                PropertyChanged?.Invoke (this, new PropertyChangedEventArgs (nameof (Display)));
+            }
+        }
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        public override string ToString () => Display;
+    }
+
     public partial class PropertyTracing : UserControl {
+        public IISIM.App? Instance;
+
         private bool isInitiated = false;
 
         public int Index;
@@ -23,6 +44,8 @@ namespace IISE.Controls {
 
         private Label? plblIndex;
         private ComboBox? pcmbTracing;
+
+        private ObservableCollection<TracingOption> _tracingOptions = new ();
 
         public new event EventHandler<PropertyTracingEventArgs>? PropertyChanged;
 
@@ -39,6 +62,16 @@ namespace IISE.Controls {
         
         public PropertyTracing () {
             InitializeComponent ();
+        }
+
+        protected override void OnLoaded (RoutedEventArgs e) {
+            base.OnLoaded (e);
+
+            // Need to wait until the parent is assigned in OnLoaded() to grab App.Language
+            if (TopLevel.GetTopLevel (this) is ScenarioEditor se)
+                Instance = se.Instance;
+
+            _ = InitStrings ();         // Localize strings
         }
 
         private void InitializeComponent () {
@@ -68,18 +101,21 @@ namespace IISE.Controls {
             if (plblIndex is not null && pcmbTracing is not null) {
                 plblIndex.Content = $"{Index + 1}:";
 
+                _tracingOptions.Clear ();
+
                 foreach (Device.Tracing t in Enum.GetValues<Device.Tracing> ()) {
                     if (II.Settings.Device.CanUse (Device, t)) {
-                        pcmbTracing.Items.Add (new ComboBoxItem () {
-                            Content = II.Settings.Device.TracingLookup[t]
+                        string key = II.Settings.Device.TracingLookup[t];
+                        _tracingOptions.Add (new TracingOption () {
+                            Tracing = t,
+                            Key = key
                         });
                     }
                 }
 
-                pcmbTracing.SelectedItem = pcmbTracing.ItemsView.Where (
-                        o => (o as ComboBoxItem)?.Content?.ToString () == II.Settings.Device.TracingLookup [Tracing])
-                    ?.First ();
-                
+                pcmbTracing.ItemsSource = _tracingOptions;
+                pcmbTracing.SelectedItem = _tracingOptions.FirstOrDefault (o => o.Tracing == Tracing);
+
                 if (!isInitiated) {
                     pcmbTracing.SelectionChanged += SendPropertyChange;
                     pcmbTracing.LostFocus += SendPropertyChange;
@@ -88,6 +124,16 @@ namespace IISE.Controls {
                 isInitiated = true;
             }
         }
+
+        public async Task InitStrings () {
+            await ReferenceView ();
+
+            foreach (TracingOption opt in _tracingOptions)
+                opt.Display = Localize (opt.Key) ?? opt.Key;
+        }
+
+        private string? Localize (string s)
+            => Instance?.Language?.Localize (s);
 
         public void Set (PropertyTracingEventArgs? ptea) {
             if (ptea is null)
@@ -105,9 +151,7 @@ namespace IISE.Controls {
 
                 plblIndex.Content = $"{Index + 1}:";
                 
-                pcmbTracing.SelectedItem = pcmbTracing.ItemsView.Where (
-                        o => (o as ComboBoxItem)?.Content?.ToString () == II.Settings.Device.TracingLookup [ptea.Tracing])
-                    ?.First ();
+                pcmbTracing.SelectedItem = _tracingOptions.FirstOrDefault (o => o.Tracing == ptea.Tracing);
                 
                 pcmbTracing.SelectionChanged += SendPropertyChange;
                 pcmbTracing.LostFocus += SendPropertyChange;
@@ -117,8 +161,7 @@ namespace IISE.Controls {
         
         private void SendPropertyChange (object? sender, EventArgs e) {
             pcmbTracing = this.GetControl<ComboBox> ("cmbTracing");
-            Tracing = II.Settings.Device.TracingLookup
-                .First(o => o.Value == (pcmbTracing.SelectedItem as ComboBoxItem)?.Content?.ToString()).Key;
+            Tracing = (pcmbTracing.SelectedItem as TracingOption)?.Tracing ?? Tracing;
 
             PropertyTracingEventArgs ptea = new() {
                 Index = Index,

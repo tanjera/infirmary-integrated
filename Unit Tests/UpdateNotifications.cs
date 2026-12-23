@@ -188,7 +188,7 @@ namespace Tests {
                 .Single (text => text.Classes.Contains ("notificationTitle"));
             TextBlock message = card.GetVisualDescendants ().OfType<TextBlock> ()
                 .Single (text => text.Classes.Contains ("notification"));
-            Assert.AreEqual ("UPGRADE:Upgrade", title.Text);
+            Assert.AreEqual ("UPGRADE:NoUpgrade", title.Text);
             Assert.AreEqual (16d, title.FontSize);
             Assert.AreEqual ("UPGRADE:NoUpdateAvailable", message.Text);
             Assert.IsTrue (card.Classes.Contains ("noUpdate"));

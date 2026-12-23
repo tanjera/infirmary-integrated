@@ -10,7 +10,7 @@ namespace Tests {
 
         [TestMethod]
         public void UpdateNotificationKeysExistForEverySupportedLanguage () {
-            string [] keys = { "UPGRADE:UpdateTitle", "UPGRADE:Mute" };
+            string [] keys = { "UPGRADE:Upgrade", "UPGRADE:Mute" };
 
             foreach (Language.Languages language in Enum.GetValues<Language.Languages> ()) {
                 foreach (string key in keys) {

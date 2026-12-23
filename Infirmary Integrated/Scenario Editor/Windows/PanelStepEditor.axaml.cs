@@ -119,11 +119,75 @@ namespace IISE.Windows {
             await pstrStepDescription.Init (PropertyString.Keys.StepDescription);
             await pintProgressTimer.Init (PropertyInt.Keys.ProgressTimer, 1, -1, 1000);
 
+            MenuItem menuFile = this.GetControl<MenuItem> ("menuFile");
+            MenuItem menuNew = this.GetControl<MenuItem> ("menuNew");
+            MenuItem menuLoad = this.GetControl<MenuItem> ("menuLoad");
+            MenuItem menuSave = this.GetControl<MenuItem> ("menuSave");
+            MenuItem menuSaveAs = this.GetControl<MenuItem> ("menuSaveAs");
+            MenuItem menuExit = this.GetControl<MenuItem> ("menuExit");
+            MenuItem menuEdit = this.GetControl<MenuItem> ("menuEdit");
+            MenuItem menuEditAddStep = this.GetControl<MenuItem> ("menuEditAddStep");
+            MenuItem menuEditDuplicateStep = this.GetControl<MenuItem> ("menuEditDuplicateStep");
+            MenuItem menuEditDeleteStep = this.GetControl<MenuItem> ("menuEditDeleteStep");
+            MenuItem menuEditRepositionSteps = this.GetControl<MenuItem> ("menuEditRepositionSteps");
+            MenuItem menuEditCopyPhysiology = this.GetControl<MenuItem> ("menuEditCopyPhysiology");
+            MenuItem menuEditPastePhysiology = this.GetControl<MenuItem> ("menuEditPastePhysiology");
+            MenuItem menuView = this.GetControl<MenuItem> ("menuView");
+            MenuItem menuTheme = this.GetControl<MenuItem> ("menuTheme");
+            MenuItem menuThemeSystem = this.GetControl<MenuItem> ("menuThemeSystem");
+            MenuItem menuThemeLight = this.GetControl<MenuItem> ("menuThemeLight");
+            MenuItem menuThemeDark = this.GetControl<MenuItem> ("menuThemeDark");
+
+            menuFile.Header = Localize ("SE:MenuFile");
+            menuNew.Header = Localize ("SE:MenuNew");
+            menuLoad.Header = Localize ("SE:MenuLoad");
+            menuSave.Header = Localize ("SE:MenuSave");
+            menuSaveAs.Header = Localize ("SE:MenuSaveAs");
+            menuExit.Header = Localize ("SE:MenuExit");
+            menuEdit.Header = Localize ("SE:MenuEdit");
+            menuEditAddStep.Header = Localize ("SE:MenuEditAddStep");
+            menuEditDuplicateStep.Header = Localize ("SE:MenuEditDuplicateStep");
+            menuEditDeleteStep.Header = Localize ("SE:MenuEditDeleteStep");
+            menuEditRepositionSteps.Header = Localize ("SE:MenuEditRepositionSteps");
+            menuEditCopyPhysiology.Header = Localize ("SE:MenuEditCopyPhysiology");
+            menuEditPastePhysiology.Header = Localize ("SE:MenuEditPastePhysiology");
+            menuView.Header = Localize ("SE:MenuView");
+            menuTheme.Header = Localize ("SE:MenuTheme");
+            menuThemeSystem.Header = Localize ("SE:MenuThemeSystem");
+            menuThemeLight.Header = Localize ("SE:MenuThemeLight");
+            menuThemeDark.Header = Localize ("SE:MenuThemeDark");
+            
+            Label lblStepInformation = this.GetControl<Label> ("lblStepInformation");
+            Label lblEditProgressions = this.GetControl<Label> ("lblEditProgressions");
+            Label lblProgressionTimerNote = this.GetControl<Label> ("lblProgressionTimerNote");
+            
+            lblStepInformation.Content = Localize ("SE:StepInformation");
+            lblEditProgressions.Content = Localize ("SE:EditProgressions");
+            lblProgressionTimerNote.Content = Localize ("SE:ProgressionTimerNote");
+            
+            Image imgAddStep = this.GetControl<Image> ("imgAddStep");
+            Image imgDuplicateStep = this.GetControl<Image> ("imgDuplicateStep");
+            Image imgDeleteStep = this.GetControl<Image> ("imgDeleteStep");
+            Image imgCopyPhysiology = this.GetControl<Image> ("imgCopyPhysiology");
+            Image imgPastePhysiology = this.GetControl<Image> ("imgPastePhysiology");
+            
+            ToolTip.SetTip (imgAddStep, Localize ("SE:AddStep"));
+            ToolTip.SetTip (imgDuplicateStep, Localize ("SE:DuplicateStep"));
+            ToolTip.SetTip (imgDeleteStep, Localize ("SE:DeleteStep"));
+            ToolTip.SetTip (imgCopyPhysiology, Localize ("SE:CopyPhysiology"));
+            ToolTip.SetTip (imgPastePhysiology, Localize ("SE:PastePhysiology"));
+            
             pcmbProgressFrom.PropertyChanged += UpdateScenario;
             pcmbProgressTo.PropertyChanged += UpdateScenario;
             pstrStepName.PropertyChanged += UpdateScenario;
             pstrStepDescription.PropertyChanged += UpdateScenario;
             pintProgressTimer.PropertyChanged += UpdateScenario;
+            
+            return;
+
+            // Local function to localize strings, must be below the return statement
+            string? Localize (string s)
+                => Instance?.Language?.Localize (s);
         }
 
         private void UpdateScenario (object? sender, PropertyCombo.PropertyComboEventArgs e) {
@@ -311,7 +375,7 @@ namespace IISE.Windows {
                 
                 await item.Step.Physiology.Load (incItem.Physiology.Save ());
             } else {
-                item.Name = $"Step #{ISteps.Count}";
+                item.Name = $"{Instance?.Language?.Localize ("SE:Step")} #{ISteps.Count}";
             }
 
             // If this is the 1st step to be created, make it the Scenario's starting step
@@ -360,7 +424,9 @@ namespace IISE.Windows {
 
             // If that was the last Step... create a new "initial" Step
             if (Scenario.Steps.Count == 0) {
-                ItemStep ist = new ItemStep () { Name = $"Initial Step", };
+                ItemStep ist = new ItemStep () {
+                    Name = $"{Instance?.Language?.Localize ("SE:InitialStep")}",
+                };
                 await AddStep (ist);
                 await SelectIStep (ist);
             }

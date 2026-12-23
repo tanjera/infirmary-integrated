@@ -77,7 +77,7 @@ namespace IISE.Controls {
                 case Keys.ObstetricContractionDuration: lblKey.Content = $"{Localize ("PE:UterineContractionDuration")} {Localize ("SE:InSeconds")}:"; break;
                 case Keys.ObstetricContractionIntensity: lblKey.Content = $"{Localize ("PE:UterineContractionIntensity")}:"; break;
                 case Keys.ObstetricUterineRestingTone: lblKey.Content = $"{Localize ("PE:UterineRestingTone")}:"; break;
-                case Keys.ProgressTimer: lblKey.Content = $"{Localize ("PE:TimeUntilNextStep")} {Localize ("SE:InSeconds")}:"; break;
+                case Keys.ProgressTimer: lblKey.Content = $"{Localize ("SE:TimeUntilNextStep")} {Localize ("SE:InSeconds")}:"; break;
             }
 
             return;

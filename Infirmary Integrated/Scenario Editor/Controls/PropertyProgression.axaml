@@ -35,7 +35,6 @@
       <Label Name="lblDescription"
              Grid.Column="0"
              Grid.Row="0"
-             Content="Description:"
              HorizontalAlignment="Left"
              Margin="2" />
 
@@ -52,8 +51,7 @@
               HorizontalAlignment="Stretch"
               HorizontalContentAlignment="Center"
               Margin="5"
-              Click="BtnDelete_Click"
-              Content="Delete This Progression" />
+              Click="BtnDelete_Click"/>
     </Grid>
   </Expander>
 </UserControl>
