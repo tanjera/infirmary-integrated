@@ -247,7 +247,55 @@ namespace IISE.Windows {
             pintUCIntensity.PropertyChanged += UpdatePhysiology;
             pintUCResting.PropertyChanged += UpdatePhysiology;
 
+            // Localize menu items
+            MenuItem menuFile = this.GetControl<MenuItem> ("menuFile");
+            MenuItem menuNew = this.GetControl<MenuItem> ("menuNew");
+            MenuItem menuLoad = this.GetControl<MenuItem> ("menuLoad");
+            MenuItem menuSave = this.GetControl<MenuItem> ("menuSave");
+            MenuItem menuSaveAs = this.GetControl<MenuItem> ("menuSaveAs");
+            MenuItem menuExit = this.GetControl<MenuItem> ("menuExit");
+            MenuItem menuEdit = this.GetControl<MenuItem> ("menuEdit");
+            MenuItem menuView = this.GetControl<MenuItem> ("menuView");
+            MenuItem menuTheme = this.GetControl<MenuItem> ("menuTheme");
+            MenuItem menuThemeSystem = this.GetControl<MenuItem> ("menuThemeSystem");
+            MenuItem menuThemeLight = this.GetControl<MenuItem> ("menuThemeLight");
+            MenuItem menuThemeDark = this.GetControl<MenuItem> ("menuThemeDark");
+
+            menuFile.Header = Localize ("SE:MenuFile");
+            menuNew.Header = Localize ("SE:MenuNew");
+            menuLoad.Header = Localize ("SE:MenuLoad");
+            menuSave.Header = Localize ("SE:MenuSave");
+            menuSaveAs.Header = Localize ("SE:MenuSaveAs");
+            menuExit.Header = Localize ("SE:MenuExit");
+            menuEdit.Header = Localize ("SE:MenuEdit");
+            menuView.Header = Localize ("SE:MenuView");
+            menuTheme.Header = Localize ("SE:MenuTheme");
+            menuThemeSystem.Header = Localize ("SE:MenuThemeSystem");
+            menuThemeLight.Header = Localize ("SE:MenuThemeLight");
+            menuThemeDark.Header = Localize ("SE:MenuThemeDark");
+
+            // Localize labels
+            Label lblActiveStep = this.GetControl<Label> ("lblActiveStep");
+            Label lblBasicVitalSigns = this.GetControl<Label> ("lblVitalSigns");
+            Label lblAdvancedHemodynamics = this.GetControl<Label> ("lblAdvancedHemodynamics");
+            Label lblRespiratoryProfile = this.GetControl<Label> ("lblRespiratoryProfile");
+            Label lblCardiacProfile = this.GetControl<Label> ("lblCardiacProfile");
+            Label lblObstetricProfile = this.GetControl<Label> ("lblObstetricProfile");
+            CheckBox chkClampVitals = this.GetControl<CheckBox> ("chkClampVitals");
+
+            lblActiveStep.Content = String.Format ($"{Localize("SE:ActiveStep")}:");
+            lblBasicVitalSigns.Content = Localize ("PE:VitalSigns");
+            lblAdvancedHemodynamics.Content = Localize ("PE:AdvancedHemodynamics");
+            lblRespiratoryProfile.Content = Localize ("PE:RespiratoryProfile");
+            lblCardiacProfile.Content = Localize ("PE:CardiacProfile");
+            lblObstetricProfile.Content = Localize ("PE:ObstetricProfile");
+            chkClampVitals.Content = Localize ("PE:UseDefaultVitalSignRanges");
+
             return Task.CompletedTask;
+
+            // Local function to localize strings, must be below the return statement
+            string? Localize (string s)
+                => Instance?.Language?.Localize (s);
         }
 
         private void UpdatePhysiology (object? sender, PropertyInt.PropertyIntEventArgs e) {
@@ -485,9 +533,11 @@ namespace IISE.Windows {
             PropertyInt pintUCIntensity = this.GetControl<PropertyInt> ("pintUCIntensity");
             PropertyInt pintUCResting = this.GetControl<PropertyInt> ("pintUCResting");
 
-            lblActiveStep.Content = String.Format ("Editing Step: {0} ({1})",
-                Step is null ? "N/A" : Step.Name,
-                Step is null ? "N/A" : Step.Description);
+            lblActiveStep.Content = String.Format ("{0}: {1}{2}",
+                Instance?.Language?.Localize("SE:ActiveStep"),
+                (Step is null || String.IsNullOrEmpty(Step.Name) ? "--" : Step.Name),
+                (Step is null || String.IsNullOrEmpty(Step.Description)
+                    ? "" : $" ({Step.Description})"));
 
             // Enable/Disable controls based on if Patient is null!
             chkClampVitals.IsEnabled = (Physiology != null);

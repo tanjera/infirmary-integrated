@@ -77,9 +77,17 @@ namespace IISE {
             IPanelSimulation = new PanelSimulation (Instance) { Name = "panelSimulation" };
             IPanelStepEditor = new PanelStepEditor (Instance) { Name = "panelStepEditor" };
 
-            this.GetControl<TabItem> ("tiPanelParameters").Content = IPanelParameters;
-            this.GetControl<TabItem> ("tiPanelSimulation").Content = IPanelSimulation;
-            this.GetControl<TabItem> ("tiPanelStepEditor").Content = IPanelStepEditor;
+            TabItem tiPanelParameters = this.GetControl<TabItem> ("tiPanelParameters");
+            TabItem tiPanelSimulation = this.GetControl<TabItem> ("tiPanelSimulation");
+            TabItem tiPanelStepEditor = this.GetControl<TabItem> ("tiPanelStepEditor");
+            
+            tiPanelParameters.Content = IPanelParameters;
+            tiPanelSimulation.Content = IPanelSimulation;
+            tiPanelStepEditor.Content = IPanelStepEditor;
+
+            tiPanelParameters.Header = Instance?.Language?.Localize ("SE:PanelSimulation");
+            tiPanelSimulation.Header = Instance?.Language?.Localize ("SE:PanelStepEditor");
+            tiPanelStepEditor.Header = Instance?.Language?.Localize ("SE:PanelParameters");
 
             Dispatcher.UIThread.InvokeAsync (async () => {
                 await InitScenario ();
@@ -87,9 +95,9 @@ namespace IISE {
         }
 
         private async Task<bool> PromptUnsavedWork () {
-            DialogMessage dlg = new () {
-                Title = "Lose Unsaved Work?",
-                Message = "Are you sure you want to continue? All unsaved work will be lost!",
+            DialogMessage dlg = new (Instance) {
+                Title = Instance?.Language?.Localize ("SE:PromptUnsavedWork"),
+                Message = Instance?.Language?.Localize ("SE:PromptUnsavedWorkMessage"),
                 Option = DialogMessage.Options.YesNo,
                 Indicator = DialogMessage.Indicators.InfirmaryIntegratedScenarioEditor
             };
@@ -102,7 +110,7 @@ namespace IISE {
             _saveFilePath = null;
 
             Scenario s = new Scenario (new Timer(), true);
-            s.Steps.First().Name = "Initial Step";
+            s.Steps.First().Name = Instance?.Language?.Localize("SE:InitialStep");
             
             await SetScenario (s);
         }
@@ -149,9 +157,9 @@ namespace IISE {
             }
 
             if (res is not null && res.Steps.Count == 0) {
-                DialogMessage dlg = new() {
-                    Title = "No Steps Loaded",
-                    Message = "The loaded Scenario has no Step. This may result in unintended Simulator functionality such as empty tracings and no vital signs showing. Please add a Step!",
+                DialogMessage dlg = new(Instance) {
+                    Title = Instance?.Language?.Localize ("SE:PromptNoStepsLoaded"),
+                    Message = Instance?.Language?.Localize ("SE:PromptNoStepsLoadedMessage"),
                     Option = DialogMessage.Options.Ok,
                     Indicator = DialogMessage.Indicators.InfirmaryIntegratedScenarioEditor
                 };
@@ -162,9 +170,9 @@ namespace IISE {
 
         private async Task SaveScenario (bool useCurrentFile = false) {
             if (Scenario.Steps.Count == 0) {
-                DialogMessage dlg = new() {
-                    Title = "Failed to Save: No Steps Found",
-                    Message = "The Scenario has no Steps and cannot be saved yet. Saving a file without Steps will result in unintended simulator functionality such as empty tracings and no vital signs showing. Please add a Step in order to save!",
+                DialogMessage dlg = new(Instance) {
+                    Title = Instance?.Language?.Localize("SE:PromptNoStepsSaved"),
+                    Message = Instance?.Language?.Localize("SE:PromptNoStepsSavedMessage"),
                     Option = DialogMessage.Options.Ok,
                     Indicator = DialogMessage.Indicators.InfirmaryIntegratedScenarioEditor
                 };
@@ -197,11 +205,11 @@ namespace IISE {
             
             var fpoo = new FilePickerOpenOptions ()
             {
-                SuggestedFileName = "simulation",
+                SuggestedFileName = Instance?.Language?.Localize("SE:SuggestedFileName"),
                 AllowMultiple = false,
                 
                 FileTypeFilter = [
-                    new FilePickerFileType("Infirmary Integrated Simulations")
+                    new FilePickerFileType(Instance?.Language?.Localize("SE:SuggestedFileType"))
                     {
                         Patterns = ["*.ii"],
                         MimeTypes = ["text/plain"]
@@ -212,7 +220,7 @@ namespace IISE {
 
             var files = await wdwMain.StorageProvider.OpenFilePickerAsync(fpoo);
             
-            return files.First()?.TryGetLocalPath() is not null
+            return files.Count > 0 && files.First()?.TryGetLocalPath() is not null
                 ? files?.First()?.TryGetLocalPath() ?? ""
                 : "";
         
@@ -227,10 +235,10 @@ namespace IISE {
             }
             var fpso = new FilePickerSaveOptions
             {
-                SuggestedFileName = "simulation",
+                SuggestedFileName = Instance?.Language?.Localize("SE:SuggestedFileName"),
                 DefaultExtension = ".ii",
                 FileTypeChoices = [
-                    new FilePickerFileType("Infirmary Integrated Simulations")
+                    new FilePickerFileType(Instance?.Language?.Localize("SE:SuggestedFileType"))
                     {
                         Patterns = ["*.ii"],
                         MimeTypes = ["text/plain"]
@@ -297,9 +305,9 @@ namespace IISE {
         }
 
         private async Task LoadFail () {
-            DialogMessage dlg = new () {
-                Title = "Unable to Load File",
-                Message = "The selected file was unable to be loaded. Perhaps the file was damaged or edited outside of Infirmary Integrated.",
+            DialogMessage dlg = new (Instance) {
+                Title = Instance?.Language?.Localize("SE:PromptLoadFail"),
+                Message = Instance?.Language?.Localize("SE:PromptLoadFailMessage"),
                 Option = DialogMessage.Options.Ok,
                 Indicator = DialogMessage.Indicators.InfirmaryIntegratedScenarioEditor
             };

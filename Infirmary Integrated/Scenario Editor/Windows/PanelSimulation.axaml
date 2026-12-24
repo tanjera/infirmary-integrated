@@ -41,51 +41,39 @@
 
     <!--  Main Menu  -->
     <Menu DockPanel.Dock="Top">
-      <MenuItem Name="menuFile"
-                  Header="_File">
+      <MenuItem Name="menuFile">
         <MenuItem Name="menuNew"
-                  Header="New"
                   HotKey="Ctrl+N"
                   InputGesture="Ctrl+N"
                   Click="MenuFileNew_Click" />
         <Separator />
         <MenuItem Name="menuLoad"
-              Header="_Open"
               HotKey="Ctrl+O"
               InputGesture="Ctrl+O"
               Click="MenuFileLoad_Click" />
         <MenuItem Name="menuSave"
-              Header="_Save"
               HotKey="Ctrl+S"
               InputGesture="Ctrl+S"
               Click="MenuFileSave_Click" />
         <MenuItem Name="menuSaveAs"
-              Header="Save As"
               Click="MenuFileSaveAs_Click" />
         <Separator />
         <MenuItem Name="menuExit"
-              Header="E_xit Program"
               HotKey="Alt+F4"
               InputGesture="Alt+F4"
               Click="MenuFileExit_Click" />
       </MenuItem>
 
-      <MenuItem Name="menuEdit"
-                  Header="_Edit">
+      <MenuItem Name="menuEdit">
       </MenuItem>
 
-      <MenuItem Name="menuView"
-                Header="_View">
-        <MenuItem Name="menuTheme"
-                  Header="_Theme">
+      <MenuItem Name="menuView">
+        <MenuItem Name="menuTheme">
           <MenuItem Name="menuThemeSystem"
-                    Header="_System"
                     Click="MenuSetTheme_Click" />
           <MenuItem Name="menuThemeLight"
-                    Header="_Light"
                     Click="MenuSetTheme_Click" />
           <MenuItem Name="menuThemeDark"
-                    Header="_Dark"
                     Click="MenuSetTheme_Click" />
         </MenuItem>
       </MenuItem>
@@ -105,7 +93,7 @@
 
         <Expander Classes="exgrpt">
           <Expander.Header>
-            <Label Content="Scenario Properties" />
+            <Label Name="lblScenarioProperties" />
           </Expander.Header>
 
           <StackPanel Classes="spgrp">
@@ -120,14 +108,14 @@
         <Expander Classes="exgrpt"
                   HorizontalContentAlignment="Stretch">
           <Expander.Header>
-            <Label Content="Simulation Options" />
+            <Label Name="lblSimulationOptions" />
           </Expander.Header>
           <StackPanel>
 
             <Expander Classes="exgrpf"
                   HorizontalContentAlignment="Stretch">
               <Expander.Header>
-                <Label Content="Cardiac Monitor" />
+                <Label Name="lblDeviceMonitor" />
               </Expander.Header>
               <StackPanel>
                 <iic:PropertyCheck x:Name="pchkMonitorEnabled" />
@@ -135,7 +123,7 @@
                 <Expander Classes="exgrpf"
                           HorizontalContentAlignment="Stretch">
                   <Expander.Header>
-                    <Label Content="Numerics" />
+                    <Label Name="lblMonitorNumerics" />
                   </Expander.Header>
                   <StackPanel Name="spMonitorNumerics">
                   </StackPanel>
@@ -144,7 +132,7 @@
                 <Expander Classes="exgrpf"
                           HorizontalContentAlignment="Stretch">
                   <Expander.Header>
-                    <Label Content="Tracings" />
+                    <Label Name="lblMonitorTracings" />
                   </Expander.Header>
                   <StackPanel Name="spMonitorTracings">
                   </StackPanel>
@@ -153,7 +141,7 @@
                 <Expander Classes="exgrpf"
                           HorizontalContentAlignment="Stretch">
                   <Expander.Header>
-                    <Label Content="Alarm Options and Limits" />
+                    <Label Name="lblMonitorAlarms" />
                   </Expander.Header>
                   <StackPanel Name="spMonitorAlarms">
                   </StackPanel>
@@ -163,7 +151,7 @@
 
             <Expander Classes="exgrpf">
               <Expander.Header>
-                <Label Content="Defibrillator" />
+                <Label Name="lblDeviceDefib" />
               </Expander.Header>
               <StackPanel>
                 <iic:PropertyCheck x:Name="pchkDefibEnabled" />
@@ -172,7 +160,7 @@
                 <Expander Classes="exgrpf"
                           HorizontalContentAlignment="Stretch">
                   <Expander.Header>
-                    <Label Content="Numerics" />
+                    <Label Name="lblDefibNumerics" />
                   </Expander.Header>
                   <StackPanel Name="spDefibNumerics">
                   </StackPanel>
@@ -181,7 +169,7 @@
                 <Expander Classes="exgrpf"
                           HorizontalContentAlignment="Stretch">
                   <Expander.Header>
-                    <Label Content="Tracings" />
+                    <Label Name="lblDefibTracings" />
                   </Expander.Header>
                   <StackPanel Name="spDefibTracings">
                   </StackPanel>
@@ -191,7 +179,7 @@
 
             <Expander Classes="exgrpf">
               <Expander.Header>
-                <Label Content="12 Lead Electrocardiogram (ECG)" />
+                <Label Name="lblDeviceECG" />
               </Expander.Header>
               <StackPanel>
                 <iic:PropertyCheck x:Name="pchkECGEnabled" />
@@ -200,7 +188,7 @@
 
             <Expander Classes="exgrpf">
               <Expander.Header>
-                <Label Content="Intra-Aortic Balloon Pump (IABP" />
+                <Label Name="lblDeviceIABP" />
               </Expander.Header>
               <StackPanel>
                 <iic:PropertyCheck x:Name="pchkIABPEnabled" />

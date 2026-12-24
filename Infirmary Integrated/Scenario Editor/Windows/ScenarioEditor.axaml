@@ -101,14 +101,11 @@
 
   <Grid>
   <TabControl Name="tabControl">
-    <TabItem Header="Simulation Options"
-             Name="tiPanelSimulation" />
+    <TabItem Name="tiPanelSimulation" />
       
-    <TabItem Header="Steps and Progressions" 
-             Name="tiPanelStepEditor" />
+    <TabItem Name="tiPanelStepEditor" />
 
-    <TabItem Header="Physiologic Parameters"
-             Name="tiPanelParameters" />
+    <TabItem Name="tiPanelParameters" />
   </TabControl>
     
     <!--  Notification Overlay  -->

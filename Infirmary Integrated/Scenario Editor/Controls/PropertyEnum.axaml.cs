@@ -20,8 +20,7 @@ namespace IISE.Controls {
             Cardiac_Rhythms,
             Respiratory_Rhythms,
             PACatheter_Rhythms,
-            FetalHeart_Rhythms,
-            CodeStatus
+            FetalHeart_Rhythms
         }
 
         public new event EventHandler<PropertyEnumEventArgs>? PropertyChanged;
@@ -58,7 +57,6 @@ namespace IISE.Controls {
                 case Keys.Respiratory_Rhythms: lblKey.Content = "Respiratory Rhythm: "; break;
                 case Keys.PACatheter_Rhythms: lblKey.Content = "Pulmonary Artery Catheter Placement: "; break;
                 case Keys.FetalHeart_Rhythms: lblKey.Content = "Fetal Heart Rhythm: "; break;
-                case Keys.CodeStatus: lblKey.Content = "Resuscitation Status: "; break;
             }
 
             foreach (string s in readable)

@@ -20,6 +20,8 @@ using II;
 namespace IISE {
 
     public partial class DialogMessage : Window {
+        public IISIM.App? Instance;
+        
         public string? Message { get; set; }
         public Indicators Indicator { get; set; }
         public Options Option { get; set; }
@@ -50,8 +52,12 @@ namespace IISE {
             "avares://infirmary-integrated/Third_Party/Icon_Clipboard_128.png"
         };
 
-        public DialogMessage () {
+        public DialogMessage (IISIM.App? app) {
             InitializeComponent ();
+
+            Instance = app;
+            
+            Init ();
         }
 
         private void InitializeComponent () {
@@ -80,16 +86,16 @@ namespace IISE {
                 default:
                 case Options.Ok:
                     btnRight.IsVisible = true;
-                    btnRight.Content = "OK";
+                    btnRight.Content = Instance?.Language?.Localize("BUTTON:Continue");
 
                     _response = Responses.Ok;            // Default response
                     break;
 
                 case Options.YesNo:
                     btnLeft.IsVisible = true;
-                    btnLeft.Content = "No";
+                    btnLeft.Content = Instance?.Language?.Localize("BUTTON:No");
                     btnRight.IsVisible = true;
-                    btnRight.Content = "Yes";
+                    btnRight.Content = Instance?.Language?.Localize("BUTTON:Yes");
 
                     _response = Responses.No;            // Default response
                     break;

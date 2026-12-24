@@ -30,51 +30,39 @@
     <!--  Main Menu  -->
 
     <Menu DockPanel.Dock="Top">
-      <MenuItem Name="menuFile"
-                  Header="_File">
+      <MenuItem Name="menuFile">
         <MenuItem Name="menuNew"
-                  Header="New"
                   HotKey="Ctrl+N"
                   InputGesture="Ctrl+N"
                   Click="MenuFileNew_Click" />
         <Separator />
         <MenuItem Name="menuLoad"
-              Header="_Open"
               HotKey="Ctrl+O"
               InputGesture="Ctrl+O"
               Click="MenuFileLoad_Click" />
         <MenuItem Name="menuSave"
-              Header="_Save"
               HotKey="Ctrl+S"
               InputGesture="Ctrl+S"
               Click="MenuFileSave_Click" />
         <MenuItem Name="menuSaveAs"
-              Header="Save As"
               Click="MenuFileSaveAs_Click" />
         <Separator />
         <MenuItem Name="menuExit"
-              Header="E_xit Program"
               HotKey="Alt+F4"
               InputGesture="Alt+F4"
               Click="MenuFileExit_Click" />
       </MenuItem>
 
-      <MenuItem Name="menuEdit"
-                  Header="_Edit">
+      <MenuItem Name="menuEdit">
       </MenuItem>
 
-      <MenuItem Name="menuView"
-                Header="_View">
-        <MenuItem Name="menuTheme"
-                  Header="_Theme">
+      <MenuItem Name="menuView">
+        <MenuItem Name="menuTheme">
           <MenuItem Name="menuThemeSystem"
-                    Header="_System"
                     Click="MenuSetTheme_Click" />
           <MenuItem Name="menuThemeLight"
-                    Header="_Light"
                     Click="MenuSetTheme_Click" />
           <MenuItem Name="menuThemeDark"
-                    Header="_Dark"
                     Click="MenuSetTheme_Click" />
         </MenuItem>
       </MenuItem>
@@ -94,17 +82,15 @@
         <StackPanel HorizontalAlignment="Stretch"
                     Background="{DynamicResource ThemeBackgroundBrush}">
           <Label Name="lblActiveStep"
-                 Content="Editing Step: "
                  FontSize="18"
                  Margin="15 10" />
         </StackPanel>
 
-        <!-- Basic Vital Signs -->
+        <!-- Vital Signs -->
 
         <Expander Classes="exgrp">
           <Expander.Header>
-            <Label Name="lblBasicVitalSigns"
-                 Content="Basic Vital Signs" />
+            <Label Name="lblVitalSigns"/>
           </Expander.Header>
 
           <StackPanel Classes="spgrp">
@@ -117,8 +103,7 @@
             <iic:PropertyEnum x:Name="penmRespiratoryRhythms" />
             <CheckBox x:Name="chkClampVitals"
                   IsChecked="False"
-                  Margin="5,10"
-                  Content="Use default vital signs per cardiac rhythm?" />
+                  Margin="5,10" />
           </StackPanel>
         </Expander>
 
@@ -126,7 +111,7 @@
 
         <Expander Classes="exgrp">
           <Expander.Header>
-            <Label Content="Advanced Hemodynamics" />
+            <Label x:Name="lblAdvancedHemodynamics" />
           </Expander.Header>
 
           <StackPanel Classes="spgrp">
@@ -147,7 +132,7 @@
 
         <Expander Classes="exgrp">
           <Expander.Header>
-            <Label Content="Respiratory Profile" />
+            <Label x:Name="lblRespiratoryProfile" />
           </Expander.Header>
 
           <StackPanel Classes="spgrp">
@@ -161,7 +146,7 @@
 
         <Expander Classes="exgrp">
           <Expander.Header>
-            <Label Content="Cardiac Profile" />
+            <Label x:Name="lblCardiacProfile" />
           </Expander.Header>
 
           <StackPanel Classes="spgrp">
@@ -191,7 +176,7 @@
 
         <Expander Classes="exgrp">
           <Expander.Header>
-            <Label Content="Obstetric Profile" />
+            <Label x:Name="lblObstetricProfile" />
           </Expander.Header>
 
           <StackPanel Classes="spgrp">

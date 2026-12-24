@@ -18,7 +18,6 @@ namespace IISE.Controls {
         public Keys Key;
 
         public enum Keys {
-            SimulationTime
         }
 
         public new event EventHandler<PropertyTimeEventArgs>? PropertyChanged;
@@ -51,7 +50,6 @@ namespace IISE.Controls {
 
             switch (Key) {
                 default: break;
-                case Keys.SimulationTime: lblKey.Content = $"{Localize ("PE:SimulationTime")}:"; break;
             }
 
             return;

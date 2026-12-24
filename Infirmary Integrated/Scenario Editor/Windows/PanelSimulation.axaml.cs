@@ -56,7 +56,19 @@ namespace IISE.Windows {
         private StackPanel vspDefibTracings;
         private List<PropertyNumeric> listDefibNumerics;
         private List<PropertyTracing> listDefibTracings;
-        
+
+        private Label _lblScenarioProperties;
+        private Label _lblSimulationOptions;
+        private Label _lblDeviceMonitor;
+        private Label _lblDeviceDefib;
+        private Label _lblDeviceECG;
+        private Label _lblDeviceIABP;
+        private Label _lblMonitorNumerics;
+        private Label _lblMonitorTracings;
+        private Label _lblMonitorAlarms;
+        private Label _lblDefibNumerics;
+        private Label _lblDefibTracings;
+
         public PanelSimulation (IISIM.App? app) {
             Instance = app;
             
@@ -96,6 +108,20 @@ namespace IISE.Windows {
             vspDefibNumerics = this.GetControl<StackPanel> ("spDefibNumerics");
             vspDefibTracings = this.GetControl<StackPanel> ("spDefibTracings");
             
+            _lblScenarioProperties = this.GetControl<Label> ("lblScenarioProperties");
+            _lblSimulationOptions = this.GetControl<Label> ("lblSimulationOptions");
+            
+            _lblDeviceMonitor = this.GetControl<Label> ("lblDeviceMonitor");
+            _lblDeviceDefib = this.GetControl<Label> ("lblDeviceDefib");
+            _lblDeviceECG = this.GetControl<Label> ("lblDeviceECG");
+            _lblDeviceIABP = this.GetControl<Label> ("lblDeviceIABP");
+            
+            _lblMonitorNumerics = this.GetControl<Label> ("lblMonitorNumerics");
+            _lblMonitorTracings = this.GetControl<Label> ("lblMonitorTracings");
+            _lblMonitorAlarms = this.GetControl<Label> ("lblMonitorAlarms");
+            _lblDefibNumerics = this.GetControl<Label> ("lblDefibNumerics");
+            _lblDefibTracings = this.GetControl<Label> ("lblDefibTracings");
+            
             return Task.CompletedTask;
         }
 
@@ -111,7 +137,7 @@ namespace IISE.Windows {
             await vpstrScenarioAuthor.Init (PropertyString.Keys.ScenarioAuthor);
             await vpstrScenarioName.Init (PropertyString.Keys.ScenarioName);
             await vpstrScenarioDescription.Init (PropertyString.Keys.ScenarioDescription);
-
+            
             vpchkMonitorEnabled.PropertyChanged += UpdateScenario;
             vpchkDefibEnabled.PropertyChanged += UpdateScenario;
             vpchkECGEnabled.PropertyChanged += UpdateScenario;
@@ -120,6 +146,45 @@ namespace IISE.Windows {
             vpstrScenarioAuthor.PropertyChanged += UpdateScenario;
             vpstrScenarioName.PropertyChanged += UpdateScenario;
             vpstrScenarioDescription.PropertyChanged += UpdateScenario;
+            
+            _lblScenarioProperties.Content = Instance?.Language?.Localize("SE:ScenarioProperties");
+            _lblSimulationOptions.Content = Instance?.Language?.Localize("SE:SimulationOptions");
+            _lblDeviceMonitor.Content = Instance?.Language?.Localize("PE:CardiacMonitor");
+            _lblDeviceDefib.Content = Instance?.Language?.Localize("PE:Defibrillator");
+            _lblDeviceECG.Content = Instance?.Language?.Localize("PE:12LeadECG");
+            _lblDeviceIABP.Content = Instance?.Language?.Localize("PE:IABP");
+            _lblMonitorNumerics.Content = Instance?.Language?.Localize("SE:Numerics");
+            _lblMonitorTracings.Content = Instance?.Language?.Localize("SE:Tracings");
+            _lblMonitorAlarms.Content = Instance?.Language?.Localize("SE:Alarms");
+            _lblDefibNumerics.Content = Instance?.Language?.Localize("SE:Numerics");
+            _lblDefibTracings.Content = Instance?.Language?.Localize("SE:Tracings");
+            
+            // Localize menu items
+            MenuItem menuFile = this.GetControl<MenuItem> ("menuFile");
+            MenuItem menuNew = this.GetControl<MenuItem> ("menuNew");
+            MenuItem menuLoad = this.GetControl<MenuItem> ("menuLoad");
+            MenuItem menuSave = this.GetControl<MenuItem> ("menuSave");
+            MenuItem menuSaveAs = this.GetControl<MenuItem> ("menuSaveAs");
+            MenuItem menuExit = this.GetControl<MenuItem> ("menuExit");
+            MenuItem menuEdit = this.GetControl<MenuItem> ("menuEdit");
+            MenuItem menuView = this.GetControl<MenuItem> ("menuView");
+            MenuItem menuTheme = this.GetControl<MenuItem> ("menuTheme");
+            MenuItem menuThemeSystem = this.GetControl<MenuItem> ("menuThemeSystem");
+            MenuItem menuThemeLight = this.GetControl<MenuItem> ("menuThemeLight");
+            MenuItem menuThemeDark = this.GetControl<MenuItem> ("menuThemeDark");
+            
+            menuFile.Header = Localize ("SE:MenuFile");
+            menuNew.Header = Localize ("SE:MenuNew");
+            menuLoad.Header = Localize ("SE:MenuLoad");
+            menuSave.Header = Localize ("SE:MenuSave");
+            menuSaveAs.Header = Localize ("SE:MenuSaveAs");
+            menuExit.Header = Localize ("SE:MenuExit");
+            menuEdit.Header = Localize ("SE:MenuEdit");
+            menuView.Header = Localize ("SE:MenuView");
+            menuTheme.Header = Localize ("SE:MenuTheme");
+            menuThemeSystem.Header = Localize ("SE:MenuThemeSystem");
+            menuThemeLight.Header = Localize ("SE:MenuThemeLight");
+            menuThemeDark.Header = Localize ("SE:MenuThemeDark");
             
             // Populate Monitor:PropertyNumeric into StackPanel and initiate
             listMonitorNumerics = new ();
@@ -191,6 +256,10 @@ namespace IISE.Windows {
                 vspDefibTracings.Children.Add (pt);
                 listDefibTracings.Add (pt);
             }
+            
+            // Local function to localize strings, must be below the return statement
+            string? Localize (string s)
+                => Instance?.Language?.Localize (s);
         }
 
         private void UpdateScenario (object? sender, PropertyNumeric.PropertyNumericEventArgs e) {
