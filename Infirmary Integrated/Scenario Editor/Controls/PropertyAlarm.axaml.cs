@@ -100,6 +100,9 @@ namespace IISE.Controls {
 
                 _isInitiated = true;
             }
+            
+            if (this.IsLoaded)
+                _ = InitStrings ();
         }
 
         public async Task InitStrings () {

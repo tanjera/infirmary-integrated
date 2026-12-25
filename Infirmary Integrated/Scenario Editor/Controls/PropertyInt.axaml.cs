@@ -105,8 +105,12 @@ namespace IISE.Controls {
                 numValue.ValueChanged += SendPropertyChange;
                 numValue.LostFocus += SendPropertyChange;
             }
-
+            
             isInitiated = true;
+
+            if (this.IsLoaded)
+                _ = InitStrings ();
+            
             return Task.CompletedTask;
         }
 

@@ -90,6 +90,9 @@ namespace IISE.Controls {
             chkValue.IsCheckedChanged += SendPropertyChange;
             chkValue.LostFocus += SendPropertyChange;
 
+            if (this.IsLoaded)
+                _ = InitStrings ();
+            
             return Task.CompletedTask;
         }
 

@@ -17,8 +17,7 @@
             HorizontalContentAlignment="Stretch"
             IsExpanded="True">
     <Expander.Header>
-      <Label Name="lblProgressionProperty"
-             Content="Edit Optional Progression #" />
+      <Label Name="lblProgressionProperty"/>
     </Expander.Header>
 
     <Grid HorizontalAlignment="Stretch">

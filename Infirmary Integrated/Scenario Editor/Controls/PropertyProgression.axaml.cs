@@ -41,7 +41,7 @@ namespace IISE.Controls {
             if (TopLevel.GetTopLevel (this) is ScenarioEditor se)
                 Instance = se.Instance;
 
-            InitStrings ();         // Localize strings
+            _ = InitStrings ();         // Localize strings
         }
 
         private void InitializeComponent () {
@@ -50,10 +50,13 @@ namespace IISE.Controls {
 
         public async Task InitStrings () {
             Label lblDescription = this.GetControl<Label> ("lblDescription");
+            Label lblProgressionProperty = this.GetControl<Label> ("lblProgressionProperty");
             Button btnDelete = this.GetControl<Button> ("btnDelete");
 
             lblDescription.Content = $"{Localize ("SE:Description")}: ";
+            lblProgressionProperty.Content = $"{Instance?.Language?.Localize("SE:ProgressionTo")}: {StepToName}";
             btnDelete.Content = Localize ("SE:DeleteProgression");
+            
 
             return;
 
@@ -77,7 +80,7 @@ namespace IISE.Controls {
             TextBox txtDescription = this.GetControl<TextBox> ("txtDescription");
 
             txtDescription.Text = Description;
-            lblProgressionProperty.Content = $"Progression To: {StepToName}";
+            lblProgressionProperty.Content = $"{StepToName}";
 
             if (!isInitiated) {
                 txtDescription.TextInput += SendPropertyChange;
@@ -85,6 +88,9 @@ namespace IISE.Controls {
             }
 
             isInitiated = true;
+
+            if (this.IsLoaded)
+                _ = InitStrings ();
         }
 
         private void BtnDelete_Click (object? sender, RoutedEventArgs e) {
@@ -98,7 +104,6 @@ namespace IISE.Controls {
         }
 
         private void SendPropertyChange (object? sender, EventArgs e) {
-            TextBox txtStepTo = this.GetControl<TextBox> ("txtStepTo");
             TextBox txtDescription = this.GetControl<TextBox> ("txtDescription");
 
             PropertyProgressionEventArgs ea = new PropertyProgressionEventArgs ();

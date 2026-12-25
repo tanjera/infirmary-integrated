@@ -293,8 +293,8 @@ namespace IISE.Windows {
                 /* This next chunk of code populates the "Progress To" and "Progress From" portion of the Step ViewModel*/
 
                 // Should only be able to select default source and destination progression based on existing progressions!
-                List<string> srcUUIDs = new () { "" }, srcNames = new () { "None" };
-                List<string> destUUIDs = new () { "" }, destNames = new () { "None" };
+                List<string> srcUUIDs = new () { "" }, srcNames = new () { Instance?.Language?.Localize("SE:ProgressionNoneAvailable") ?? "None" };
+                List<string> destUUIDs = new () { "" }, destNames = new () { Instance?.Language?.Localize("SE:ProgressionNoneAvailable") ?? "None" };
 
                 List<Scenario.Step> srcSteps = new (
                     Scenario?.Steps.FindAll (s => s.Progressions.Any (p => p.DestinationUUID == ISelectedStep.UUID))

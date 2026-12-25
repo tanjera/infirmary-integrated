@@ -144,6 +144,9 @@ namespace IISE.Controls {
                     pchkTransducer.IsCheckedChanged += SendPropertyChange;
                 }
 
+                if (this.IsLoaded)
+                    _ = InitStrings ();
+
                 isInitiated = true;
             }
         }

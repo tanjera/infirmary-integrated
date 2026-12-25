@@ -75,6 +75,9 @@ namespace IISE.Controls {
 
             isInitiated = true;
 
+            if (this.IsLoaded)
+                _ = InitStrings ();
+
             return Task.CompletedTask;
         }
 
