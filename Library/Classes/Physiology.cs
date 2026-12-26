@@ -39,7 +39,16 @@ namespace II {
         public bool RespirationInflated;
 
         /* Cardiac profile */
-        public int PacemakerThreshold;            // Patient's threshold for electrical capture to pacemaker spike
+        
+        /* Implanted permanent pacemaker (IPPM) parameters */
+        public IPPMModes IPPMPacingMode = new ();
+        public IPPMModes IPPMSensingMode = new ();
+        public IPPMResponseModes IPPMResponseMode = new();
+        public int IPPMSetRate = 60;                           // Pacing rate in bpm
+        public int IPPMCaptureAtrial = 100;                      // Percentage chance of atrial capture
+        public int IPPMCaptureVentricular = 100;                 // Percentage chance of ventricular capture
+        
+        public int TCPCaptureThreshold;            // Patient's threshold for electrical capture to pacemaker spike
 
         public bool PulsusParadoxus,
                     PulsusAlternans,
@@ -67,10 +76,10 @@ namespace II {
 
         public FetalHeart_Rhythms ObstetricFetalHeartRhythm = new ();
 
-        /* Device (implanted?) parameters */
+        /* Device parameters */
 
-        public int PacemakerRate,                  // DeviceDefib's transcutaneous pacemaker rate
-                    PacemakerEnergy;               // DeviceDefib's pacemaker energy delivery amount
+        public int TCPPacerRate,                  // DeviceDefib's transcutaneous pacemaker rate
+                    TCPPacerEnergy;               // DeviceDefib's pacemaker energy delivery amount
 
         /* Intra-aortic balloon pump parameters */
         public int IABPAP, IABPDBP, IABPMAP;     // Intra-aortic balloon pump blood pressures
@@ -85,7 +94,7 @@ namespace II {
         public enum IABPTriggers { ECG, Pressure }
 
         public static int [] IABPDelays = [280, 200];    // Default delays to use for trigger timing
-
+      
         /* Timers and multipliers for temporal modeling */
 
         public int TimerObstetricMultiplier = 1;
@@ -207,6 +216,9 @@ namespace II {
                     1d, 1d,
 
                     // Cardiac profile
+                    IPPMModes.Values.Off, IPPMModes.Values.Off, 
+                    IPPMResponseModes.Values.Off,
+                    60, 100, 100, 
                     50,
                     false, false, false, false,
                     Cardiac_Axes.Values.Normal,
@@ -697,7 +709,15 @@ namespace II {
                             case "Respiratory_IERatio_E": VitalSignsSettings.RRIEE = double.Parse (pValue, CultureInfo.InvariantCulture); break;
 
                             // Cardiac profile
-                            case "Pacemaker_Threshold": PacemakerThreshold = int.Parse (pValue); break;
+                            case "IPPM_PacingMode": IPPMPacingMode = (IPPMModes)Enum.Parse (typeof (IPPMModes), pValue); break;
+                            case "IPPM_SensingMode": IPPMSensingMode = (IPPMModes)Enum.Parse (typeof (IPPMModes), pValue); break;
+                            case "IPPM_ResponseMode": IPPMResponseMode = (IPPMResponseModes)Enum.Parse (typeof (IPPMResponseModes), pValue); break;
+                            case "IPPM_SetRate": IPPMSetRate = int.Parse (pValue); break;
+                            case "IPPM_Capture_Atrial": IPPMCaptureAtrial = int.Parse (pValue); break;
+                            case "IPPM_Capture_Ventricular": IPPMCaptureVentricular = int.Parse (pValue); break;
+                            
+                            case "TCPCaptureThreshold": TCPCaptureThreshold = int.Parse (pValue); break;
+                            
                             case "Pulsus_Paradoxus": PulsusParadoxus = bool.Parse (pValue); break;
                             case "Pulsus_Alternans": PulsusAlternans = bool.Parse (pValue); break;
                             case "Electrical_Alternans": ElectricalAlternans = bool.Parse (pValue); break;
@@ -765,8 +785,8 @@ namespace II {
 
                             // Device settings
 
-                            case "Pacemaker_Rate": PacemakerRate = int.Parse (pValue); break;
-                            case "Pacemaker_Energy": PacemakerEnergy = int.Parse (pValue); break;
+                            case "TCPPacerRate": TCPPacerRate = int.Parse (pValue); break;
+                            case "TCPPacerEnergy": TCPPacerEnergy = int.Parse (pValue); break;
 
                             case "IABP_AP": IABPAP = int.Parse (pValue); break;
                             case "IABP_DBP": IABPDBP = int.Parse (pValue); break;
@@ -836,7 +856,16 @@ namespace II {
             sWrite.AppendLine (String.Format (CultureInfo.InvariantCulture, "{0}{1}:{2}", dent, "Respiratory_IERatio_E", VitalSignsSettings.RRIEE));
 
             // Cardiac profile
-            sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "Pacemaker_Threshold", PacemakerThreshold));
+
+            sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "IPPM_PacingMode", IPPMPacingMode.Value));
+            sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "IPPM_SensingMode", IPPMSensingMode.Value));
+            sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "IPPM_ResponseMode", IPPMResponseMode.Value));
+            sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "IPPM_SetRate", IPPMSetRate));
+            sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "IPPM_Capture_Atrial", IPPMCaptureAtrial));
+            sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "IPPM_Capture_Ventricular", IPPMCaptureVentricular));
+            
+            sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "TCPCaptureThreshold", TCPCaptureThreshold));
+            
             sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "Pulsus_Paradoxus", PulsusParadoxus));
             sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "Pulsus_Alternans", PulsusAlternans));
             sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "Electrical_Alternans", ElectricalAlternans));
@@ -897,8 +926,8 @@ namespace II {
 
             // Device settings
 
-            sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "Pacemaker_Rate", PacemakerRate));
-            sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "Pacemaker_Energy", PacemakerEnergy));
+            sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "TCPPacerRate", TCPPacerRate));
+            sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "TCPPacerEnergy", TCPPacerEnergy));
 
             sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "IABP_AP", IABPAP));
             sWrite.AppendLine (String.Format ("{0}{1}:{2}", dent, "IABP_DBP", IABPDBP));
@@ -927,7 +956,11 @@ namespace II {
                     double? sysAmp, double? diastAmp,
 
                     // Cardiac profile
-                    int pacerThreshold,
+                    IPPMModes.Values pacerIPPMPacingMode,
+                    IPPMModes.Values pacerIPPMSensingMode,
+                    IPPMResponseModes.Values pacerIPPMResponseMode,
+                    int pacerIPPMSetRate, int pacerIPPMCaptureAtrial, int pacerIPPMCaptureVentricular,
+                    int pacerTCPThreshold,
                     bool pulsParadoxus, bool pulsAlternans, bool elecAlternans,
                     bool bifidPWave,
                     Cardiac_Axes.Values cardAxis,
@@ -981,7 +1014,14 @@ namespace II {
             DiastolicAmplitude = diastAmp;
 
             // Cardiac profile
-            PacemakerThreshold = pacerThreshold;
+            IPPMPacingMode.Value = pacerIPPMPacingMode;
+            IPPMSensingMode.Value = pacerIPPMSensingMode;
+            IPPMResponseMode.Value = pacerIPPMResponseMode;
+            IPPMSetRate = pacerIPPMSetRate;
+            IPPMCaptureAtrial = pacerIPPMCaptureAtrial;
+            IPPMCaptureVentricular = pacerIPPMCaptureVentricular;
+            
+            TCPCaptureThreshold = pacerTCPThreshold;
 
             // Reset buffers and switches for pulsus paradoxus
             _switchParadoxus = false;
@@ -1199,8 +1239,8 @@ namespace II {
             => await InitDefibrillation (true);
 
         public async Task Pacemaker (bool active, int rate, int energy) {
-            PacemakerRate = rate;
-            PacemakerEnergy = energy;
+            TCPPacerRate = rate;
+            TCPPacerEnergy = energy;
 
             // If rate == 0, must stop timer! Otherwise timer.Interval is set to 0!
             if (!active || rate == 0 || energy == 0)
@@ -1222,13 +1262,13 @@ namespace II {
         public bool PacemakerHasCapture {
             get {
                 return _timerPacemakerBaseline.IsRunning
-                    && PacemakerEnergy > 0 && PacemakerRate > 0
-                    && PacemakerEnergy >= PacemakerThreshold;
+                    && TCPPacerEnergy > 0 && TCPPacerRate > 0
+                    && TCPPacerEnergy >= TCPCaptureThreshold;
             }
         }
 
         private async Task StartPacemaker ()
-            => await _timerPacemakerBaseline.ResetStart ((int)((60d / PacemakerRate) * 1000));
+            => await _timerPacemakerBaseline.ResetStart ((int)((60d / TCPPacerRate) * 1000));
 
         private async Task StopPacemaker () {
             await _timerPacemakerBaseline.Stop ();
@@ -1258,10 +1298,10 @@ namespace II {
         }
 
         private async Task OnPacemakerBaseline () {
-            if (PacemakerEnergy > 0)
+            if (TCPPacerEnergy > 0)
                 await OnPhysiologyEvent (PhysiologyEventTypes.PacermakerSpike, _timerSimulation);
 
-            if (PacemakerEnergy >= PacemakerThreshold)
+            if (TCPPacerEnergy >= TCPCaptureThreshold)
                 await _timerPacemakerSpike.ResetStart (40);          // Adds an interval between the spike and the QRS complex
 
             await StartPacemaker ();                                // In case pacemaker was paused... updates .Interval

@@ -151,7 +151,32 @@
 
           <StackPanel Classes="spgrp">
 
-            <iic:PropertyInt x:Name="pintPacemakerThreshold" />
+            <Expander Classes="exgrp">
+              <Expander.Header>
+                <Label x:Name="lblPacerIPPM" />
+              </Expander.Header>
+
+              <StackPanel Classes="spgrp">
+                <iic:PropertyEnum x:Name="penmIPPMPacingMode" />
+                <iic:PropertyEnum x:Name="penmIPPMSensingMode" />
+                <iic:PropertyEnum x:Name="penmIPPMResponseMode" />
+                <iic:PropertyInt x:Name="pintIPPMSetRate" />
+                <iic:PropertyInt x:Name="pintIPPMCaptureAtrial" />
+                <iic:PropertyInt x:Name="pintIPPMCaptureVentricular" />
+              </StackPanel>
+            </Expander>
+            
+            <Expander Classes="exgrp">
+              <Expander.Header>
+                <Label x:Name="lblPacerTCP" />
+              </Expander.Header>
+
+              <StackPanel Classes="spgrp">
+                <iic:PropertyInt x:Name="pintTCPCaptureThreshold" />
+              </StackPanel>
+            </Expander>
+            
+                
             <iic:PropertyCheck x:Name="pchkPulsusParadoxus" />
             <iic:PropertyCheck x:Name="pchkPulsusAlternans" />
             <iic:PropertyCheck x:Name="pchkElectricalAlternans" />

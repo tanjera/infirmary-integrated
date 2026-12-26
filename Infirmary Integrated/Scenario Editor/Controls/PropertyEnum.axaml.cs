@@ -44,6 +44,9 @@ namespace IISE.Controls {
             Cardiac_Axis,
             Cardiac_Rhythms,
             Respiratory_Rhythms,
+            IPPMPacingMode,
+            IPPMSensingMode,
+            IPPMResponseMode,
             PACatheter_Rhythms,
             FetalHeart_Rhythms
         }
@@ -86,12 +89,34 @@ namespace IISE.Controls {
 
             _enumOptions.Clear ();
 
-            for (int i = 0; i < values.Length; i++)
-                _enumOptions.Add (new EnumOption () {
-                    Key = OptionKey (values [i]),
-                    Fallback = i < readable.Count ? readable [i] : values [i]
-                });
-
+            switch (key) {
+                default:    
+                case Keys.Cardiac_Axis:
+                case Keys.Cardiac_Rhythms:
+                case Keys.FetalHeart_Rhythms:
+                case Keys.PACatheter_Rhythms:
+                case Keys.Respiratory_Rhythms:
+                    // These Enums have readable lookup values based on a format like "RHYTHM:<Key>"
+                    for (int i = 0; i < values.Length; i++)
+                        _enumOptions.Add (new EnumOption () {
+                            Key = OptionKey (values [i]),
+                            Fallback = i < readable.Count ? readable [i] : values [i]
+                        });
+                    break;
+                
+                case Keys.IPPMPacingMode:
+                    case Keys.IPPMSensingMode:
+                    case Keys.IPPMResponseMode:
+                        // These Enums just pass the display values in readable[]
+                        for (int i = 0; i < values.Length; i++)
+                            _enumOptions.Add (new EnumOption () {
+                                Key = OptionKey (values [i]),
+                                Display = i < readable.Count ? readable [i] : values [i],
+                                Fallback = i < readable.Count ? readable [i] : values [i]
+                            });
+                        break;
+            }
+            
             cmbEnumeration.ItemsSource = _enumOptions;
 
             if (!isInitiated) {
@@ -111,31 +136,48 @@ namespace IISE.Controls {
 
             switch (Key) {
                 default: break;
-                case Keys.Cardiac_Axis: lblKey.Content = $"{Localized ("PE:CardiacAxis", "Cardiac Axis")}: "; break;
-                case Keys.Cardiac_Rhythms: lblKey.Content = $"{Localized ("PE:CardiacRhythm", "Cardiac Rhythm")}: "; break;
-                case Keys.Respiratory_Rhythms: lblKey.Content = $"{Localized ("PE:RespiratoryRhythm", "Respiratory Rhythm")}: "; break;
-                case Keys.PACatheter_Rhythms: lblKey.Content = $"{Localized ("PE:PulmonaryArteryCatheterPlacement", "Pulmonary Artery Catheter Placement")}: "; break;
-                case Keys.FetalHeart_Rhythms: lblKey.Content = $"{Localized ("PE:FetalHeartRhythms", "Fetal Heart Rhythm")}: "; break;
+                case Keys.Cardiac_Axis: lblKey.Content = $"{Localize ("PE:CardiacAxis")}: "; break;
+                case Keys.Cardiac_Rhythms: lblKey.Content = $"{Localize ("PE:CardiacRhythm")}: "; break;
+                
+                case Keys.IPPMPacingMode: lblKey.Content = $"{Localize ("PE:PacerPacingMode")}: "; break;
+                case Keys.IPPMSensingMode: lblKey.Content = $"{Localize ("PE:PacerSensingMode")}: "; break;
+                case Keys.IPPMResponseMode: lblKey.Content = $"{Localize ("PE:PacerResponseMode")}: "; break;
+                
+                case Keys.Respiratory_Rhythms: lblKey.Content = $"{Localize ("PE:RespiratoryRhythm")}: "; break;
+                case Keys.PACatheter_Rhythms: lblKey.Content = $"{Localize ("PE:PulmonaryArteryCatheterPlacement")}: "; break;
+                case Keys.FetalHeart_Rhythms: lblKey.Content = $"{Localize ("PE:FetalHeartRhythms")}: "; break;
             }
 
-            foreach (EnumOption opt in _enumOptions)
-                opt.Display = Localized (opt.Key, opt.Fallback);
+
+            switch (Key) {
+                default:
+                    // Some Enums are Init()iated with a Localize()ed List<String> readable
+                    break;
+
+                case Keys.Cardiac_Axis:
+                case Keys.Cardiac_Rhythms:
+                case Keys.FetalHeart_Rhythms:
+                case Keys.PACatheter_Rhythms:
+                case Keys.Respiratory_Rhythms:
+                    // These Enums have readable lookup values based on their Key
+                    foreach (EnumOption opt in _enumOptions)
+                        opt.Display = Localize (opt.Key) ?? "";
+                    break;
+            }
         }
 
         private string? Localize (string s)
             => Instance?.Language?.Localize (s);
 
-        private string Localized (string key, string fallback) {
-            string? s = Localize (key);
-            return string.IsNullOrEmpty (s) ? fallback : s;
-        }
-
         // Build the dictionary key for an enum member, e.g. "RHYTHM:Asystole"
         private string OptionKey (string memberName) {
             string prefix = Key switch {
+                Keys.Cardiac_Rhythms => "RHYTHM:",
+                Keys.Respiratory_Rhythms => "RHYTHM:",
+                Keys.PACatheter_Rhythms => "RHYTHM:",
                 Keys.Cardiac_Axis => "CARDIAC_AXIS:",
                 Keys.FetalHeart_Rhythms => "FETAL_RHYTHMS:",
-                _ => "RHYTHM:"
+                _ => ""
             };
 
             return prefix + memberName;

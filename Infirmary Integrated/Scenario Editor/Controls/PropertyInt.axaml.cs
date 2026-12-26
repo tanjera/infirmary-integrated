@@ -21,8 +21,12 @@ namespace IISE.Controls {
             HR, RR, ETCO2, SPO2,            // Heart rate, respiratory rate, end-tidal capnography, pulse oximetry
             CVP,                            // Central venous pressure,
             ICP, IAP,                       // Intracranial pressure, intra-abdominal pressure
-            PacemakerThreshold,
-
+            IPPMSetRate,
+            PacerIPPMCapture,
+            IPPMCaptureAtrial,
+            IPPMCaptureVentricular,
+            TCPCaptureThreshold,
+            
             FHR,                                    // Fetal heart rate
             ObstetricFHRVariability,                // Fetal heart rate variability
             ObstetricContractionFrequency,          // Uterine contraction parameters
@@ -70,7 +74,13 @@ namespace IISE.Controls {
                 case Keys.CVP: lblKey.Content = $"{Localize ("PE:CentralVenousPressure")}:"; break;
                 case Keys.ICP: lblKey.Content = $"{Localize ("PE:IntracranialPressure")}:"; break;
                 case Keys.IAP: lblKey.Content = $"{Localize ("PE:IntraabdominalPressure")}:"; break;
-                case Keys.PacemakerThreshold: lblKey.Content = $"{Localize ("PE:PacemakerCaptureThreshold")}:"; break;
+                
+                case Keys.IPPMSetRate: lblKey.Content = $"{Localize ("PE:PacerSetRate")}:"; break;
+                case Keys.PacerIPPMCapture: lblKey.Content = $"{Localize ("PE:PacerCapture")}:"; break;
+                case Keys.IPPMCaptureAtrial: lblKey.Content = $"{Localize ("PE:PacerCaptureAtrial")}:"; break;
+                case Keys.IPPMCaptureVentricular: lblKey.Content = $"{Localize ("PE:PacerCaptureVentricular")}:"; break;
+                case Keys.TCPCaptureThreshold: lblKey.Content = $"{Localize ("PE:PacerCaptureThreshold")}:"; break;
+                
                 case Keys.FHR: lblKey.Content = $"{Localize ("PE:FetalHeartRate")}:"; break;
                 case Keys.ObstetricFHRVariability: lblKey.Content = $"{Localize ("PE:FetalHeartRateVariability")}:"; break;
                 case Keys.ObstetricContractionFrequency: lblKey.Content = $"{Localize ("PE:UterineContractionFrequency")} {Localize ("SE:InSeconds")}:"; break;

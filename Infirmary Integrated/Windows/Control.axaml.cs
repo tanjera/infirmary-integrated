@@ -135,122 +135,148 @@ namespace IISIM {
 
             /* Populate UI strings per language selection */
 
-            this.GetControl<Window> ("wdwControl").Title = Instance.Language.Localize ("PE:WindowTitle");
-            this.GetControl<MenuItem> ("menuNew").Header = Instance.Language.Localize ("PE:MenuNewFile");
-            this.GetControl<MenuItem> ("menuFile").Header = Instance.Language.Localize ("PE:MenuFile");
-            this.GetControl<MenuItem> ("menuLoad").Header = Instance.Language.Localize ("PE:MenuLoadSimulation");
-            this.GetControl<MenuItem> ("menuSave").Header = Instance.Language.Localize ("PE:MenuSaveSimulation");
-            this.GetControl<MenuItem> ("menuExit").Header = Instance.Language.Localize ("PE:MenuExitProgram");
-
-            this.GetControl<MenuItem> ("menuOptions").Header = Instance.Language.Localize ("MENU:MenuDeviceOptions");
-            this.GetControl<MenuItem> ("menuToggleFullscreen").Header = Instance.Language.Localize ("MENU:MenuToggleFullscreen");
-            this.GetControl<MenuItem> ("menuPauseDevices").Header = Instance.Language.Localize ("MENU:PauseSimulation");
+            this.GetControl<Window> ("wdwControl").Title = Instance?.Language?.Localize ("PE:WindowTitle");
             
-            this.GetControl<MenuItem> ("menuMirror").Header = Instance.Language.Localize ("PE:MenuMirror");
-            this.GetControl<MenuItem> ("menuMirrorDeactivate").Header = Instance.Language.Localize ("PE:MenuMirrorDeactivate");
-            this.GetControl<MenuItem> ("menuMirrorReceive").Header = Instance.Language.Localize ("PE:MenuMirrorReceive");
-            this.GetControl<MenuItem> ("menuMirrorBroadcast").Header = Instance.Language.Localize ("PE:MenuMirrorBroadcast");
+            // Menu
+            this.GetControl<MenuItem> ("menuNew").Header = Instance?.Language?.Localize ("PE:MenuNewFile");
+            this.GetControl<MenuItem> ("menuFile").Header = Instance?.Language?.Localize ("PE:MenuFile");
+            this.GetControl<MenuItem> ("menuLoad").Header = Instance?.Language?.Localize ("PE:MenuLoadSimulation");
+            this.GetControl<MenuItem> ("menuSave").Header = Instance?.Language?.Localize ("PE:MenuSaveSimulation");
+            this.GetControl<MenuItem> ("menuExit").Header = Instance?.Language?.Localize ("PE:MenuExitProgram");
 
-            this.GetControl<MenuItem> ("menuSettings").Header = Instance.Language.Localize ("PE:MenuSettings");
+            this.GetControl<MenuItem> ("menuOptions").Header = Instance?.Language?.Localize ("MENU:MenuDeviceOptions");
+            this.GetControl<MenuItem> ("menuToggleFullscreen").Header = Instance?.Language?.Localize ("MENU:MenuToggleFullscreen");
+            this.GetControl<MenuItem> ("menuPauseDevices").Header = Instance?.Language?.Localize ("MENU:PauseSimulation");
+            
+            this.GetControl<MenuItem> ("menuMirror").Header = Instance?.Language?.Localize ("PE:MenuMirror");
+            this.GetControl<MenuItem> ("menuMirrorDeactivate").Header = Instance?.Language?.Localize ("PE:MenuMirrorDeactivate");
+            this.GetControl<MenuItem> ("menuMirrorReceive").Header = Instance?.Language?.Localize ("PE:MenuMirrorReceive");
+            this.GetControl<MenuItem> ("menuMirrorBroadcast").Header = Instance?.Language?.Localize ("PE:MenuMirrorBroadcast");
+
+            this.GetControl<MenuItem> ("menuSettings").Header = Instance?.Language?.Localize ("PE:MenuSettings");
             this.GetControl<MenuItem> ("menuToggleAudio").Header = String.Format ("{0}: {1}",
-                Instance.Language.Localize ("PE:MenuToggleAudio"),
-                Instance.Settings.AudioEnabled ? Instance.Language.Localize ("BOOLEAN:On") : Instance.Language.Localize ("BOOLEAN:Off"));
-            this.GetControl<MenuItem> ("menuSetLanguage").Header = Instance.Language.Localize ("PE:MenuSetLanguage");
+                Instance?.Language?.Localize ("PE:MenuToggleAudio"),
+                Instance.Settings.AudioEnabled ? Instance?.Language?.Localize ("BOOLEAN:On") : Instance?.Language?.Localize ("BOOLEAN:Off"));
+            this.GetControl<MenuItem> ("menuSetLanguage").Header = Instance?.Language?.Localize ("PE:MenuSetLanguage");
 
-            this.GetControl<MenuItem> ("menuSetTheme").Header = Instance.Language.Localize ("MENU:ThemeSet");
-            this.GetControl<MenuItem> ("menuThemeSystem").Header = Instance.Language.Localize ("MENU:ThemeSystem");
-            this.GetControl<MenuItem> ("menuThemeLight").Header = Instance.Language.Localize ("MENU:ThemeLight");
-            this.GetControl<MenuItem> ("menuThemeDark").Header = Instance.Language.Localize ("MENU:ThemeDark");
+            this.GetControl<MenuItem> ("menuSetTheme").Header = Instance?.Language?.Localize ("MENU:ThemeSet");
+            this.GetControl<MenuItem> ("menuThemeSystem").Header = Instance?.Language?.Localize ("MENU:ThemeSystem");
+            this.GetControl<MenuItem> ("menuThemeLight").Header = Instance?.Language?.Localize ("MENU:ThemeLight");
+            this.GetControl<MenuItem> ("menuThemeDark").Header = Instance?.Language?.Localize ("MENU:ThemeDark");
 
-            this.GetControl<MenuItem> ("menuHelp").Header = Instance.Language.Localize ("PE:MenuHelp");
-            this.GetControl<MenuItem> ("menuCheckUpdate").Header = Instance.Language.Localize ("PE:MenuCheckUpdates");
-            this.GetControl<MenuItem> ("menuAbout").Header = Instance.Language.Localize ("PE:MenuAboutProgram");
+            this.GetControl<MenuItem> ("menuHelp").Header = Instance?.Language?.Localize ("PE:MenuHelp");
+            this.GetControl<MenuItem> ("menuCheckUpdate").Header = Instance?.Language?.Localize ("PE:MenuCheckUpdates");
+            this.GetControl<MenuItem> ("menuAbout").Header = Instance?.Language?.Localize ("PE:MenuAboutProgram");
 
-            this.GetControl<HeaderedContentControl> ("lblGroupDevices").Header = Instance.Language.Localize ("PE:Devices");
-            this.GetControl<Label> ("lblDeviceMonitor").Content = Instance.Language.Localize ("PE:CardiacMonitor");
-            this.GetControl<Label> ("lblDevice12LeadECG").Content = Instance.Language.Localize ("PE:12LeadECG");
-            this.GetControl<Label> ("lblDeviceDefibrillator").Content = Instance.Language.Localize ("PE:Defibrillator");
-            this.GetControl<Label> ("lblDeviceIABP").Content = Instance.Language.Localize ("PE:IABP");
-            this.GetControl<Label> ("lblDeviceEFM").Content = Instance.Language.Localize ("PE:EFM");
+            // Devices Group
+            this.GetControl<HeaderedContentControl> ("lblGroupDevices").Header = Instance?.Language?.Localize ("PE:Devices");
+            this.GetControl<Label> ("lblDeviceMonitor").Content = Instance?.Language?.Localize ("PE:CardiacMonitor");
+            this.GetControl<Label> ("lblDevice12LeadECG").Content = Instance?.Language?.Localize ("PE:12LeadECG");
+            this.GetControl<Label> ("lblDeviceDefibrillator").Content = Instance?.Language?.Localize ("PE:Defibrillator");
+            this.GetControl<Label> ("lblDeviceIABP").Content = Instance?.Language?.Localize ("PE:IABP");
+            this.GetControl<Label> ("lblDeviceEFM").Content = Instance?.Language?.Localize ("PE:EFM");
 
-            this.GetControl<HeaderedContentControl> ("lblGroupTools").Header = Instance.Language.Localize ("PE:Tools");
-            this.GetControl<Label> ("lblScenarioEditor").Content = Instance.Language.Localize ("PE:ScenarioEditor");
+            this.GetControl<HeaderedContentControl> ("lblGroupTools").Header = Instance?.Language?.Localize ("PE:Tools");
+            this.GetControl<Label> ("lblScenarioEditor").Content = Instance?.Language?.Localize ("PE:ScenarioEditor");
             
-            this.GetControl<HeaderedContentControl> ("lblGroupOptions").Header = Instance.Language.Localize ("PE:Options");
-            this.GetControl<Label> ("lblOptionsHide").Content = Instance.Language.Localize ("PE:HideDevices");
+            this.GetControl<HeaderedContentControl> ("lblGroupOptions").Header = Instance?.Language?.Localize ("PE:Options");
+            this.GetControl<Label> ("lblOptionsHide").Content = Instance?.Language?.Localize ("PE:HideDevices");
 
-            this.GetControl<Label> ("lblGroupScenarioPlayer").Content = Instance.Language.Localize ("PE:ScenarioPlayer");
-            this.GetControl<HeaderedContentControl> ("lblProgressionOptions").Header = Instance.Language.Localize ("PE:ProgressionOptions");
+            this.GetControl<Label> ("lblGroupScenarioPlayer").Content = Instance?.Language?.Localize ("PE:ScenarioPlayer");
+            this.GetControl<HeaderedContentControl> ("lblProgressionOptions").Header = Instance?.Language?.Localize ("PE:ProgressionOptions");
 
-            this.GetControl<Label> ("lblGroupVitalSigns").Content = Instance.Language.Localize ("PE:VitalSigns");
-            this.GetControl<Label> ("lblHR").Content = $"{Instance.Language.Localize ("PE:HeartRate")}:";
-            this.GetControl<Label> ("lblNIBP").Content = $"{Instance.Language.Localize ("PE:BloodPressure")}:";
-            this.GetControl<Label> ("lblRR").Content = $"{Instance.Language.Localize ("PE:RespiratoryRate")}:";
-            this.GetControl<Label> ("lblSPO2").Content = $"{Instance.Language.Localize ("PE:PulseOximetry")}:";
-            this.GetControl<Label> ("lblT").Content = $"{Instance.Language.Localize ("PE:Temperature")}:";
-            this.GetControl<Label> ("lblCardiacRhythm").Content = $"{Instance.Language.Localize ("PE:CardiacRhythm")}:";
-            this.GetControl<CheckBox> ("checkDefaultVitals").Content = Instance.Language.Localize ("PE:UseDefaultVitalSignRanges");
+            // Vital signs
+            this.GetControl<Label> ("lblGroupVitalSigns").Content = Instance?.Language?.Localize ("PE:VitalSigns");
+            this.GetControl<Label> ("lblHR").Content = $"{Instance?.Language?.Localize ("PE:HeartRate")}:";
+            this.GetControl<Label> ("lblNIBP").Content = $"{Instance?.Language?.Localize ("PE:BloodPressure")}:";
+            this.GetControl<Label> ("lblRR").Content = $"{Instance?.Language?.Localize ("PE:RespiratoryRate")}:";
+            this.GetControl<Label> ("lblSPO2").Content = $"{Instance?.Language?.Localize ("PE:PulseOximetry")}:";
+            this.GetControl<Label> ("lblT").Content = $"{Instance?.Language?.Localize ("PE:Temperature")}:";
+            this.GetControl<Label> ("lblCardiacRhythm").Content = $"{Instance?.Language?.Localize ("PE:CardiacRhythm")}:";
+            this.GetControl<CheckBox> ("checkDefaultVitals").Content = Instance?.Language?.Localize ("PE:UseDefaultVitalSignRanges");
 
-            this.GetControl<Label> ("lblGroupHemodynamics").Content = Instance.Language.Localize ("PE:AdvancedHemodynamics");
-            this.GetControl<Label> ("lblETCO2").Content = $"{Instance.Language.Localize ("PE:EndTidalCO2")}:";
-            this.GetControl<Label> ("lblCVP").Content = $"{Instance.Language.Localize ("PE:CentralVenousPressure")}:";
-            this.GetControl<Label> ("lblASBP").Content = $"{Instance.Language.Localize ("PE:ArterialBloodPressure")}:";
-            this.GetControl<Label> ("lblPACatheterPlacement").Content = $"{Instance.Language.Localize ("PE:PulmonaryArteryCatheterPlacement")}:";
-            this.GetControl<Label> ("lblCO").Content = $"{Instance.Language.Localize ("PE:CardiacOutput")}:";
-            this.GetControl<Label> ("lblPSP").Content = $"{Instance.Language.Localize ("PE:PulmonaryArteryPressure")}:";
-            this.GetControl<Label> ("lblICP").Content = $"{Instance.Language.Localize ("PE:IntracranialPressure")}:";
-            this.GetControl<Label> ("lblIAP").Content = $"{Instance.Language.Localize ("PE:IntraabdominalPressure")}:";
+            // Hemodynamics profile
+            this.GetControl<Label> ("lblGroupHemodynamics").Content = Instance?.Language?.Localize ("PE:AdvancedHemodynamics");
+            this.GetControl<Label> ("lblETCO2").Content = $"{Instance?.Language?.Localize ("PE:EndTidalCO2")}:";
+            this.GetControl<Label> ("lblCVP").Content = $"{Instance?.Language?.Localize ("PE:CentralVenousPressure")}:";
+            this.GetControl<Label> ("lblASBP").Content = $"{Instance?.Language?.Localize ("PE:ArterialBloodPressure")}:";
+            this.GetControl<Label> ("lblPACatheterPlacement").Content = $"{Instance?.Language?.Localize ("PE:PulmonaryArteryCatheterPlacement")}:";
+            this.GetControl<Label> ("lblCO").Content = $"{Instance?.Language?.Localize ("PE:CardiacOutput")}:";
+            this.GetControl<Label> ("lblPSP").Content = $"{Instance?.Language?.Localize ("PE:PulmonaryArteryPressure")}:";
+            this.GetControl<Label> ("lblICP").Content = $"{Instance?.Language?.Localize ("PE:IntracranialPressure")}:";
+            this.GetControl<Label> ("lblIAP").Content = $"{Instance?.Language?.Localize ("PE:IntraabdominalPressure")}:";
             
             this.GetControl<Label> ("lblSystolicAmplitude").Content 
-                = $"{Instance.Language.Localize ("PE:SystolicAmplitude")} ({Instance.Language.Localize ("PE:Multiplier").ToLowerInvariant()}):";
+                = $"{Instance?.Language?.Localize ("PE:SystolicAmplitude")} ({Instance?.Language?.Localize ("PE:Multiplier").ToLowerInvariant()}):";
             this.GetControl<Label> ("lblDiastolicAmplitude").Content 
-                = $"{Instance.Language.Localize ("PE:DiastolicAmplitude")} ({Instance.Language.Localize ("PE:Multiplier").ToLowerInvariant()}):";
+                = $"{Instance?.Language?.Localize ("PE:DiastolicAmplitude")} ({Instance?.Language?.Localize ("PE:Multiplier").ToLowerInvariant()}):";
 
-            this.GetControl<Label> ("lblGroupRespiratoryProfile").Content = Instance.Language.Localize ("PE:RespiratoryProfile");
-            this.GetControl<Label> ("lblRespiratoryRhythm").Content = $"{Instance.Language.Localize ("PE:RespiratoryRhythm")}:";
-            this.GetControl<Label> ("lblMechanicallyVentilated").Content = $"{Instance.Language.Localize ("PE:MechanicallyVentilated")}:";
-            this.GetControl<Label> ("lblInspiratoryRatio").Content = $"{Instance.Language.Localize ("PE:InspiratoryExpiratoryRatio")}:";
+            this.GetControl<Label> ("lblGroupRespiratoryProfile").Content = Instance?.Language?.Localize ("PE:RespiratoryProfile");
+            this.GetControl<Label> ("lblRespiratoryRhythm").Content = $"{Instance?.Language?.Localize ("PE:RespiratoryRhythm")}:";
+            this.GetControl<Label> ("lblMechanicallyVentilated").Content = $"{Instance?.Language?.Localize ("PE:MechanicallyVentilated")}:";
+            this.GetControl<Label> ("lblInspiratoryRatio").Content = $"{Instance?.Language?.Localize ("PE:InspiratoryExpiratoryRatio")}:";
 
-            this.GetControl<Label> ("lblGroupCardiacProfile").Content = Instance.Language.Localize ("PE:CardiacProfile");
-            this.GetControl<Label> ("lblPacemakerCaptureThreshold").Content = $"{Instance.Language.Localize ("PE:PacemakerCaptureThreshold")}:";
-            this.GetControl<Label> ("lblPulsusParadoxus").Content = $"{Instance.Language.Localize ("PE:PulsusParadoxus")}:";
-            this.GetControl<Label> ("lblPulsusAlternans").Content = $"{Instance.Language.Localize ("PE:PulsusAlternans")}:";
-            this.GetControl<Label> ("lblElectricalAlternans").Content = $"{Instance.Language.Localize ("PE:ElectricalAlternans")}:";
-            this.GetControl<Label> ("lblBifidPWave").Content = $"{Instance.Language.Localize ("PE:PWaveBifid")}:";
-            this.GetControl<Label> ("lblQRSInterval").Content = $"{Instance.Language.Localize ("PE:QRSInterval")}:";
-            this.GetControl<Label> ("lblQTcInterval").Content = $"{Instance.Language.Localize ("PE:QTcInterval")}:";
-            this.GetControl<Label> ("lblCardiacAxis").Content = $"{Instance.Language.Localize ("PE:CardiacAxis")}:";
+            // Cardiac profile
+            this.GetControl<Label> ("lblGroupCardiacProfile").Content = Instance?.Language?.Localize ("PE:CardiacProfile");
             
+            // IPPM
+            this.GetControl<HeaderedContentControl> ("grpPacerIPPM").Header = Instance?.Language?.Localize ("PE:ImplantedPacemaker");
+            this.GetControl<Label> ("lblIPPMPacingMode").Content = $"{Instance?.Language?.Localize ("PE:PacerPacingMode")}:";
+            this.GetControl<Label> ("lblIPPMSensingMode").Content = $"{Instance?.Language?.Localize ("PE:PacerSensingMode")}:";
+            this.GetControl<Label> ("lblIPPMResponseMode").Content = $"{Instance?.Language?.Localize ("PE:PacerResponseMode")}:";
+            this.GetControl<Label> ("lblIPPMSetRate").Content = $"{Instance?.Language?.Localize ("PE:PacerSetRate")}:";
+            this.GetControl<Label> ("lblIPPMCaptureAtrial").Content = $"{Instance?.Language?.Localize ("PE:PacerCaptureAtrial")} %:";
+            this.GetControl<Label> ("lblIPPMCaptureVentricular").Content = $"{Instance?.Language?.Localize ("PE:PacerCaptureVentricular")} %:";
+            
+            // TVP / ECP
+            this.GetControl<HeaderedContentControl> ("grpPacerTVPECP").Header = Instance?.Language?.Localize ("PE:TransvenousEpicardialPacemaker");
+            
+            // TCP
+            this.GetControl<HeaderedContentControl> ("grpPacerTCP").Header = Instance?.Language?.Localize ("PE:TranscutaneousPacemaker");
+            this.GetControl<Label> ("lblTCPCaptureThreshold").Content = $"{Instance?.Language?.Localize ("PE:PacerCaptureThreshold")}:";
+            this.GetControl<Label>("lblTCPSettingsNote").Content = Instance?.Language?.Localize ("PE:PacerNoteTranscutaneousSettings");
+            
+            // Cardiac profile cont.
+            this.GetControl<Label> ("lblPulsusParadoxus").Content = $"{Instance?.Language?.Localize ("PE:PulsusParadoxus")}:";
+            this.GetControl<Label> ("lblPulsusAlternans").Content = $"{Instance?.Language?.Localize ("PE:PulsusAlternans")}:";
+            this.GetControl<Label> ("lblElectricalAlternans").Content = $"{Instance?.Language?.Localize ("PE:ElectricalAlternans")}:";
+            this.GetControl<Label> ("lblBifidPWave").Content = $"{Instance?.Language?.Localize ("PE:PWaveBifid")}:";
+            this.GetControl<Label> ("lblQRSInterval").Content = $"{Instance?.Language?.Localize ("PE:QRSInterval")}:";
+            this.GetControl<Label> ("lblQTcInterval").Content = $"{Instance?.Language?.Localize ("PE:QTcInterval")}:";
+            this.GetControl<Label> ("lblCardiacAxis").Content = $"{Instance?.Language?.Localize ("PE:CardiacAxis")}:";
+            
+            // Wave amplitudes
             this.GetControl<HeaderedContentControl> ("grpPWaveAmplitude").Header
-                = $"{Instance.Language.Localize ("PE:PWaveAmplitude")} ({Instance.Language.Localize ("PE:Multiplier")})";
+                = $"{Instance?.Language?.Localize ("PE:PWaveAmplitude")} ({Instance?.Language?.Localize ("PE:Multiplier")})";
             this.GetControl<HeaderedContentControl> ("grpP2WaveAmplitude").Header
-                = $"{Instance.Language.Localize ("PE:P2WaveAmplitude")} ({Instance.Language.Localize ("PE:Multiplier")})";
+                = $"{Instance?.Language?.Localize ("PE:P2WaveAmplitude")} ({Instance?.Language?.Localize ("PE:Multiplier")})";
             this.GetControl<HeaderedContentControl> ("grpQWaveAmplitude").Header 
-                = $"{Instance.Language.Localize ("PE:QWaveAmplitude")} ({Instance.Language.Localize ("PE:Multiplier")})";
+                = $"{Instance?.Language?.Localize ("PE:QWaveAmplitude")} ({Instance?.Language?.Localize ("PE:Multiplier")})";
             this.GetControl<HeaderedContentControl> ("grpRWaveAmplitude").Header 
-                = $"{Instance.Language.Localize ("PE:RWaveAmplitude")} ({Instance.Language.Localize ("PE:Multiplier")})";
+                = $"{Instance?.Language?.Localize ("PE:RWaveAmplitude")} ({Instance?.Language?.Localize ("PE:Multiplier")})";
             this.GetControl<HeaderedContentControl> ("grpR2WaveAmplitude").Header 
-                = $"{Instance.Language.Localize ("PE:R2WaveAmplitude")} ({Instance.Language.Localize ("PE:Multiplier")})";
+                = $"{Instance?.Language?.Localize ("PE:R2WaveAmplitude")} ({Instance?.Language?.Localize ("PE:Multiplier")})";
             this.GetControl<HeaderedContentControl> ("grpSWaveAmplitude").Header 
-                = $"{Instance.Language.Localize ("PE:SWaveAmplitude")} ({Instance.Language.Localize ("PE:Multiplier")})";
+                = $"{Instance?.Language?.Localize ("PE:SWaveAmplitude")} ({Instance?.Language?.Localize ("PE:Multiplier")})";
             this.GetControl<HeaderedContentControl> ("grpTWaveAmplitude").Header 
-                = $"{Instance.Language.Localize ("PE:TWaveAmplitude")} ({Instance.Language.Localize ("PE:Multiplier")})";
+                = $"{Instance?.Language?.Localize ("PE:TWaveAmplitude")} ({Instance?.Language?.Localize ("PE:Multiplier")})";
             
             this.GetControl<HeaderedContentControl> ("grpSTSegmentElevation").Header 
-                = $"{Instance.Language.Localize ("PE:STSegmentElevation")} ({Instance.Language.Localize ("PE:Offset")})";
+                = $"{Instance?.Language?.Localize ("PE:STSegmentElevation")} ({Instance?.Language?.Localize ("PE:Offset")})";
             
-            this.GetControl<Label> ("lblGroupObstetricProfile").Content = Instance.Language.Localize ("PE:ObstetricProfile");
-            this.GetControl<Label> ("lblFHR").Content = $"{Instance.Language.Localize ("PE:FetalHeartRate")}:";
-            this.GetControl<Label> ("lblFHRRhythms").Content = $"{Instance.Language.Localize ("PE:FetalHeartRhythms")}:";
-            this.GetControl<Label> ("lblFHRVariability").Content = $"{Instance.Language.Localize ("PE:FetalHeartRateVariability")}:";
-            this.GetControl<Label> ("lblUCFrequency").Content = $"{Instance.Language.Localize ("PE:UterineContractionFrequency")}:";
-            this.GetControl<Label> ("lblUCDuration").Content = $"{Instance.Language.Localize ("PE:UterineContractionDuration")}:";
-            this.GetControl<Label> ("lblUCIntensity").Content = $"{Instance.Language.Localize ("PE:UterineContractionIntensity")}:";
-            this.GetControl<Label> ("lblUCResting").Content = $"{Instance.Language.Localize ("PE:UterineRestingTone")}:";
+            // Obstetric profile
+            this.GetControl<Label> ("lblGroupObstetricProfile").Content = Instance?.Language?.Localize ("PE:ObstetricProfile");
+            this.GetControl<Label> ("lblFHR").Content = $"{Instance?.Language?.Localize ("PE:FetalHeartRate")}:";
+            this.GetControl<Label> ("lblFHRRhythms").Content = $"{Instance?.Language?.Localize ("PE:FetalHeartRhythms")}:";
+            this.GetControl<Label> ("lblFHRVariability").Content = $"{Instance?.Language?.Localize ("PE:FetalHeartRateVariability")}:";
+            this.GetControl<Label> ("lblUCFrequency").Content = $"{Instance?.Language?.Localize ("PE:UterineContractionFrequency")}:";
+            this.GetControl<Label> ("lblUCDuration").Content = $"{Instance?.Language?.Localize ("PE:UterineContractionDuration")}:";
+            this.GetControl<Label> ("lblUCIntensity").Content = $"{Instance?.Language?.Localize ("PE:UterineContractionIntensity")}:";
+            this.GetControl<Label> ("lblUCResting").Content = $"{Instance?.Language?.Localize ("PE:UterineRestingTone")}:";
 
-            this.GetControl<CheckBox> ("chkAutoApplyChanges").Content = Instance.Language.Localize ("BUTTON:AutoApplyChanges");
-            this.GetControl<Label> ("lblParametersApply").Content = Instance.Language.Localize ("BUTTON:ApplyChanges");
-            this.GetControl<Label> ("lblParametersReset").Content = Instance.Language.Localize ("BUTTON:ResetParameters");
+            this.GetControl<CheckBox> ("chkAutoApplyChanges").Content = Instance?.Language?.Localize ("BUTTON:AutoApplyChanges");
+            this.GetControl<Label> ("lblParametersApply").Content = Instance?.Language?.Localize ("BUTTON:ApplyChanges");
+            this.GetControl<Label> ("lblParametersReset").Content = Instance?.Language?.Localize ("BUTTON:ResetParameters");
 
             this.GetControl<CheckBox> ("chkAutoApplyChanges").IsChecked = Instance.Settings.AutoApplyChanges;
             this.GetControl<Button> ("btnParametersReset").IsEnabled = !Instance.Settings.AutoApplyChanges;
@@ -266,7 +292,7 @@ namespace IISIM {
             icCardiacRhythms.Clear ();
             foreach (CardiacRhythms.Values v in Enum.GetValues (typeof (CardiacRhythms.Values)))
                 icCardiacRhythms.Add (new ComboBoxItem () {
-                    Content = Instance.Language.Localize (CardiacRhythms.LookupString (v))
+                    Content = Instance?.Language?.Localize (CardiacRhythms.LookupString (v))
                 });
             cmbCardiacRhythm.SelectedIndex = selected;
 
@@ -278,7 +304,7 @@ namespace IISIM {
             foreach (Respiratory_Rhythms.Values v in Enum.GetValues (typeof (Respiratory_Rhythms.Values)))
                 icRespiratoryRhythms.Add (new ComboBoxItem () {
                     Tag = v.ToString (),
-                    Content = Instance.Language.Localize (Respiratory_Rhythms.LookupString (v))
+                    Content = Instance?.Language?.Localize (Respiratory_Rhythms.LookupString (v))
                 });
             cmbRespiratoryRhythm.SelectedIndex = selected;
 
@@ -290,10 +316,48 @@ namespace IISIM {
             foreach (PulmonaryArteryRhythms.Values v in Enum.GetValues (typeof (PulmonaryArteryRhythms.Values)))
                 icPACatheterPlacement.Add (new ComboBoxItem () {
                     Tag = v.ToString (),
-                    Content = Instance.Language.Localize (PulmonaryArteryRhythms.LookupString (v))
+                    Content = Instance?.Language?.Localize (PulmonaryArteryRhythms.LookupString (v))
                 });
             cmbPACatheterPlacement.SelectedIndex = selected;
 
+            
+            ComboBox cmbIPPMPacingMode = this.GetControl<ComboBox> ("comboIPPMPacingMode");
+            ItemCollection icIPPMPacingMode = cmbIPPMPacingMode.Items;
+            selected = cmbIPPMPacingMode.SelectedIndex;
+
+            icIPPMPacingMode.Clear ();
+            foreach (IPPMModes.Values v in Enum.GetValues (typeof (IPPMModes.Values)))
+                icIPPMPacingMode.Add (new ComboBoxItem () {
+                    Tag = v.ToString (),
+                    Content = Instance?.Language?.Localize (IPPMModes.LookupString (v))
+                });
+            cmbIPPMPacingMode.SelectedIndex = selected;
+
+            
+            ComboBox cmbIPPMSensingMode = this.GetControl<ComboBox> ("comboIPPMSensingMode");
+            ItemCollection icIPPMSensingMode = cmbIPPMSensingMode.Items;
+            selected = cmbIPPMSensingMode.SelectedIndex;
+
+            icIPPMSensingMode.Clear ();
+            foreach (IPPMModes.Values v in Enum.GetValues (typeof (IPPMModes.Values)))
+                icIPPMSensingMode.Add (new ComboBoxItem () {
+                    Tag = v.ToString (),
+                    Content = Instance?.Language?.Localize (IPPMModes.LookupString (v))
+                });
+            cmbIPPMSensingMode.SelectedIndex = selected;
+            
+            ComboBox cmbIPPMResponseMode = this.GetControl<ComboBox> ("comboIPPMResponseMode");
+            ItemCollection icIPPMResponseMode = cmbIPPMResponseMode.Items;
+            selected = cmbIPPMResponseMode.SelectedIndex;
+
+            icIPPMResponseMode.Clear ();
+            foreach (IPPMResponseModes.Values v in Enum.GetValues (typeof (IPPMResponseModes.Values)))
+                icIPPMResponseMode.Add (new ComboBoxItem () {
+                    Tag = v.ToString (),
+                    Content = Instance?.Language?.Localize (IPPMResponseModes.LookupString (v))
+                });
+            cmbIPPMResponseMode.SelectedIndex = selected;
+            
             ComboBox cmbCardiacAxis = this.GetControl<ComboBox> ("comboCardiacAxis");
             ItemCollection icCardiacAxes = cmbCardiacAxis.Items;
             selected = cmbCardiacAxis.SelectedIndex;
@@ -302,7 +366,7 @@ namespace IISIM {
             foreach (Cardiac_Axes.Values v in Enum.GetValues (typeof (Cardiac_Axes.Values)))
                 icCardiacAxes.Add (new ComboBoxItem () {
                     Tag = v.ToString (),
-                    Content = Instance.Language.Localize (Cardiac_Axes.LookupString (v))
+                    Content = Instance?.Language?.Localize (Cardiac_Axes.LookupString (v))
                 });
             cmbCardiacAxis.SelectedIndex = selected;
 
@@ -314,7 +378,7 @@ namespace IISIM {
             foreach (FetalHeart_Rhythms.Values v in Enum.GetValues (typeof (FetalHeart_Rhythms.Values)))
                 icFetalHeartRhythms.Add (new ComboBoxItem () {
                     Tag = v.ToString (),
-                    Content = Instance.Language.Localize (FetalHeart_Rhythms.LookupString (v))
+                    Content = Instance?.Language?.Localize (FetalHeart_Rhythms.LookupString (v))
                 });
             cmbFHRRhythm.SelectedIndex = selected;
             
@@ -710,8 +774,8 @@ namespace IISIM {
             
             await Dispatcher.UIThread.InvokeAsync (() => {
                 this.GetControl<MenuItem> ("menuToggleAudio").Header = String.Format ("{0}: {1}",
-                    Instance.Language.Localize ("PE:MenuToggleAudio"),
-                    Instance.Settings.AudioEnabled ? Instance.Language.Localize ("BOOLEAN:On") : Instance.Language.Localize ("BOOLEAN:Off"));
+                    Instance?.Language?.Localize ("PE:MenuToggleAudio"),
+                    Instance.Settings.AudioEnabled ? Instance?.Language?.Localize ("BOOLEAN:On") : Instance?.Language?.Localize ("BOOLEAN:Off"));
             });
         }
 
@@ -764,9 +828,9 @@ namespace IISIM {
                 MenuItem miStatus = this.GetControl<MenuItem> ("menuMirrorStatus");
 
                 miStatus.Header = (Instance?.Mirror.Status) switch {
-                    Mirror.Statuses.HOST => $"{Instance?.Language.Localize ("MIRROR:Status")}: {Instance?.Language.Localize ("MIRROR:Server")}",
-                    Mirror.Statuses.CLIENT => $"{Instance?.Language.Localize ("MIRROR:Status")}: {Instance?.Language.Localize ("MIRROR:Client")}",
-                    _ => $"{Instance?.Language.Localize ("MIRROR:Status")}: {Instance?.Language.Localize ("MIRROR:Inactive")}",
+                    Mirror.Statuses.HOST => $"{Instance?.Language?.Localize ("MIRROR:Status")}: {Instance?.Language?.Localize ("MIRROR:Server")}",
+                    Mirror.Statuses.CLIENT => $"{Instance?.Language?.Localize ("MIRROR:Status")}: {Instance?.Language?.Localize ("MIRROR:Client")}",
+                    _ => $"{Instance?.Language?.Localize ("MIRROR:Status")}: {Instance?.Language?.Localize ("MIRROR:Inactive")}",
                 };
             });
 
@@ -1051,8 +1115,8 @@ namespace IISIM {
         private async Task LoadFail () {
             await Dispatcher.UIThread.InvokeAsync (async () => {
                 DialogMessage dlg = new (Instance) {
-                    Message = Instance?.Language.Localize ("PE:LoadFailMessage"),
-                    Title = Instance?.Language.Localize ("PE:LoadFailTitle"),
+                    Message = Instance?.Language?.Localize ("PE:LoadFailMessage"),
+                    Title = Instance?.Language?.Localize ("PE:LoadFailTitle"),
                     Indicator = DialogMessage.Indicators.Error,
                     Option = DialogMessage.Options.Ok,
                 };
@@ -1070,8 +1134,8 @@ namespace IISIM {
             if (Instance?.Scenario?.IsLoaded ?? false) {
                 await Dispatcher.UIThread.InvokeAsync (async () => {
                     DialogMessage dlg = new (Instance) {
-                        Message = Instance.Language.Localize ("PE:SaveFailScenarioMessage"),
-                        Title = Instance.Language.Localize ("PE:SaveFailScenarioTitle"),
+                        Message = Instance?.Language?.Localize ("PE:SaveFailScenarioMessage"),
+                        Title = Instance?.Language?.Localize ("PE:SaveFailScenarioTitle"),
                         Indicator = DialogMessage.Indicators.Error,
                         Option = DialogMessage.Options.Ok,
                     };
@@ -1232,23 +1296,23 @@ namespace IISIM {
             this.GetControl<Button> ("btnPlayStep").IsEnabled = false;
 
             // Display Scenario's Step count
-            lblScenarioStep.Content = $"{Instance?.Language.Localize ("PE:ProgressionStep")}: {step.Name}";
+            lblScenarioStep.Content = $"{Instance?.Language?.Localize ("PE:ProgressionStep")}: {step.Name}";
 
             // Display Progress Timer if applicable, otherwise instruct that the Step requires manual progression
             if (step.ProgressTimer == -1)
-                lblTimerStep.Content = Instance?.Language.Localize ("PE:ProgressionManual");
+                lblTimerStep.Content = Instance?.Language?.Localize ("PE:ProgressionManual");
             else
                 lblTimerStep.Content = String.Format ("{0} {1} {2}",
-                    Instance?.Language.Localize ("PE:ProgressionAutomatic"),
+                    Instance?.Language?.Localize ("PE:ProgressionAutomatic"),
                     step.ProgressTimer,
-                    Instance?.Language.Localize ("PE:ProgressionSeconds"));
+                    Instance?.Language?.Localize ("PE:ProgressionSeconds"));
 
             // Re-populate a StackPanel with RadioButtons for Progression options, including "Default Option"
             stackProgressions.Children.Clear ();
 
             if (step.Progressions.Count == 0) {
                 stackProgressions.Children.Add (new Label () {
-                    Content = Instance?.Language.Localize ("PE:ProgressionNoneAvailable"),
+                    Content = Instance?.Language?.Localize ("PE:ProgressionNoneAvailable"),
                     Margin = new Thickness (10)
                 });
             } else {
@@ -1259,7 +1323,7 @@ namespace IISIM {
                     stackProgressions.Children.Add (new RadioButton () {
                         IsChecked = (step.DefaultProgression?.UUID == prog.UUID),
                         Content = String.Format ("{0}{1}",
-                            ((step.DefaultProgression?.UUID == prog.UUID) ? $"{Instance?.Language.Localize ("PE:ProgressionDefault")}: " : ""),
+                            ((step.DefaultProgression?.UUID == prog.UUID) ? $"{Instance?.Language?.Localize ("PE:ProgressionDefault")}: " : ""),
                             !String.IsNullOrEmpty (prog.Description) ? prog.Description : stepTo?.Name),
                         Name = String.Format ("radioProgression_{0}", prog.DestinationUUID),
                         GroupName = "ProgressionOptions",
@@ -1297,7 +1361,7 @@ namespace IISIM {
             if (Instance?.Scenario is not null)
                 await Instance.Scenario.PauseStep ();
 
-            this.GetControl<Label> ("lblTimerStep").Content = Instance?.Language.Localize ("PE:ProgressionPaused");
+            this.GetControl<Label> ("lblTimerStep").Content = Instance?.Language?.Localize ("PE:ProgressionPaused");
         }
 
         private async Task PlayStep () {
@@ -1310,12 +1374,12 @@ namespace IISIM {
             Label lblTimerStep = this.GetControl<Label> ("lblTimerStep");
 
             if (Instance?.Scenario?.Current?.ProgressTimer == -1)
-                lblTimerStep.Content = Instance.Language.Localize ("PE:ProgressionManual");
+                lblTimerStep.Content = Instance?.Language?.Localize ("PE:ProgressionManual");
             else
                 lblTimerStep.Content = String.Format ("{0} {1} {2}",
-                    Instance?.Language.Localize ("PE:ProgressionAutomatic"),
+                    Instance?.Language?.Localize ("PE:ProgressionAutomatic"),
                     Instance?.Scenario?.Current?.ProgressTimer - (Instance?.Scenario?.ProgressTimer.Elapsed / 1000),
-                    Instance?.Language.Localize ("PE:ProgressionSeconds"));
+                    Instance?.Language?.Localize ("PE:ProgressionSeconds"));
         }
 
         private Task ResetPhysiologyParameters () {
@@ -1345,6 +1409,9 @@ namespace IISIM {
             ComboBox comboCardiacRhythm = this.GetControl<ComboBox> ("comboCardiacRhythm");
             ComboBox comboRespiratoryRhythm = this.GetControl<ComboBox> ("comboRespiratoryRhythm");
             ComboBox comboPACatheterPlacement = this.GetControl<ComboBox> ("comboPACatheterPlacement");
+            ComboBox comboIPPMPacingMode = this.GetControl<ComboBox> ("comboIPPMPacingMode");
+            ComboBox comboIPPMSensingMode = this.GetControl<ComboBox> ("comboIPPMSensingMode");
+            ComboBox comboIPPMResponseMode = this.GetControl<ComboBox> ("comboIPPMResponseMode");
             ComboBox comboCardiacAxis = this.GetControl<ComboBox> ("comboCardiacAxis");
             ComboBox comboFHRRhythm = this.GetControl<ComboBox> ("comboFHRRhythm");
 
@@ -1387,7 +1454,23 @@ namespace IISIM {
                 (double)(this.GetControl<NumericUpDown> ("numDiastolicAmplitude")?.Value ?? 1m),
 
                 // Cardiac Profile
-                (int)(this.GetControl<NumericUpDown> ("numPacemakerCaptureThreshold")?.Value ?? 0),
+                (IPPMModes.Values)(Enum.GetValues (typeof (IPPMModes.Values)).GetValue (
+                                          comboIPPMPacingMode.SelectedIndex < 0 ? 0 : comboIPPMPacingMode.SelectedIndex)
+                                      ?? IPPMModes.Values.Off),
+                
+                (IPPMModes.Values)(Enum.GetValues (typeof (IPPMModes.Values)).GetValue (
+                                       comboIPPMSensingMode.SelectedIndex < 0 ? 0 : comboIPPMSensingMode.SelectedIndex)
+                                   ?? IPPMModes.Values.Off),
+                
+                (IPPMResponseModes.Values)(Enum.GetValues (typeof (IPPMResponseModes.Values)).GetValue (
+                                       comboIPPMResponseMode.SelectedIndex < 0 ? 0 : comboIPPMResponseMode.SelectedIndex)
+                                   ?? IPPMResponseModes.Values.Off),
+                (int)(this.GetControl<NumericUpDown> ("numIPPMSetRate")?.Value ?? 60),
+                (int)(this.GetControl<NumericUpDown> ("numIPPMCaptureAtrial")?.Value ?? 100),
+                (int)(this.GetControl<NumericUpDown> ("numIPPMCaptureVentricular")?.Value ?? 100),
+                
+                (int)(this.GetControl<NumericUpDown> ("numTCPCaptureThreshold")?.Value ?? 0),
+                
                 this.GetControl<CheckBox> ("chkPulsusParadoxus").IsChecked ?? false,
                 this.GetControl<CheckBox> ("chkPulsusAlternans").IsChecked ?? false,
                 this.GetControl<CheckBox> ("chkElectricalAlternans").IsChecked ?? false,
@@ -1573,8 +1656,16 @@ namespace IISIM {
                     _applyBuffer.IAP,
                     _applyBuffer.SystolicAmplitude,
                     _applyBuffer.DiastolicAmplitude,
+                    
+                    _applyBuffer.IPPMPacingMode.Value,
+                    _applyBuffer.IPPMSensingMode.Value,
+                    _applyBuffer.IPPMResponseMode.Value,
+                    _applyBuffer.IPPMSetRate,
+                    _applyBuffer.IPPMCaptureAtrial,
+                    _applyBuffer.IPPMCaptureVentricular,
 
-                    _applyBuffer.PacemakerThreshold,
+                    _applyBuffer.TCPCaptureThreshold,
+                    
                     _applyBuffer.PulsusParadoxus,
                     _applyBuffer.PulsusAlternans,
                     _applyBuffer.ElectricalAlternans,
@@ -1686,7 +1777,15 @@ namespace IISIM {
                     this.GetControl<NumericUpDown> ("numDiastolicAmplitude").Value = (decimal)(p.DiastolicAmplitude ?? 1d);
 
                     // Cardiac profile
-                    this.GetControl<NumericUpDown> ("numPacemakerCaptureThreshold").Value = p.PacemakerThreshold;
+                    this.GetControl<ComboBox> ("comboIPPMPacingMode").SelectedIndex = (int)p.IPPMPacingMode.Value;
+                    this.GetControl<ComboBox> ("comboIPPMSensingMode").SelectedIndex = (int)p.IPPMSensingMode.Value;
+                    this.GetControl<ComboBox> ("comboIPPMResponseMode").SelectedIndex = (int)p.IPPMResponseMode.Value;
+                    this.GetControl<NumericUpDown> ("numIPPMSetRate").Value = p.IPPMSetRate;
+                    this.GetControl<NumericUpDown> ("numIPPMCaptureAtrial").Value = p.IPPMCaptureAtrial;
+                    this.GetControl<NumericUpDown> ("numIPPMCaptureVentricular").Value = p.IPPMCaptureVentricular;
+                    
+                    this.GetControl<NumericUpDown> ("numTCPCaptureThreshold").Value = p.TCPCaptureThreshold;
+                    
                     this.GetControl<CheckBox> ("chkPulsusParadoxus").IsChecked = p.PulsusParadoxus;
                     this.GetControl<CheckBox> ("chkPulsusAlternans").IsChecked = p.PulsusAlternans;
                     this.GetControl<CheckBox> ("chkElectricalAlternans").IsChecked = p.ElectricalAlternans;

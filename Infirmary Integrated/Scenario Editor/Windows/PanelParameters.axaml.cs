@@ -62,28 +62,85 @@ namespace IISE.Windows {
         }
 
         private Task InitView () {
+            
+            // Localize menu items
+            MenuItem menuFile = this.GetControl<MenuItem> ("menuFile");
+            MenuItem menuNew = this.GetControl<MenuItem> ("menuNew");
+            MenuItem menuLoad = this.GetControl<MenuItem> ("menuLoad");
+            MenuItem menuSave = this.GetControl<MenuItem> ("menuSave");
+            MenuItem menuSaveAs = this.GetControl<MenuItem> ("menuSaveAs");
+            MenuItem menuExit = this.GetControl<MenuItem> ("menuExit");
+            MenuItem menuEdit = this.GetControl<MenuItem> ("menuEdit");
+            MenuItem menuView = this.GetControl<MenuItem> ("menuView");
+            MenuItem menuTheme = this.GetControl<MenuItem> ("menuTheme");
+            MenuItem menuThemeSystem = this.GetControl<MenuItem> ("menuThemeSystem");
+            MenuItem menuThemeLight = this.GetControl<MenuItem> ("menuThemeLight");
+            MenuItem menuThemeDark = this.GetControl<MenuItem> ("menuThemeDark");
+
+            menuFile.Header = Localize ("SE:MenuFile");
+            menuNew.Header = Localize ("SE:MenuNew");
+            menuLoad.Header = Localize ("SE:MenuLoad");
+            menuSave.Header = Localize ("SE:MenuSave");
+            menuSaveAs.Header = Localize ("SE:MenuSaveAs");
+            menuExit.Header = Localize ("SE:MenuExit");
+            menuEdit.Header = Localize ("SE:MenuEdit");
+            menuView.Header = Localize ("SE:MenuView");
+            menuTheme.Header = Localize ("SE:MenuTheme");
+            menuThemeSystem.Header = Localize ("SE:MenuThemeSystem");
+            menuThemeLight.Header = Localize ("SE:MenuThemeLight");
+            menuThemeDark.Header = Localize ("SE:MenuThemeDark");
+
+            // Localize labels
+            Label lblActiveStep = this.GetControl<Label> ("lblActiveStep");
+            Label lblBasicVitalSigns = this.GetControl<Label> ("lblVitalSigns");
+            Label lblAdvancedHemodynamics = this.GetControl<Label> ("lblAdvancedHemodynamics");
+            Label lblRespiratoryProfile = this.GetControl<Label> ("lblRespiratoryProfile");
+            Label lblCardiacProfile = this.GetControl<Label> ("lblCardiacProfile");
+            Label lblPacerIPPM = this.GetControl<Label> ("lblPacerIPPM");
+            Label lblPacerTCP = this.GetControl<Label> ("lblPacerTCP");
+            Label lblObstetricProfile = this.GetControl<Label> ("lblObstetricProfile");
+            CheckBox chkClampVitals = this.GetControl<CheckBox> ("chkClampVitals");
+
+            lblActiveStep.Content = String.Format ($"{Localize("SE:ActiveStep")}:");
+            lblBasicVitalSigns.Content = Localize ("PE:VitalSigns");
+            lblAdvancedHemodynamics.Content = Localize ("PE:AdvancedHemodynamics");
+            lblRespiratoryProfile.Content = Localize ("PE:RespiratoryProfile");
+            lblCardiacProfile.Content = Localize ("PE:CardiacProfile");
+            lblPacerIPPM.Content = Localize ("PE:ImplantedPacemaker");
+            lblPacerTCP.Content = Localize ("PE:TranscutaneousPacemaker");
+            lblObstetricProfile.Content = Localize ("PE:ObstetricProfile");
+            chkClampVitals.Content = Localize ("PE:UseDefaultVitalSignRanges");
+            
             // Populate enum string lists for readable display
             List<string> cardiacRhythms = new List<string> (),
                 respiratoryRhythms = new List<string> (),
                 pulmonaryRhythms = new List<string> (),
+                ippmModes = new List<string> (),
+                ippmResponseModes = new List<string> (),
                 cardiacAxes = new List<string> (),
                 fetalHeartRhythms = new List<string> ();
 
             if (Instance?.Language is not null) {
                 foreach (CardiacRhythms.Values v in Enum.GetValues (typeof (CardiacRhythms.Values)))
-                    cardiacRhythms.Add (Language.Localize(Language.Languages.ENG, CardiacRhythms.LookupString (v)) ?? "");
+                    cardiacRhythms.Add (Instance.Language.Localize( CardiacRhythms.LookupString (v)) ?? "");
 
                 foreach (Respiratory_Rhythms.Values v in Enum.GetValues (typeof (Respiratory_Rhythms.Values)))
-                    respiratoryRhythms.Add (Language.Localize(Language.Languages.ENG, Respiratory_Rhythms.LookupString (v)) ?? "");
+                    respiratoryRhythms.Add (Instance.Language.Localize(Respiratory_Rhythms.LookupString (v)) ?? "");
 
                 foreach (PulmonaryArteryRhythms.Values v in Enum.GetValues (typeof (PulmonaryArteryRhythms.Values)))
-                    pulmonaryRhythms.Add (Language.Localize(Language.Languages.ENG, PulmonaryArteryRhythms.LookupString (v)) ?? "");
+                    pulmonaryRhythms.Add (Instance.Language.Localize(PulmonaryArteryRhythms.LookupString (v)) ?? "");
 
+                foreach (IPPMModes.Values v in Enum.GetValues (typeof (IPPMModes.Values)))
+                    ippmModes.Add (Instance.Language.Localize(IPPMModes.LookupString (v)) ?? "");
+                
+                foreach (IPPMResponseModes.Values v in Enum.GetValues (typeof (IPPMResponseModes.Values)))
+                    ippmResponseModes.Add (Instance.Language.Localize(IPPMResponseModes.LookupString (v)) ?? "");
+                
                 foreach (Cardiac_Axes.Values v in Enum.GetValues (typeof (Cardiac_Axes.Values)))
-                    cardiacAxes.Add (Language.Localize(Language.Languages.ENG, Cardiac_Axes.LookupString (v)) ?? "");
+                    cardiacAxes.Add (Instance.Language.Localize(Cardiac_Axes.LookupString (v)) ?? "");
 
                 foreach (FetalHeart_Rhythms.Values v in Enum.GetValues (typeof (FetalHeart_Rhythms.Values)))
-                    fetalHeartRhythms.Add (Language.Localize(Language.Languages.ENG, FetalHeart_Rhythms.LookupString (v)) ?? "");
+                    fetalHeartRhythms.Add (Instance.Language.Localize(FetalHeart_Rhythms.LookupString (v)) ?? "");
             }
 
             // Find all controls and attach to reference
@@ -118,6 +175,10 @@ namespace IISE.Windows {
 
             PropertyEnum penmCardiacRhythms = this.GetControl<PropertyEnum> ("penmCardiacRhythms");
             PropertyEnum penmRespiratoryRhythms = this.GetControl<PropertyEnum> ("penmRespiratoryRhythms");
+            PropertyEnum penmIPPMPacingMode = this.GetControl<PropertyEnum> ("penmIPPMPacingMode");
+            PropertyEnum penmIPPMSensingMode = this.GetControl<PropertyEnum> ("penmIPPMSensingMode");
+            PropertyEnum penmIPPMResponseMode = this.GetControl<PropertyEnum> ("penmIPPMResponseMode");
+
             PropertyEnum penmCardiacAxis = this.GetControl<PropertyEnum> ("penmCardiacAxis");
             PropertyEnum penmPACatheterRhythm = this.GetControl<PropertyEnum> ("penmPACatheterRhythm");
             PropertyEnum penmFetalHeartRhythm = this.GetControl<PropertyEnum> ("penmFetalHeartRhythm");
@@ -129,7 +190,13 @@ namespace IISE.Windows {
             PropertyInt pintCVP = this.GetControl<PropertyInt> ("pintCVP");
             PropertyInt pintICP = this.GetControl<PropertyInt> ("pintICP");
             PropertyInt pintIAP = this.GetControl<PropertyInt> ("pintIAP");
-            PropertyInt pintPacemakerThreshold = this.GetControl<PropertyInt> ("pintPacemakerThreshold");
+            
+            PropertyInt pintIPPMSetRate = this.GetControl<PropertyInt> ("pintIPPMSetRate");
+            PropertyInt pintIPPMCaptureAtrial = this.GetControl<PropertyInt> ("pintIPPMCaptureAtrial");
+            PropertyInt pintIPPMCaptureVentricular = this.GetControl<PropertyInt> ("pintIPPMCaptureVentricular");
+
+            PropertyInt pintTCPCaptureThreshold = this.GetControl<PropertyInt> ("pintTCPCaptureThreshold");
+            
             PropertyInt pintFHR = this.GetControl<PropertyInt> ("pintFHR");
             PropertyInt pintFHRVariability = this.GetControl<PropertyInt> ("pintFHRVariability");
             PropertyInt pintUCFreq = this.GetControl<PropertyInt> ("pintUCFreq");
@@ -173,6 +240,12 @@ namespace IISE.Windows {
                 Enum.GetNames (typeof (Respiratory_Rhythms.Values)), respiratoryRhythms);
             penmPACatheterRhythm.Init (PropertyEnum.Keys.PACatheter_Rhythms,
                 Enum.GetNames (typeof (PulmonaryArteryRhythms.Values)), pulmonaryRhythms);
+            penmIPPMPacingMode.Init (PropertyEnum.Keys.IPPMPacingMode,
+                Enum.GetNames (typeof (IPPMModes.Values)), ippmModes);
+            penmIPPMSensingMode.Init (PropertyEnum.Keys.IPPMSensingMode,
+                Enum.GetNames (typeof (IPPMModes.Values)), ippmModes);
+            penmIPPMResponseMode.Init (PropertyEnum.Keys.IPPMResponseMode,
+                Enum.GetNames (typeof (IPPMResponseModes.Values)), ippmResponseModes);
             penmCardiacAxis.Init (PropertyEnum.Keys.Cardiac_Axis,
                 Enum.GetNames (typeof (Cardiac_Axes.Values)), cardiacAxes);
             penmFetalHeartRhythm.Init (PropertyEnum.Keys.FetalHeart_Rhythms,
@@ -183,7 +256,10 @@ namespace IISE.Windows {
             pintSPO2.Init (PropertyInt.Keys.SPO2, 2, 0, 100);
             pintICP.Init (PropertyInt.Keys.ICP, 1, -100, 100);
             pintIAP.Init (PropertyInt.Keys.IAP, 1, -100, 100);
-            pintPacemakerThreshold.Init (PropertyInt.Keys.PacemakerThreshold, 5, 0, 200);
+            pintIPPMSetRate.Init (PropertyInt.Keys.IPPMSetRate, 5, 0, 200);
+            pintIPPMCaptureAtrial.Init (PropertyInt.Keys.IPPMCaptureAtrial, 5, 0, 100);
+            pintIPPMCaptureVentricular.Init (PropertyInt.Keys.IPPMCaptureVentricular, 5, 0, 100);
+            pintTCPCaptureThreshold.Init (PropertyInt.Keys.PacerIPPMCapture, 5, 0, 200);
             pintETCO2.Init (PropertyInt.Keys.ETCO2, 2, 0, 100);
             pintCVP.Init (PropertyInt.Keys.CVP, 1, -100, 100);
             pintFHR.Init (PropertyInt.Keys.FHR, 5, 0, 500);
@@ -225,6 +301,9 @@ namespace IISE.Windows {
             penmCardiacRhythms.PropertyChanged += UpdatePhysiology;
             penmRespiratoryRhythms.PropertyChanged += UpdatePhysiology;
             penmPACatheterRhythm.PropertyChanged += UpdatePhysiology;
+            penmIPPMPacingMode.PropertyChanged += UpdatePhysiology;
+            penmIPPMSensingMode.PropertyChanged += UpdatePhysiology;
+            penmIPPMResponseMode.PropertyChanged += UpdatePhysiology;
             penmCardiacAxis.PropertyChanged += UpdatePhysiology;
             penmFetalHeartRhythm.PropertyChanged += UpdatePhysiology;
 
@@ -239,57 +318,19 @@ namespace IISE.Windows {
             pintSPO2.PropertyChanged += UpdatePhysiology;
             pintETCO2.PropertyChanged += UpdatePhysiology;
             pintCVP.PropertyChanged += UpdatePhysiology;
-            pintPacemakerThreshold.PropertyChanged += UpdatePhysiology;
+            
+            pintIPPMSetRate.PropertyChanged += UpdatePhysiology;
+            pintIPPMCaptureAtrial.PropertyChanged += UpdatePhysiology;
+            pintIPPMCaptureVentricular.PropertyChanged += UpdatePhysiology;
+            
+            pintTCPCaptureThreshold.PropertyChanged += UpdatePhysiology;
+            
             pintFHR.PropertyChanged += UpdatePhysiology;
             pintFHRVariability.PropertyChanged += UpdatePhysiology;
             pintUCFreq.PropertyChanged += UpdatePhysiology;
             pintUCDur.PropertyChanged += UpdatePhysiology;
             pintUCIntensity.PropertyChanged += UpdatePhysiology;
             pintUCResting.PropertyChanged += UpdatePhysiology;
-
-            // Localize menu items
-            MenuItem menuFile = this.GetControl<MenuItem> ("menuFile");
-            MenuItem menuNew = this.GetControl<MenuItem> ("menuNew");
-            MenuItem menuLoad = this.GetControl<MenuItem> ("menuLoad");
-            MenuItem menuSave = this.GetControl<MenuItem> ("menuSave");
-            MenuItem menuSaveAs = this.GetControl<MenuItem> ("menuSaveAs");
-            MenuItem menuExit = this.GetControl<MenuItem> ("menuExit");
-            MenuItem menuEdit = this.GetControl<MenuItem> ("menuEdit");
-            MenuItem menuView = this.GetControl<MenuItem> ("menuView");
-            MenuItem menuTheme = this.GetControl<MenuItem> ("menuTheme");
-            MenuItem menuThemeSystem = this.GetControl<MenuItem> ("menuThemeSystem");
-            MenuItem menuThemeLight = this.GetControl<MenuItem> ("menuThemeLight");
-            MenuItem menuThemeDark = this.GetControl<MenuItem> ("menuThemeDark");
-
-            menuFile.Header = Localize ("SE:MenuFile");
-            menuNew.Header = Localize ("SE:MenuNew");
-            menuLoad.Header = Localize ("SE:MenuLoad");
-            menuSave.Header = Localize ("SE:MenuSave");
-            menuSaveAs.Header = Localize ("SE:MenuSaveAs");
-            menuExit.Header = Localize ("SE:MenuExit");
-            menuEdit.Header = Localize ("SE:MenuEdit");
-            menuView.Header = Localize ("SE:MenuView");
-            menuTheme.Header = Localize ("SE:MenuTheme");
-            menuThemeSystem.Header = Localize ("SE:MenuThemeSystem");
-            menuThemeLight.Header = Localize ("SE:MenuThemeLight");
-            menuThemeDark.Header = Localize ("SE:MenuThemeDark");
-
-            // Localize labels
-            Label lblActiveStep = this.GetControl<Label> ("lblActiveStep");
-            Label lblBasicVitalSigns = this.GetControl<Label> ("lblVitalSigns");
-            Label lblAdvancedHemodynamics = this.GetControl<Label> ("lblAdvancedHemodynamics");
-            Label lblRespiratoryProfile = this.GetControl<Label> ("lblRespiratoryProfile");
-            Label lblCardiacProfile = this.GetControl<Label> ("lblCardiacProfile");
-            Label lblObstetricProfile = this.GetControl<Label> ("lblObstetricProfile");
-            CheckBox chkClampVitals = this.GetControl<CheckBox> ("chkClampVitals");
-
-            lblActiveStep.Content = String.Format ($"{Localize("SE:ActiveStep")}:");
-            lblBasicVitalSigns.Content = Localize ("PE:VitalSigns");
-            lblAdvancedHemodynamics.Content = Localize ("PE:AdvancedHemodynamics");
-            lblRespiratoryProfile.Content = Localize ("PE:RespiratoryProfile");
-            lblCardiacProfile.Content = Localize ("PE:CardiacProfile");
-            lblObstetricProfile.Content = Localize ("PE:ObstetricProfile");
-            chkClampVitals.Content = Localize ("PE:UseDefaultVitalSignRanges");
 
             return Task.CompletedTask;
 
@@ -309,7 +350,13 @@ namespace IISE.Windows {
                     case PropertyInt.Keys.CVP: Physiology.CVP = e.Value; break;
                     case PropertyInt.Keys.ICP: Physiology.ICP = e.Value; break;
                     case PropertyInt.Keys.IAP: Physiology.IAP = e.Value; break;
-                    case PropertyInt.Keys.PacemakerThreshold: Physiology.PacemakerThreshold = e.Value; break;
+                    
+                    case PropertyInt.Keys.IPPMSetRate: Physiology.IPPMSetRate = e.Value; break;
+                    case PropertyInt.Keys.IPPMCaptureAtrial: Physiology.IPPMCaptureAtrial = e.Value; break;
+                    case PropertyInt.Keys.IPPMCaptureVentricular: Physiology.IPPMCaptureVentricular = e.Value; break;
+                    
+                    case PropertyInt.Keys.TCPCaptureThreshold: Physiology.TCPCaptureThreshold = e.Value; break;
+                    
                     case PropertyInt.Keys.FHR: Physiology.FetalHR = e.Value; break;
                     case PropertyInt.Keys.ObstetricFHRVariability: Physiology.ObstetricFetalRateVariability = e.Value; break;
                     case PropertyInt.Keys.ObstetricContractionFrequency: Physiology.ObstetricContractionFrequency = e.Value; break;
@@ -358,6 +405,18 @@ namespace IISE.Windows {
                 switch (e.Key) {
                     default: break;
 
+                    case PropertyEnum.Keys.IPPMPacingMode:
+                        Physiology.IPPMPacingMode.Value = (IPPMModes.Values)Enum.Parse (typeof (IPPMModes.Values), e.Value);
+                        break;
+                    
+                    case PropertyEnum.Keys.IPPMSensingMode:
+                        Physiology.IPPMSensingMode.Value = (IPPMModes.Values)Enum.Parse (typeof (IPPMModes.Values), e.Value);
+                        break;
+                    
+                    case PropertyEnum.Keys.IPPMResponseMode:
+                        Physiology.IPPMResponseMode.Value = (IPPMResponseModes.Values)Enum.Parse (typeof (IPPMResponseModes.Values), e.Value);
+                        break;
+                    
                     case PropertyEnum.Keys.Cardiac_Axis:
                         Physiology.CardiacAxis.Value = (Cardiac_Axes.Values)Enum.Parse (typeof (Cardiac_Axes.Values), e.Value);
                         break;
@@ -514,6 +573,11 @@ namespace IISE.Windows {
 
             PropertyEnum penmCardiacRhythms = this.GetControl<PropertyEnum> ("penmCardiacRhythms");
             PropertyEnum penmRespiratoryRhythms = this.GetControl<PropertyEnum> ("penmRespiratoryRhythms");
+            
+            PropertyEnum penmIPPMPacingMode = this.GetControl<PropertyEnum> ("penmIPPMPacingMode");
+            PropertyEnum penmIPPMSensingMode = this.GetControl<PropertyEnum> ("penmIPPMSensingMode");
+            PropertyEnum penmIPPMResponseMode = this.GetControl<PropertyEnum> ("penmIPPMResponseMode");
+            
             PropertyEnum penmCardiacAxis = this.GetControl<PropertyEnum> ("penmCardiacAxis");
             PropertyEnum penmPACatheterRhythm = this.GetControl<PropertyEnum> ("penmPACatheterRhythm");
             PropertyEnum penmFetalHeartRhythm = this.GetControl<PropertyEnum> ("penmFetalHeartRhythm");
@@ -525,7 +589,13 @@ namespace IISE.Windows {
             PropertyInt pintCVP = this.GetControl<PropertyInt> ("pintCVP");
             PropertyInt pintICP = this.GetControl<PropertyInt> ("pintICP");
             PropertyInt pintIAP = this.GetControl<PropertyInt> ("pintIAP");
-            PropertyInt pintPacemakerThreshold = this.GetControl<PropertyInt> ("pintPacemakerThreshold");
+            
+            PropertyInt pintIPPMSetRate = this.GetControl<PropertyInt> ("pintIPPMSetRate");
+            PropertyInt pintIPPMCaptureAtrial = this.GetControl<PropertyInt> ("pintIPPMCaptureAtrial");
+            PropertyInt pintIPPMCaptureVentricular = this.GetControl<PropertyInt> ("pintIPPMCaptureVentricular");
+            
+            PropertyInt pintTCPCaptureThreshold = this.GetControl<PropertyInt> ("pintTCPCaptureThreshold");
+            
             PropertyInt pintFHR = this.GetControl<PropertyInt> ("pintFHR");
             PropertyInt pintFHRVariability = this.GetControl<PropertyInt> ("pintFHRVariability");
             PropertyInt pintUCFreq = this.GetControl<PropertyInt> ("pintUCFreq");
@@ -574,6 +644,11 @@ namespace IISE.Windows {
             penmCardiacRhythms.IsEnabled = (Physiology != null);
             penmRespiratoryRhythms.IsEnabled = (Physiology != null);
             penmPACatheterRhythm.IsEnabled = (Physiology != null);
+            
+            penmIPPMPacingMode.IsEnabled = (Physiology != null);
+            penmIPPMSensingMode.IsEnabled = (Physiology != null);
+            penmIPPMResponseMode.IsEnabled = (Physiology != null);
+            
             penmCardiacAxis.IsEnabled = (Physiology != null);
             penmFetalHeartRhythm.IsEnabled = (Physiology != null);
 
@@ -584,7 +659,13 @@ namespace IISE.Windows {
             pintCVP.IsEnabled = (Physiology != null);
             pintICP.IsEnabled = (Physiology != null);
             pintIAP.IsEnabled = (Physiology != null);
-            pintPacemakerThreshold.IsEnabled = (Physiology != null);
+            
+            pintIPPMSetRate.IsEnabled = (Physiology != null);
+            pintIPPMCaptureAtrial.IsEnabled = (Physiology != null);
+            pintIPPMCaptureVentricular.IsEnabled = (Physiology != null);
+
+            pintTCPCaptureThreshold.IsEnabled = (Physiology != null);
+            
             pintFHR.IsEnabled = (Physiology != null);
             pintFHRVariability.IsEnabled = (Physiology != null);
             pintUCFreq.IsEnabled = (Physiology != null);
@@ -626,6 +707,11 @@ namespace IISE.Windows {
                 await penmCardiacRhythms.Set ((int)Physiology.CardiacRhythm.Value);
                 await penmRespiratoryRhythms.Set ((int)Physiology.RespiratoryRhythm.Value);
                 await penmPACatheterRhythm.Set ((int)Physiology.PulmonaryArteryPlacement.Value);
+                
+                await penmIPPMPacingMode.Set ((int)Physiology.IPPMPacingMode.Value);
+                await penmIPPMSensingMode.Set ((int)Physiology.IPPMSensingMode.Value);
+                await penmIPPMResponseMode.Set ((int)Physiology.IPPMResponseMode.Value);
+                
                 await penmCardiacAxis.Set ((int)Physiology.CardiacAxis.Value);
                 await penmFetalHeartRhythm.Set ((int)Physiology.ObstetricFetalHeartRhythm.Value);
 
@@ -636,7 +722,13 @@ namespace IISE.Windows {
                 await pintCVP.Set (Physiology.VitalSignsSettings.CVP);
                 await pintICP.Set (Physiology.VitalSignsSettings.ICP);
                 await pintIAP.Set (Physiology.VitalSignsSettings.IAP);
-                await pintPacemakerThreshold.Set (Physiology.PacemakerThreshold);
+                
+                await pintIPPMSetRate.Set (Physiology.IPPMSetRate);
+                await pintIPPMCaptureAtrial.Set (Physiology.IPPMCaptureAtrial);
+                await pintIPPMCaptureVentricular.Set (Physiology.IPPMCaptureVentricular);
+                
+                await pintTCPCaptureThreshold.Set (Physiology.TCPCaptureThreshold);
+                
                 await pintFHR.Set (Physiology.VitalSignsSettings.FetalHR);
                 await pintFHRVariability.Set (Physiology.ObstetricFetalRateVariability);
                 await pintUCFreq.Set (Physiology.ObstetricContractionFrequency);
