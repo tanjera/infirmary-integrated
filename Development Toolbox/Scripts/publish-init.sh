@@ -43,14 +43,14 @@ OUT_PREFIX="\n${BCyan}>>>>>${Reset} "
 # Location of published executable files in the build structure
 RELEASE_PATH="$SOLUTION_PATH/Release"
 PUB_FOLDER="infirmary-integrated"
-PUB_SIMEXE="infirmary-integrated/infirmary-integrated/infirmary-integrated"
+PUB_SIMEXE="infirmary-integrated"
 
 # Locations for Velopack (after flattening by traversing up the directory structure by 1 level)
-VPK_SIMRELEASE="$RELEASE_PATH/vpk-iisim"
-VPK_SIMDIR="infirmary-integrated/infirmary-integrated"
+VPK_SIMRELEASE="$RELEASE_PATH/vpk"
+VPK_SIMDIR="infirmary-integrated"
 VPK_SIMEXE="infirmary-integrated"
 VPK_SIMICON_ICO="Icon_II.ico"
-VPK_SIMICON_ICO="Icon_II.icns"
+VPK_SIMICON_ICNS="Icon_II.icns"
 VPK_SIMICON_PNG="Icon_II.png"
 
 # Location of package information templates (for .deb, .rpm, .app)
@@ -97,6 +97,11 @@ if ! command -v 7z &> /dev/null; then
     exit
 fi
 
+if ! command -v vpk &> /dev/null; then
+    echo "Error: vpk could not be found"
+    echo "Please install package vpk"
+    exit
+fi
 
 # ####
 # Set up directories to use
@@ -142,17 +147,17 @@ for arch in ${ARCHITECTURES[*]}; do
 
     echo -e "${OUT_PREFIX}Creating working directory $DIR_WORKING\n"
 
-    mkdir -p "${DIR_WORKING}/infirmary-integrated"
+    mkdir -p "${DIR_WORKING}"
 
     # Move the published projects to the temporary directories
-    echo -e "${OUT_PREFIX}Moving project files to ${DIR_WORKING}/infirmary-integrated/infirmary-integrated\n"
-    mv "${DIR_SIMULATOR_BIN}/Release/${VERSION_DOTNET}/${arch}/publish" "${DIR_WORKING}/infirmary-integrated/infirmary-integrated"
+    echo -e "${OUT_PREFIX}Moving project files to ${DIR_WORKING}/infirmary-integrated\n"
+    mv "${DIR_SIMULATOR_BIN}/Release/${VERSION_DOTNET}/${arch}/publish" "${DIR_WORKING}/infirmary-integrated"
 
     # Trim unnecessary files from the packages
     # Specifically: VLC library cherry-picking
     if [[ $arch == win* ]]; then
-        DIR_VLCX64="${DIR_WORKING}/infirmary-integrated/infirmary-integrated/libvlc/win-x64"
-        DIR_VLCX86="${DIR_WORKING}/infirmary-integrated/infirmary-integrated/libvlc/win-x86"
+        DIR_VLCX64="${DIR_WORKING}/infirmary-integrated/libvlc/win-x64"
+        DIR_VLCX86="${DIR_WORKING}/infirmary-integrated/libvlc/win-x86"
 
         VLC_FOLDERS_ITER=( "control" "demux" "gui" "keystore" "logger" "lua" "meta_engine" "misc" "mux"
                             "packetizer" "services_discovery"  "spu" "stream_extractor" "stream_filter"
@@ -192,8 +197,8 @@ for arch in ${ARCHITECTURES[*]}; do
         rm -r "${DIR_VLCX64}/hrtfs"
         rm -r "${DIR_VLCX86}/hrtfs"
     elif [[ $arch == linux* || $arch == osx* ]]; then
-        rm -r "${DIR_WORKING}/infirmary-integrated/infirmary-integrated/libvlc/win-x64"
-        rm -r "${DIR_WORKING}/infirmary-integrated/infirmary-integrated/libvlc/win-x86"
+        rm -r "${DIR_WORKING}/infirmary-integrated/libvlc/win-x64"
+        rm -r "${DIR_WORKING}/infirmary-integrated/libvlc/win-x86"
     fi
 
     # Set executables for *nix systems
@@ -218,10 +223,17 @@ for arch in ${ARCHITECTURES[*]}; do
         echo -e "${OUT_PREFIX}Packaging into ${RELEASE_PATH}/${PACK_NAME}.zip\n"
         cd "${DIR_WORKING}"
 
-        # Rename top directory per Windows standards
-        mv "infirmary-integrated" "Infirmary Integrated"
+        vpk "[win]" pack \
+            --runtime "${arch}" \
+            --channel "${arch}" \
+            --packId "infirmary-integrated" \
+            --packVersion "${IISIM_VERSION}" \
+            --packTitle "Infirmary Integrated" \
+            --icon "${DIR_WORKING}/${VPK_SIMDIR}/${VPK_SIMICON_ICO}" \
+            --mainExe "${VPK_SIMEXE}.exe" \
+            --outputDir "${VPK_SIMRELEASE}" \
+            --packDir "${DIR_WORKING}/${VPK_SIMDIR}/"
 
-        zip -r "${RELEASE_PATH}/${PACK_NAME}.zip" "Infirmary Integrated"
     elif [[ $arch == linux* ]]; then
         PACK_PATH="${SOLUTION_PATH}/Release/${PACK_NAME}.tar.gz"
         if [ -f "${PACK_PATH}" ]; then
@@ -232,11 +244,12 @@ for arch in ${ARCHITECTURES[*]}; do
         cd "${DIR_WORKING}"
         tar -czvf "${RELEASE_PATH}/${PACK_NAME}.tar.gz" "infirmary-integrated"
 
-        echo -e "${OUT_PREFIX}Creating Velopack release ${VELOPACK_PATH} for ${arch}\n"
+        echo -e "${OUT_PREFIX}Creating Velopack release ${VPK_SIMRELEASE} for ${arch}\n"
         cd "${DIR_WORKING}"
 
         vpk pack \
             --runtime "${arch}" \
+            --channel "${arch}" \
             --packId "infirmary-integrated" \
             --packVersion "${IISIM_VERSION}" \
             --packTitle "Infirmary Integrated" \
@@ -279,7 +292,7 @@ for arch in ${ARCHITECTURES[*]}; do
         cp "$OSX_SIM_INFO_PLIST" "$SIM_APP_PATH/Contents/Info.plist"
         cp "$OSX_SIM_ICON_PATH" "$SIM_APP_PATH/Contents/Resources/$OSX_SIM_ICON_FILE"
 
-        mv "${DIR_WORKING}/infirmary-integrated/infirmary-integrated"/* "$SIM_APP_PATH/Contents/MacOS"
+        mv "${DIR_WORKING}/infirmary-integrated"/* "$SIM_APP_PATH/Contents/MacOS"
 
 
         # ####
