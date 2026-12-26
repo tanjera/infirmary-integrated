@@ -326,10 +326,10 @@ namespace IISIM {
             selected = cmbIPPMPacingMode.SelectedIndex;
 
             icIPPMPacingMode.Clear ();
-            foreach (IPPMModes.Values v in Enum.GetValues (typeof (IPPMModes.Values)))
+            foreach (ImplantedPacemakerModes.Values v in Enum.GetValues (typeof (ImplantedPacemakerModes.Values)))
                 icIPPMPacingMode.Add (new ComboBoxItem () {
                     Tag = v.ToString (),
-                    Content = Instance?.Language?.Localize (IPPMModes.LookupString (v))
+                    Content = Instance?.Language?.Localize (ImplantedPacemakerModes.LookupString (v))
                 });
             cmbIPPMPacingMode.SelectedIndex = selected;
 
@@ -339,10 +339,10 @@ namespace IISIM {
             selected = cmbIPPMSensingMode.SelectedIndex;
 
             icIPPMSensingMode.Clear ();
-            foreach (IPPMModes.Values v in Enum.GetValues (typeof (IPPMModes.Values)))
+            foreach (ImplantedPacemakerModes.Values v in Enum.GetValues (typeof (ImplantedPacemakerModes.Values)))
                 icIPPMSensingMode.Add (new ComboBoxItem () {
                     Tag = v.ToString (),
-                    Content = Instance?.Language?.Localize (IPPMModes.LookupString (v))
+                    Content = Instance?.Language?.Localize (ImplantedPacemakerModes.LookupString (v))
                 });
             cmbIPPMSensingMode.SelectedIndex = selected;
             
@@ -351,10 +351,10 @@ namespace IISIM {
             selected = cmbIPPMResponseMode.SelectedIndex;
 
             icIPPMResponseMode.Clear ();
-            foreach (IPPMResponseModes.Values v in Enum.GetValues (typeof (IPPMResponseModes.Values)))
+            foreach (ImplantedPacemakerResponseModes.Values v in Enum.GetValues (typeof (ImplantedPacemakerResponseModes.Values)))
                 icIPPMResponseMode.Add (new ComboBoxItem () {
                     Tag = v.ToString (),
-                    Content = Instance?.Language?.Localize (IPPMResponseModes.LookupString (v))
+                    Content = Instance?.Language?.Localize (ImplantedPacemakerResponseModes.LookupString (v))
                 });
             cmbIPPMResponseMode.SelectedIndex = selected;
             
@@ -1454,17 +1454,17 @@ namespace IISIM {
                 (double)(this.GetControl<NumericUpDown> ("numDiastolicAmplitude")?.Value ?? 1m),
 
                 // Cardiac Profile
-                (IPPMModes.Values)(Enum.GetValues (typeof (IPPMModes.Values)).GetValue (
+                (ImplantedPacemakerModes.Values)(Enum.GetValues (typeof (ImplantedPacemakerModes.Values)).GetValue (
                                           comboIPPMPacingMode.SelectedIndex < 0 ? 0 : comboIPPMPacingMode.SelectedIndex)
-                                      ?? IPPMModes.Values.Off),
+                                      ?? ImplantedPacemakerModes.Values.Off),
                 
-                (IPPMModes.Values)(Enum.GetValues (typeof (IPPMModes.Values)).GetValue (
+                (ImplantedPacemakerModes.Values)(Enum.GetValues (typeof (ImplantedPacemakerModes.Values)).GetValue (
                                        comboIPPMSensingMode.SelectedIndex < 0 ? 0 : comboIPPMSensingMode.SelectedIndex)
-                                   ?? IPPMModes.Values.Off),
+                                   ?? ImplantedPacemakerModes.Values.Off),
                 
-                (IPPMResponseModes.Values)(Enum.GetValues (typeof (IPPMResponseModes.Values)).GetValue (
+                (ImplantedPacemakerResponseModes.Values)(Enum.GetValues (typeof (ImplantedPacemakerResponseModes.Values)).GetValue (
                                        comboIPPMResponseMode.SelectedIndex < 0 ? 0 : comboIPPMResponseMode.SelectedIndex)
-                                   ?? IPPMResponseModes.Values.Off),
+                                   ?? ImplantedPacemakerResponseModes.Values.Off),
                 (int)(this.GetControl<NumericUpDown> ("numIPPMSetRate")?.Value ?? 60),
                 (int)(this.GetControl<NumericUpDown> ("numIPPMCaptureAtrial")?.Value ?? 100),
                 (int)(this.GetControl<NumericUpDown> ("numIPPMCaptureVentricular")?.Value ?? 100),
@@ -1657,14 +1657,14 @@ namespace IISIM {
                     _applyBuffer.SystolicAmplitude,
                     _applyBuffer.DiastolicAmplitude,
                     
-                    _applyBuffer.IPPMPacingMode.Value,
-                    _applyBuffer.IPPMSensingMode.Value,
-                    _applyBuffer.IPPMResponseMode.Value,
-                    _applyBuffer.IPPMSetRate,
-                    _applyBuffer.IPPMCaptureAtrial,
-                    _applyBuffer.IPPMCaptureVentricular,
+                    _applyBuffer.ImplantedPacemakerPacingMode.Value,
+                    _applyBuffer.ImplantedPacemakerSensingMode.Value,
+                    _applyBuffer.ImplantedPacemakerResponseMode.Value,
+                    _applyBuffer.ImplantedPacemakerSetRate,
+                    _applyBuffer.ImplantedPacemakerCaptureAtrial,
+                    _applyBuffer.ImplantedPacemakerCaptureVentricular,
 
-                    _applyBuffer.TCPCaptureThreshold,
+                    _applyBuffer.TranscutaneousPacemakerCaptureThreshold,
                     
                     _applyBuffer.PulsusParadoxus,
                     _applyBuffer.PulsusAlternans,
@@ -1777,14 +1777,14 @@ namespace IISIM {
                     this.GetControl<NumericUpDown> ("numDiastolicAmplitude").Value = (decimal)(p.DiastolicAmplitude ?? 1d);
 
                     // Cardiac profile
-                    this.GetControl<ComboBox> ("comboIPPMPacingMode").SelectedIndex = (int)p.IPPMPacingMode.Value;
-                    this.GetControl<ComboBox> ("comboIPPMSensingMode").SelectedIndex = (int)p.IPPMSensingMode.Value;
-                    this.GetControl<ComboBox> ("comboIPPMResponseMode").SelectedIndex = (int)p.IPPMResponseMode.Value;
-                    this.GetControl<NumericUpDown> ("numIPPMSetRate").Value = p.IPPMSetRate;
-                    this.GetControl<NumericUpDown> ("numIPPMCaptureAtrial").Value = p.IPPMCaptureAtrial;
-                    this.GetControl<NumericUpDown> ("numIPPMCaptureVentricular").Value = p.IPPMCaptureVentricular;
+                    this.GetControl<ComboBox> ("comboIPPMPacingMode").SelectedIndex = (int)p.ImplantedPacemakerPacingMode.Value;
+                    this.GetControl<ComboBox> ("comboIPPMSensingMode").SelectedIndex = (int)p.ImplantedPacemakerSensingMode.Value;
+                    this.GetControl<ComboBox> ("comboIPPMResponseMode").SelectedIndex = (int)p.ImplantedPacemakerResponseMode.Value;
+                    this.GetControl<NumericUpDown> ("numIPPMSetRate").Value = p.ImplantedPacemakerSetRate;
+                    this.GetControl<NumericUpDown> ("numIPPMCaptureAtrial").Value = p.ImplantedPacemakerCaptureAtrial;
+                    this.GetControl<NumericUpDown> ("numIPPMCaptureVentricular").Value = p.ImplantedPacemakerCaptureVentricular;
                     
-                    this.GetControl<NumericUpDown> ("numTCPCaptureThreshold").Value = p.TCPCaptureThreshold;
+                    this.GetControl<NumericUpDown> ("numTCPCaptureThreshold").Value = p.TranscutaneousPacemakerCaptureThreshold;
                     
                     this.GetControl<CheckBox> ("chkPulsusParadoxus").IsChecked = p.PulsusParadoxus;
                     this.GetControl<CheckBox> ("chkPulsusAlternans").IsChecked = p.PulsusAlternans;

@@ -333,7 +333,8 @@ namespace II.Rhythm {
             lock (LockEvents) {
                 if (Events is not null) {
                     for (int i = Events.Count - 1; i >= 0; i--) {
-                        if (Events [i].X > (Length * _forwardBuffer * 1.5))
+                        // Events are singular points in time; can forego the grace period coefficient
+                        if (Events [i].X > (Length * _forwardBuffer))
                             Events.RemoveAt (i);
                     }
                 }

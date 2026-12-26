@@ -6,14 +6,14 @@
 using System;
 
 namespace II {
-    public class IPPMModes {
+    public class ImplantedPacemakerModes {
         public Values Value;
 
-        public IPPMModes (Values v) {
+        public ImplantedPacemakerModes (Values v) {
             Value = v;
         }
 
-        public IPPMModes () {
+        public ImplantedPacemakerModes () {
             Value = Values.Off;
         }
 
@@ -32,14 +32,14 @@ namespace II {
         }
     }
     
-    public class IPPMResponseModes {
+    public class ImplantedPacemakerResponseModes {
         public Values Value;
 
-        public IPPMResponseModes (Values v) {
+        public ImplantedPacemakerResponseModes (Values v) {
             Value = v;
         }
 
-        public IPPMResponseModes () {
+        public ImplantedPacemakerResponseModes () {
             Value = Values.Off;
         }
 

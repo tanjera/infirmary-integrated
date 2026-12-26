@@ -130,11 +130,11 @@ namespace IISE.Windows {
                 foreach (PulmonaryArteryRhythms.Values v in Enum.GetValues (typeof (PulmonaryArteryRhythms.Values)))
                     pulmonaryRhythms.Add (Instance.Language.Localize(PulmonaryArteryRhythms.LookupString (v)) ?? "");
 
-                foreach (IPPMModes.Values v in Enum.GetValues (typeof (IPPMModes.Values)))
-                    ippmModes.Add (Instance.Language.Localize(IPPMModes.LookupString (v)) ?? "");
+                foreach (ImplantedPacemakerModes.Values v in Enum.GetValues (typeof (ImplantedPacemakerModes.Values)))
+                    ippmModes.Add (Instance.Language.Localize(ImplantedPacemakerModes.LookupString (v)) ?? "");
                 
-                foreach (IPPMResponseModes.Values v in Enum.GetValues (typeof (IPPMResponseModes.Values)))
-                    ippmResponseModes.Add (Instance.Language.Localize(IPPMResponseModes.LookupString (v)) ?? "");
+                foreach (ImplantedPacemakerResponseModes.Values v in Enum.GetValues (typeof (ImplantedPacemakerResponseModes.Values)))
+                    ippmResponseModes.Add (Instance.Language.Localize(ImplantedPacemakerResponseModes.LookupString (v)) ?? "");
                 
                 foreach (Cardiac_Axes.Values v in Enum.GetValues (typeof (Cardiac_Axes.Values)))
                     cardiacAxes.Add (Instance.Language.Localize(Cardiac_Axes.LookupString (v)) ?? "");
@@ -241,11 +241,11 @@ namespace IISE.Windows {
             penmPACatheterRhythm.Init (PropertyEnum.Keys.PACatheter_Rhythms,
                 Enum.GetNames (typeof (PulmonaryArteryRhythms.Values)), pulmonaryRhythms);
             penmIPPMPacingMode.Init (PropertyEnum.Keys.IPPMPacingMode,
-                Enum.GetNames (typeof (IPPMModes.Values)), ippmModes);
+                Enum.GetNames (typeof (ImplantedPacemakerModes.Values)), ippmModes);
             penmIPPMSensingMode.Init (PropertyEnum.Keys.IPPMSensingMode,
-                Enum.GetNames (typeof (IPPMModes.Values)), ippmModes);
+                Enum.GetNames (typeof (ImplantedPacemakerModes.Values)), ippmModes);
             penmIPPMResponseMode.Init (PropertyEnum.Keys.IPPMResponseMode,
-                Enum.GetNames (typeof (IPPMResponseModes.Values)), ippmResponseModes);
+                Enum.GetNames (typeof (ImplantedPacemakerResponseModes.Values)), ippmResponseModes);
             penmCardiacAxis.Init (PropertyEnum.Keys.Cardiac_Axis,
                 Enum.GetNames (typeof (Cardiac_Axes.Values)), cardiacAxes);
             penmFetalHeartRhythm.Init (PropertyEnum.Keys.FetalHeart_Rhythms,
@@ -256,9 +256,9 @@ namespace IISE.Windows {
             pintSPO2.Init (PropertyInt.Keys.SPO2, 2, 0, 100);
             pintICP.Init (PropertyInt.Keys.ICP, 1, -100, 100);
             pintIAP.Init (PropertyInt.Keys.IAP, 1, -100, 100);
-            pintIPPMSetRate.Init (PropertyInt.Keys.IPPMSetRate, 5, 0, 200);
-            pintIPPMCaptureAtrial.Init (PropertyInt.Keys.IPPMCaptureAtrial, 5, 0, 100);
-            pintIPPMCaptureVentricular.Init (PropertyInt.Keys.IPPMCaptureVentricular, 5, 0, 100);
+            pintIPPMSetRate.Init (PropertyInt.Keys.ImplantedPacemakerSetRate, 5, 0, 200);
+            pintIPPMCaptureAtrial.Init (PropertyInt.Keys.ImplantedPacemakerCaptureAtrial, 5, 0, 100);
+            pintIPPMCaptureVentricular.Init (PropertyInt.Keys.ImplantedPacemakerCaptureVentricular, 5, 0, 100);
             pintTCPCaptureThreshold.Init (PropertyInt.Keys.PacerIPPMCapture, 5, 0, 200);
             pintETCO2.Init (PropertyInt.Keys.ETCO2, 2, 0, 100);
             pintCVP.Init (PropertyInt.Keys.CVP, 1, -100, 100);
@@ -351,11 +351,11 @@ namespace IISE.Windows {
                     case PropertyInt.Keys.ICP: Physiology.ICP = e.Value; break;
                     case PropertyInt.Keys.IAP: Physiology.IAP = e.Value; break;
                     
-                    case PropertyInt.Keys.IPPMSetRate: Physiology.IPPMSetRate = e.Value; break;
-                    case PropertyInt.Keys.IPPMCaptureAtrial: Physiology.IPPMCaptureAtrial = e.Value; break;
-                    case PropertyInt.Keys.IPPMCaptureVentricular: Physiology.IPPMCaptureVentricular = e.Value; break;
+                    case PropertyInt.Keys.ImplantedPacemakerSetRate: Physiology.ImplantedPacemakerSetRate = e.Value; break;
+                    case PropertyInt.Keys.ImplantedPacemakerCaptureAtrial: Physiology.ImplantedPacemakerCaptureAtrial = e.Value; break;
+                    case PropertyInt.Keys.ImplantedPacemakerCaptureVentricular: Physiology.ImplantedPacemakerCaptureVentricular = e.Value; break;
                     
-                    case PropertyInt.Keys.TCPCaptureThreshold: Physiology.TCPCaptureThreshold = e.Value; break;
+                    case PropertyInt.Keys.TranscutaneousPacemakerCaptureThreshold: Physiology.TranscutaneousPacemakerCaptureThreshold = e.Value; break;
                     
                     case PropertyInt.Keys.FHR: Physiology.FetalHR = e.Value; break;
                     case PropertyInt.Keys.ObstetricFHRVariability: Physiology.ObstetricFetalRateVariability = e.Value; break;
@@ -406,15 +406,15 @@ namespace IISE.Windows {
                     default: break;
 
                     case PropertyEnum.Keys.IPPMPacingMode:
-                        Physiology.IPPMPacingMode.Value = (IPPMModes.Values)Enum.Parse (typeof (IPPMModes.Values), e.Value);
+                        Physiology.ImplantedPacemakerPacingMode.Value = (ImplantedPacemakerModes.Values)Enum.Parse (typeof (ImplantedPacemakerModes.Values), e.Value);
                         break;
                     
                     case PropertyEnum.Keys.IPPMSensingMode:
-                        Physiology.IPPMSensingMode.Value = (IPPMModes.Values)Enum.Parse (typeof (IPPMModes.Values), e.Value);
+                        Physiology.ImplantedPacemakerSensingMode.Value = (ImplantedPacemakerModes.Values)Enum.Parse (typeof (ImplantedPacemakerModes.Values), e.Value);
                         break;
                     
                     case PropertyEnum.Keys.IPPMResponseMode:
-                        Physiology.IPPMResponseMode.Value = (IPPMResponseModes.Values)Enum.Parse (typeof (IPPMResponseModes.Values), e.Value);
+                        Physiology.ImplantedPacemakerResponseMode.Value = (ImplantedPacemakerResponseModes.Values)Enum.Parse (typeof (ImplantedPacemakerResponseModes.Values), e.Value);
                         break;
                     
                     case PropertyEnum.Keys.Cardiac_Axis:
@@ -708,9 +708,9 @@ namespace IISE.Windows {
                 await penmRespiratoryRhythms.Set ((int)Physiology.RespiratoryRhythm.Value);
                 await penmPACatheterRhythm.Set ((int)Physiology.PulmonaryArteryPlacement.Value);
                 
-                await penmIPPMPacingMode.Set ((int)Physiology.IPPMPacingMode.Value);
-                await penmIPPMSensingMode.Set ((int)Physiology.IPPMSensingMode.Value);
-                await penmIPPMResponseMode.Set ((int)Physiology.IPPMResponseMode.Value);
+                await penmIPPMPacingMode.Set ((int)Physiology.ImplantedPacemakerPacingMode.Value);
+                await penmIPPMSensingMode.Set ((int)Physiology.ImplantedPacemakerSensingMode.Value);
+                await penmIPPMResponseMode.Set ((int)Physiology.ImplantedPacemakerResponseMode.Value);
                 
                 await penmCardiacAxis.Set ((int)Physiology.CardiacAxis.Value);
                 await penmFetalHeartRhythm.Set ((int)Physiology.ObstetricFetalHeartRhythm.Value);
@@ -723,11 +723,11 @@ namespace IISE.Windows {
                 await pintICP.Set (Physiology.VitalSignsSettings.ICP);
                 await pintIAP.Set (Physiology.VitalSignsSettings.IAP);
                 
-                await pintIPPMSetRate.Set (Physiology.IPPMSetRate);
-                await pintIPPMCaptureAtrial.Set (Physiology.IPPMCaptureAtrial);
-                await pintIPPMCaptureVentricular.Set (Physiology.IPPMCaptureVentricular);
+                await pintIPPMSetRate.Set (Physiology.ImplantedPacemakerSetRate);
+                await pintIPPMCaptureAtrial.Set (Physiology.ImplantedPacemakerCaptureAtrial);
+                await pintIPPMCaptureVentricular.Set (Physiology.ImplantedPacemakerCaptureVentricular);
                 
-                await pintTCPCaptureThreshold.Set (Physiology.TCPCaptureThreshold);
+                await pintTCPCaptureThreshold.Set (Physiology.TranscutaneousPacemakerCaptureThreshold);
                 
                 await pintFHR.Set (Physiology.VitalSignsSettings.FetalHR);
                 await pintFHRVariability.Set (Physiology.ObstetricFetalRateVariability);

@@ -631,8 +631,8 @@ namespace IISIM {
             => MoveNumeric (req, 1);
 
         
-        private void UpdatePacemaker () {
-            _ = Instance?.Physiology?.Pacemaker (Mode == Modes.Pacer, PacerRate, PacerEnergy);
+        private void UpdateTranscutaneousPacemaker () {
+            _ = Instance?.Physiology?.TranscutaneousPacemaker (Mode == Modes.Pacer, PacerRate, PacerEnergy);
         }
 
         private void IterateAutoScale () {
@@ -651,7 +651,7 @@ namespace IISIM {
 
         private void ButtonDefib_Click (object s, RoutedEventArgs e) {
             Mode = Modes.Defib;
-            UpdatePacemaker ();
+            UpdateTranscutaneousPacemaker ();
             UpdateInterface ();
         }
 
@@ -744,14 +744,14 @@ namespace IISIM {
         private void ButtonSync_Click (object s, RoutedEventArgs e) {
             Analyze = AnalyzeStates.Inactive;
             Mode = (Mode != Modes.Sync ? Modes.Sync : Modes.Defib);
-            UpdatePacemaker ();
+            UpdateTranscutaneousPacemaker ();
             UpdateInterface ();
         }
 
         private void ButtonPacer_Click (object s, RoutedEventArgs e) {
             Analyze = AnalyzeStates.Inactive;
             Mode = (Mode != Modes.Pacer ? Modes.Pacer : Modes.Defib);
-            UpdatePacemaker ();
+            UpdateTranscutaneousPacemaker ();
             UpdateInterface ();
         }
 
@@ -760,7 +760,7 @@ namespace IISIM {
                 return;
 
             PacerRate = II.Math.Clamp (PacerRate - 5, 0, 200);
-            UpdatePacemaker ();
+            UpdateTranscutaneousPacemaker ();
             UpdateInterface ();
         }
 
@@ -769,7 +769,7 @@ namespace IISIM {
                 return;
 
             PacerRate = II.Math.Clamp (PacerRate + 5, 0, 200);
-            UpdatePacemaker ();
+            UpdateTranscutaneousPacemaker ();
             UpdateInterface ();
         }
 
@@ -778,7 +778,7 @@ namespace IISIM {
                 return;
 
             PacerEnergy = II.Math.Clamp (PacerEnergy - 5, 0, 200);
-            UpdatePacemaker ();
+            UpdateTranscutaneousPacemaker ();
             UpdateInterface ();
         }
 
@@ -787,12 +787,12 @@ namespace IISIM {
                 return;
 
             PacerEnergy = II.Math.Clamp (PacerEnergy + 5, 0, 200);
-            UpdatePacemaker ();
+            UpdateTranscutaneousPacemaker ();
             UpdateInterface ();
         }
 
         private void ButtonPacePause_Click (object s, RoutedEventArgs e)
-            => _ = Instance?.Physiology?.PacemakerPause ();
+            => _ = Instance?.Physiology?.TranscutaneousPacemakerPause ();
 
         
         private void UpdateSettings () {
