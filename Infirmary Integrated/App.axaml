@@ -8,6 +8,8 @@
     <SolidColorBrush x:Key="SystemRegionBrush" Color="#f2f2f2" />
     <SolidColorBrush x:Key="ThemeBorderBrush" Color="#D0D0D0" />
     <SolidColorBrush x:Key="ThemeLinkBrush" Color="#1976D2" />
+    <SolidColorBrush x:Key="AdvisoryBackgroundBrush" Color="#FFFBEB" />
+    <SolidColorBrush x:Key="AdvisoryBorderBrush" Color="#F59E0B" />
   </Application.Resources>
   <Application.Styles>
     <FluentTheme>

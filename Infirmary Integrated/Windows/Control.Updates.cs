@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
@@ -14,6 +15,8 @@ namespace IISIM {
 
 	public partial class Control {
 		private NotificationOptions? _updateNotification;
+        
+        public static readonly string UrlDownloadInfirmary = "https://www.infirmary-integrated.com/?page_id=15";
 
 		internal static bool ShouldShowUpdate (bool available, bool manual, II.Settings.Instance settings, Action save, DateTime now) {
 			if (manual)
@@ -152,7 +155,54 @@ namespace IISIM {
 		private string Localize (string key) =>
 			Instance?.Language.Localize (key) ?? String.Empty;
 
-		/// <summary>
+        public async Task InitUpgrade () {
+            // Attempt Velopack updgrade path first
+            if (!VelopackEnabled) {
+                await InitUpgradeLegacy ();
+                return;
+            }
+            
+            try {
+                _veloUpdateManager ??= new UpdateManager (II.Settings.Instance.VelopackFeedUrl);
+
+                if (!_veloUpdateManager.IsInstalled) 
+                    await InitUpgradeLegacy ();
+                else
+                    await InitUpgradeVelopack ();
+                
+            } catch (Exception ex) {
+                await InitUpgradeLegacy ();
+                Debug.WriteLine ($"Velopack startup update check failed: {ex.Message}");
+            }
+        }
+
+        public async Task InitUpgradeLegacy () {
+            // Newer version available? Check Server, populate status bar, prompt user for upgrade
+            if (Instance?.Server == null)
+                return;
+                
+            App app = Instance!;
+            
+            string available = await app.Server?.Get_LatestVersion ()! ?? "0.0.0";
+            string version = Assembly.GetExecutingAssembly ()?.GetName ()?.Version?.ToString (3) ?? "0.0.0";
+            bool upgrade = Utility.IsNewerVersion (version, available);
+
+            if (Instance.Settings.MuteUpgrade) {
+                if (DateTime.Compare (Instance.Settings.MuteUpgradeDate,
+                        DateTime.Now - new TimeSpan (30, 0, 0, 0)) < 0) {
+                    Instance.Settings.MuteUpgrade = false; // Reset the notification mute every 30 days
+                    Instance.Settings.Save ();
+                } else {
+                    // Mutes update popup notification
+                    return;
+                }
+            }
+            
+            if (upgrade)
+                await PresentUpdate (app, () => InterOp.OpenBrowser(UrlDownloadInfirmary));
+        }
+
+        /// <summary>
 		/// Velopack update check at startup. Performs a silent check, applies mute handling,
 		/// and shows a notification card when an update is available.
 		/// </summary>

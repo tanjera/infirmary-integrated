@@ -159,8 +159,8 @@
     </Style>
 	  
 	  <Style Selector="Label.advisory">
-		  <Setter Property="Background" Value="#FFFBEB" />
-		  <Setter Property="BorderBrush" Value="#F59E0B" />
+		  <Setter Property="Background" Value="{DynamicResource AdvisoryBackgroundBrush}" />
+		  <Setter Property="BorderBrush" Value="{DynamicResource AdvisoryBorderBrush}" />
 		  <Setter Property="BorderThickness" Value="1" />
 		  <Setter Property="CornerRadius" Value="6" />
 		  <Setter Property="Padding" Value="12,8" />

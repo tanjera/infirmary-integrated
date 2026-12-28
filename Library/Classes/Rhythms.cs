@@ -17,6 +17,7 @@ namespace II {
 
         public bool AberrantBeat = false;           // Signals for aberrancy in rhythm generation
         public bool AlternansBeat = false;          // Signals for switching in pulsus alternans
+        public bool RefractoryPeriod = false;           // Signal for refractory period (QRS->T)
 
         public CardiacRhythms (Values v) {
             Value = v;

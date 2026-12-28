@@ -20,7 +20,6 @@ namespace II.Server {
     public partial class Server {
         public Timer? TimerSimulation;
         
-        
         public enum ServerResponse {
             NA,
             Success,
@@ -35,6 +34,25 @@ namespace II.Server {
         public static string FormatForPHP (string inc)
             => inc.Replace ("#", "_").Replace ("$", "_");
 
+        public async Task<string> Get_LatestVersion () {
+            string version = "0.0";
+            HttpClient hc = new ();
+
+            try {
+                string resp = await hc.GetStringAsync ("http://server.infirmary-integrated.com/version.php");
+
+                using (StringReader sr = new (resp)) {
+                    version = (await sr.ReadLineAsync ())?.Trim () ?? "0.0";
+                }
+
+                hc.Dispose ();
+            } catch {
+                hc.Dispose ();
+            }
+
+            return version;
+        }
+        
         public async Task<(ServerResponse, Scenario.Step?)> Get_StepMirror (Mirror m) {
             HttpClient hc = new ();
 

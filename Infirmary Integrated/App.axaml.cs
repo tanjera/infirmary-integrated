@@ -153,6 +153,12 @@ namespace IISIM {
 
             if (Resources ["ThemeLinkBrush"] is Avalonia.Media.SolidColorBrush link)
                 link.Color = light ? Avalonia.Media.Color.Parse ("#1976D2") : Avalonia.Media.Color.Parse ("#64B5F6");
+
+            if (Resources ["AdvisoryBackgroundBrush"] is Avalonia.Media.SolidColorBrush advisoryBackground)
+                advisoryBackground.Color = light ? Avalonia.Media.Color.Parse ("#FFFBEB") : Avalonia.Media.Color.Parse ("#422006");
+
+            if (Resources ["AdvisoryBorderBrush"] is Avalonia.Media.SolidColorBrush advisoryBorder)
+                advisoryBorder.Color = Avalonia.Media.Color.Parse ("#F59E0B");   // Saturated amber reads well on both light and dark
         }
         
         public void OnMenuAbout_Click (object sender, EventArgs e) {

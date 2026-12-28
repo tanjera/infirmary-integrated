@@ -116,7 +116,7 @@ namespace IISIM {
                 if (Instance?.AudioLib is null)
                     await MessageAudioUnavailable ();
 
-                await InitUpgradeVelopack ();
+                await InitUpgrade ();
             });
 
         }

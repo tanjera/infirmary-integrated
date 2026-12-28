@@ -101,6 +101,7 @@ namespace II {
         public int TimerObstetricMultiplier = 1;
 
         private readonly Timer _timerCardiacBaseline = new (),
+                        _timerCardiacRefractoryPeriod = new (),
                         _timerCardiacAtrialElectric = new (),
                         _timerCardiacVentricularElectric = new (),
                         _timerCardiacAtrialMechanical = new (),
@@ -112,6 +113,8 @@ namespace II {
                         _timerImplantedPacemakerBaseline = new (),
                         _timerImplantedPacemakerAtrial = new (),
                         _timerImplantedPacemakerVentricular = new (),
+                        _timerImplantedPacemakerAtrialSensing = new (),
+                        _timerImplantedPacemakerVentricularSensing = new (),
                         
                         // Transcutaneous pacing (TCP)
                         _timerTranscutaneousPacemakerBaseline = new (),
@@ -273,6 +276,7 @@ namespace II {
             Task.WaitAny(UnsubscribePhysiologyEvent());
 
             _timerCardiacBaseline.Dispose ();
+            _timerCardiacRefractoryPeriod.Dispose ();
             _timerCardiacAtrialElectric.Dispose ();
             _timerCardiacVentricularElectric.Dispose ();
             _timerCardiacAtrialMechanical.Dispose ();
@@ -283,6 +287,8 @@ namespace II {
             _timerImplantedPacemakerBaseline.Dispose();
             _timerImplantedPacemakerAtrial.Dispose ();
             _timerImplantedPacemakerVentricular.Dispose ();
+            _timerImplantedPacemakerAtrialSensing.Dispose ();
+            _timerImplantedPacemakerVentricularSensing.Dispose ();
             
             _timerTranscutaneousPacemakerBaseline.Dispose ();
             
@@ -654,6 +660,7 @@ namespace II {
              */
             
             _timerCardiacBaseline.Process ();
+            _timerCardiacRefractoryPeriod.Process ();
             _timerCardiacAtrialElectric.Process ();
             _timerCardiacVentricularElectric.Process ();
             _timerCardiacAtrialMechanical.Process ();
@@ -1159,6 +1166,7 @@ namespace II {
 
         private Task InitTimers () {
             _timerCardiacBaseline.Tick += async delegate { await OnCardiac_Baseline (); };
+            _timerCardiacRefractoryPeriod.Tick += async delegate { await OnCardiac_RefractoryPeriod (); };
             _timerCardiacAtrialElectric.Tick += async delegate { await OnCardiac_Atrial_Electric (); };
             _timerCardiacVentricularElectric.Tick += async delegate { await OnCardiac_Ventricular_Electric (); };
             _timerCardiacAtrialMechanical.Tick += async delegate { await OnCardiac_Atrial_Mechanical (); };
@@ -1169,6 +1177,8 @@ namespace II {
             _timerImplantedPacemakerBaseline.Tick += async delegate { await OnImplantedPacemakerBaseline (); };
             _timerImplantedPacemakerAtrial.Tick += async delegate { await OnImplantedPacemakerAtrial (); };
             _timerImplantedPacemakerVentricular.Tick += async delegate { await OnImplantedPacemakerVentricular (); };
+            _timerImplantedPacemakerAtrialSensing.Tick += async delegate { await OnImplantedPacemakerAtrialSensing (); };
+            _timerImplantedPacemakerVentricularSensing.Tick += async delegate { await OnImplantedPacemakerVentricularSensing (); };
             
             _timerTranscutaneousPacemakerBaseline.Tick += async delegate { await OnTranscutaneousPacemakerBaseline (); };
 
@@ -1192,6 +1202,7 @@ namespace II {
 
         private async Task ResetStartTimers_Cardiac () {
             await _timerCardiacBaseline.ResetStart ((int)(GetHRInterval * 1000d));
+            await _timerCardiacRefractoryPeriod.Stop ();
             await _timerCardiacAtrialElectric.Stop ();
             await _timerCardiacVentricularElectric.Stop ();
             await _timerCardiacAtrialMechanical.Stop ();
@@ -1233,6 +1244,7 @@ namespace II {
 
         private async Task StopTimers_Cardiac () {
             await _timerCardiacBaseline.Stop ();
+            await _timerCardiacRefractoryPeriod.Stop ();
             await _timerCardiacAtrialElectric.Stop ();
             await _timerCardiacVentricularElectric.Stop ();
             await _timerCardiacAtrialMechanical.Stop ();
@@ -1242,6 +1254,8 @@ namespace II {
             
             await _timerImplantedPacemakerBaseline.Stop ();
             await _timerImplantedPacemakerVentricular.Stop ();
+            await _timerImplantedPacemakerAtrialSensing.Stop ();
+            await _timerImplantedPacemakerVentricularSensing.Stop ();
             
             await _timerTranscutaneousPacemakerBaseline.Stop ();
         }
@@ -1294,6 +1308,8 @@ namespace II {
         private async Task StartImplantedPacemaker () {
             if (!_timerImplantedPacemakerBaseline.IsRunning && ImplantedPacemakerSetRate > 0)
                 await _timerImplantedPacemakerBaseline.ResetStart ((int)((60d / ImplantedPacemakerSetRate) * 1000));
+            else if (_timerImplantedPacemakerBaseline.IsRunning && ImplantedPacemakerSetRate > 0)
+                await _timerImplantedPacemakerBaseline.Adjust ((int)((60d / ImplantedPacemakerSetRate) * 1000));
         }
 
         private async Task StopImplantedPacemaker  () {
@@ -1347,24 +1363,24 @@ namespace II {
             bool inhibit = false;
             int atrioVentricularDelay = 160;
             
-            if (ImplantedPacemakerSensingMode.Value == ImplantedPacemakerModes.Values.Atrial
-                || ImplantedPacemakerSensingMode.Value == ImplantedPacemakerModes.Values.Dual) {
+            if ((ImplantedPacemakerSensingMode.Value == ImplantedPacemakerModes.Values.Atrial
+                || ImplantedPacemakerSensingMode.Value == ImplantedPacemakerModes.Values.Dual) 
+                && (ImplantedPacemakerResponseMode.Value == ImplantedPacemakerResponseModes.Values.Inhibited
+                || ImplantedPacemakerResponseMode.Value == ImplantedPacemakerResponseModes.Values.Dual)) {
 
-                if (ImplantedPacemakerResponseMode.Value == ImplantedPacemakerResponseModes.Values.Inhibited
-                    || ImplantedPacemakerResponseMode.Value == ImplantedPacemakerResponseModes.Values.Dual) {
-                        
-                    ulong senseWindow = (_timerSimulation?.Epoch ?? 0) - (ulong)((60d / ImplantedPacemakerSetRate) * 1000);
-                    lock (ListPhysiologyEvents) {
-                        inhibit = ListPhysiologyEvents.Any (e =>
-                            e.EventType == PhysiologyEventTypes.CardiacAtrialElectric
-                            && e.Occurred >= senseWindow);
-                    }
+                // Account for timer lag with a small margin in senseWindow
+                ulong senseWindow = (_timerSimulation?.Epoch ?? 0) - (ulong)((60d / ImplantedPacemakerSetRate) * 1000 * 0.95);
+                ulong pseudoMargin = (_timerSimulation?.Epoch ?? 0) - 50;       // Allow for pseudofusion and "safety" pacing
+                lock (ListPhysiologyEvents) {
+                    inhibit = ListPhysiologyEvents.Any (e =>
+                        e.EventType == PhysiologyEventTypes.CardiacAtrialElectric
+                        && e.Occurred > senseWindow && e.Occurred < pseudoMargin);
+                }
 
-                    if (inhibit
-                        && ImplantedPacemakerResponseMode.Value == ImplantedPacemakerResponseModes.Values.Dual) {
-                        // Triggering mode (inhibits atrial pace but prepare for ventricular spike)
-                        await _timerImplantedPacemakerVentricular.ResetStart(atrioVentricularDelay);
-                    }
+                if (inhibit
+                    && ImplantedPacemakerResponseMode.Value == ImplantedPacemakerResponseModes.Values.Dual) {
+                    // Triggering mode for dual chamber pacing (inhibits atrial pace but prepare for ventricular spike)
+                    await _timerImplantedPacemakerVentricular.ResetStart(atrioVentricularDelay);
                 }
             }
 
@@ -1373,50 +1389,108 @@ namespace II {
                 && !inhibit) {
                 // Pacing mode, not inhibited: send impulse
                 await OnPhysiologyEvent (PhysiologyEventTypes.PacermakerSpike, _timerSimulation);
+             
+                if (ImplantedPacemakerPacingMode.Value == ImplantedPacemakerModes.Values.Dual) {
+                    // Start the ventricular timer for dual chamber pacing! 
+                    await _timerImplantedPacemakerVentricular.ResetStart (atrioVentricularDelay);
+                }
 
-                if (CardiacRhythm.CanPace && r.Next (0, 100) < ImplantedPacemakerCaptureAtrial) {
+                // Electrical capture?
+                if (!CardiacRhythm.RefractoryPeriod 
+                    && CardiacRhythm.CanPace 
+                    && r.Next (0, 100) < ImplantedPacemakerCaptureAtrial) {
                     await OnCardiac_Atrial_Electric ();
                     await OnPhysiologyEvent (PhysiologyEventTypes.CardiacBaseline, _timerSimulation);
                     await _timerCardiacBaseline.ResetStart ();
-
-                    if (ImplantedPacemakerSensingMode.Value != ImplantedPacemakerModes.Values.Atrial
-                        && ImplantedPacemakerSensingMode.Value != ImplantedPacemakerModes.Values.Dual) {
-                        // If sensing is enabled, the timer is reset in the Cardiac Atrial event function
-                        await _timerImplantedPacemakerAtrial.ResetStop ();
-                    }
-
-                } else {
-                    await _timerImplantedPacemakerAtrial.ResetStop();
-                }
+                } 
             }
+            
+            await _timerImplantedPacemakerAtrial.ResetStop();
+            await _timerImplantedPacemakerAtrialSensing.ResetStop();
         }
         
         private async Task OnImplantedPacemakerVentricular () {
+            Random r = new();
+            bool inhibit = false;
+            
+            if ((ImplantedPacemakerSensingMode.Value == ImplantedPacemakerModes.Values.Ventricular 
+                 || ImplantedPacemakerSensingMode.Value == ImplantedPacemakerModes.Values.Dual)
+                && (ImplantedPacemakerResponseMode.Value == ImplantedPacemakerResponseModes.Values.Inhibited
+                || ImplantedPacemakerResponseMode.Value == ImplantedPacemakerResponseModes.Values.Dual)) {
+
+                // Account for timer lag with a small margin in senseWindow
+                ulong senseWindow = (_timerSimulation?.Epoch ?? 0) - (ulong)((60d / ImplantedPacemakerSetRate) * 1000 * 0.95);
+                ulong pseudoMargin = (_timerSimulation?.Epoch ?? 0) - 50;       // Allow for pseudofusion and "safety" pacing
+                
+                lock (ListPhysiologyEvents) {
+                    inhibit = ListPhysiologyEvents.Any (e =>
+                        e.EventType == PhysiologyEventTypes.CardiacVentricularElectric
+                        && e.Occurred > senseWindow && e.Occurred < pseudoMargin);
+                }
+            }
+            
+            if ((ImplantedPacemakerPacingMode.Value == ImplantedPacemakerModes.Values.Ventricular ||
+                 ImplantedPacemakerPacingMode.Value == ImplantedPacemakerModes.Values.Dual)
+                && !inhibit) {
+                // Pacing mode, not inhibited: send impulse
+                await OnPhysiologyEvent (PhysiologyEventTypes.PacermakerSpike, _timerSimulation);
+                
+                // Electrical capture?
+                if (!CardiacRhythm.RefractoryPeriod 
+                    && CardiacRhythm.CanPace 
+                    && r.Next (0, 100) < ImplantedPacemakerCaptureVentricular) {
+                    CardiacRhythm.AberrantBeat = true;
+                    await OnCardiac_Ventricular_Electric ();
+                    CardiacRhythm.AberrantBeat = false;
+                    
+                    await OnPhysiologyEvent (PhysiologyEventTypes.CardiacBaseline, _timerSimulation);
+                    await _timerCardiacBaseline.ResetStart ();
+                } 
+            }
+            
+            await _timerImplantedPacemakerVentricular.ResetStop();
+            await _timerImplantedPacemakerVentricularSensing.ResetStop();
         }
 
+        private async Task OnImplantedPacemakerAtrialSensing () {
+            /* If the pacemaker senses it is time for triggering, regardless of whether it was from an atrial
+             * or ventricular impulse received, it should operate its normal progression (e.g. A/V pacing, if that's
+             * what it is set to, even if it only sensed a V impulse). For that reason, just trigger
+             * OnImplantedPacemakerBaseline() and let it run. 
+             */
+            
+            if (ImplantedPacemakerSensingMode.Value == ImplantedPacemakerModes.Values.Atrial
+                || ImplantedPacemakerSensingMode.Value == ImplantedPacemakerModes.Values.Dual)
+                await OnImplantedPacemakerBaseline ();
+            
+            await _timerImplantedPacemakerAtrialSensing.Stop ();
+        }
+        
+        private async Task OnImplantedPacemakerVentricularSensing () {
+            if (ImplantedPacemakerSensingMode.Value == ImplantedPacemakerModes.Values.Ventricular
+                || ImplantedPacemakerSensingMode.Value == ImplantedPacemakerModes.Values.Dual)
+                await OnImplantedPacemakerBaseline ();
+            
+            await _timerImplantedPacemakerVentricularSensing.Stop ();
+        }
 
         private async Task OnTranscutaneousPacemakerBaseline () {
             if (TranscutaneousPacemakerEnergy > 0)
                 await OnPhysiologyEvent (PhysiologyEventTypes.PacermakerSpike, _timerSimulation);
 
-            if (TranscutaneousPacemakerEnergy >= TranscutaneousPacemakerCaptureThreshold)
-                await OnTranscutaneousPacemakerTrigger ();
-
-            await StartTranscutaneousPacemaker ();                                // In case pacemaker was paused... updates .Interval
-        }
-
-        private async Task OnTranscutaneousPacemakerTrigger () {
-            // Trigger the QRS complex, then reset the heart's intrinsic timers
-            if (CardiacRhythm.CanPace) {
+            if (TranscutaneousPacemakerEnergy >= TranscutaneousPacemakerCaptureThreshold
+                && !CardiacRhythm.RefractoryPeriod && CardiacRhythm.CanPace) {
+                // Electrical capture! Trigger the QRS complex, then reset the heart's intrinsic timers
                 CardiacRhythm.AberrantBeat = true;
                 await OnCardiac_Ventricular_Electric ();
-                CardiacRhythm.AberrantBeat = false;
 
                 await OnPhysiologyEvent (PhysiologyEventTypes.CardiacBaseline, _timerSimulation);  // Triggers drawing isoelectric lines (important for a-fib/flutter)
                 await _timerCardiacBaseline.ResetStart ();                   // Resets heart's intrinsic timer, allows pacemaker overdrive modeling
             }
-        }
 
+            await StartTranscutaneousPacemaker ();                                // In case pacemaker was paused... updates .Interval
+        }
+        
         private async Task OnCardiac_Baseline () {
             await OnPhysiologyEvent (PhysiologyEventTypes.CardiacBaseline, _timerSimulation);
             await _timerCardiacBaseline.Set ((int)(GetHRInterval * 1000d));
@@ -1426,6 +1500,9 @@ namespace II {
                 await StartImplantedPacemaker ();
             else
                 await StopImplantedPacemaker ();
+
+            if (CardiacRhythm.RefractoryPeriod)
+                return;
             
             switch (CardiacRhythm.Value) {
                 default:
@@ -1571,7 +1648,12 @@ namespace II {
                     break;
             }
         }
-
+        
+        private async Task OnCardiac_RefractoryPeriod () {
+            CardiacRhythm.RefractoryPeriod = false;
+            await _timerCardiacRefractoryPeriod.Stop();
+        }
+        
         private async Task OnCardiac_Atrial_Electric () {
             await OnPhysiologyEvent (PhysiologyEventTypes.CardiacAtrialElectric, _timerSimulation);
 
@@ -1579,7 +1661,7 @@ namespace II {
             if ((ImplantedPacemakerSensingMode.Value == ImplantedPacemakerModes.Values.Atrial
                 || ImplantedPacemakerSensingMode.Value == ImplantedPacemakerModes.Values.Dual)
                 && ImplantedPacemakerSetRate > 0) {
-                await _timerImplantedPacemakerAtrial.ResetStart((int)((60d / ImplantedPacemakerSetRate) * 1000));
+                await _timerImplantedPacemakerAtrialSensing.ResetStart((int)((60d / ImplantedPacemakerSetRate) * 1000));
             }
             
             if (CardiacRhythm.HasAtrialPulse)
@@ -1652,6 +1734,17 @@ namespace II {
 
         private async Task OnCardiac_Ventricular_Electric () {
             await OnPhysiologyEvent (PhysiologyEventTypes.CardiacVentricularElectric, _timerSimulation);
+            
+            // Feed into implanted pacemaker's (IPPM) sensing capability for timely spikes
+            if ((ImplantedPacemakerSensingMode.Value == ImplantedPacemakerModes.Values.Ventricular
+                 || ImplantedPacemakerSensingMode.Value == ImplantedPacemakerModes.Values.Dual)
+                && ImplantedPacemakerSetRate > 0) {
+                await _timerImplantedPacemakerVentricularSensing.ResetStart((int)((60d / ImplantedPacemakerSetRate) * 1000));
+            }
+            
+            // Start the myocardial refractory period; account for marginal timer/draw/physiology delays in refractory interval
+            CardiacRhythm.RefractoryPeriod = true;
+            await _timerCardiacRefractoryPeriod.ResetStart ((int)(GetQTInterval * 1000 * 0.90));
 
             if (IABPActive && IABPTrigger == IABPTriggers.ECG) {
                 IABPDelayDynamic = (int)((GetHRInterval * 1000) * .34);
