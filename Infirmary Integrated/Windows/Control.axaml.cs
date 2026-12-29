@@ -598,7 +598,28 @@ namespace IISIM {
                     Instance.Physiology.PhysiologyEvent += Instance.DeviceDefib.OnPhysiologyEvent;
             });
         }
+        
+        private async Task InitDevicePacer () {
+            if (Instance is null) {
+                Debug.WriteLine ($"Null return at {this.Name}.{nameof (InitDevicePacer)}");
+                return;
+            }
 
+            await Dispatcher.UIThread.InvokeAsync (() => {
+                if (!this.IsVisible)                    // Avalonia's parent must be visible to attach a window
+                    this.Show ();
+
+                if (Instance.DevicePacer is null || Instance.DevicePacer.WindowStatus != DeviceWindow.WindowStates.Active)
+                    Instance.DevicePacer = new DevicePacer (Instance);
+
+                Instance.DevicePacer.Activate ();
+                Instance.DevicePacer.Show ();
+
+                if (Instance.Physiology is not null)
+                    Instance.Physiology.PhysiologyEvent += Instance.DevicePacer.OnPhysiologyEvent;
+            });
+        }
+        
         private async Task InitDeviceIABP () {
             if (Instance is null) {
                 Debug.WriteLine ($"Null return at {this.Name}.{nameof (InitDeviceIABP)}");
@@ -2118,6 +2139,9 @@ namespace IISIM {
         private void ButtonDeviceECG_Click (object s, RoutedEventArgs e)
             => _ = InitDeviceECG ();
 
+        private void ButtonDevicePacer_Click (object s, RoutedEventArgs e)
+            => _ = InitDevicePacer ();
+        
         private void ButtonDeviceIABP_Click (object s, RoutedEventArgs e)
             => _ = InitDeviceIABP ();
 

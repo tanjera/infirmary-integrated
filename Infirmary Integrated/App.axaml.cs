@@ -43,6 +43,7 @@ namespace IISIM {
         public DeviceMonitor? DeviceMonitor;
         public DeviceECG? DeviceECG;
         public DeviceDefib? DeviceDefib;
+        public DevicePacer? DevicePacer;
         public DeviceIABP? DeviceIABP;
         public DeviceEFM? DeviceEFM;
 

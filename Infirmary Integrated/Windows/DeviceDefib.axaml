@@ -19,31 +19,160 @@
 
     <Style Selector="Border.control" />
 
+    <!--  Generic styles first, so device-specific styles always win precedence ties  -->
     <Style Selector="Button.round">
-	  <Setter Property="Foreground" Value="Black" />
+      <Setter Property="Foreground" Value="#F3F4EF" />
       <Setter Property="HorizontalAlignment" Value="Stretch" />
       <Setter Property="VerticalAlignment" Value="Stretch" />
       <Setter Property="HorizontalContentAlignment" Value="Center" />
       <Setter Property="VerticalContentAlignment" Value="Center" />
-      <Setter Property="MinHeight" Value="50" />
-      <Setter Property="MinWidth" Value="60" />
-      <Setter Property="Margin" Value="15,8" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="MinWidth" Value="48" />
+      <Setter Property="Margin" Value="3,2" />
     </Style>
 
     <Style Selector="TextBlock.button">
       <Setter Property="HorizontalAlignment" Value="Center" />
       <Setter Property="VerticalAlignment" Value="Center" />
-      <Setter Property="FontSize" Value="20" />
+      <Setter Property="FontSize" Value="13" />
       <Setter Property="FontWeight" Value="Bold" />
-      <Setter Property="Padding" Value="10,0" />
+      <Setter Property="TextAlignment" Value="Center" />
+      <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
 
     <Style Selector="TextBlock.buttonsub">
-	    <Setter Property="Foreground" Value="Black" />
+      <Setter Property="Foreground" Value="#D5D9D5" />
       <Setter Property="HorizontalAlignment" Value="Center" />
       <Setter Property="VerticalAlignment" Value="Center" />
-      <Setter Property="FontSize" Value="16" />
+      <Setter Property="FontSize" Value="12" />
       <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="TextAlignment" Value="Center" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style Selector="Grid.device-display.lifepak">
+      <Setter Property="Background" Value="#050907" />
+    </Style>
+
+    <Style Selector="Grid.device-controls.lifepak">
+      <Setter Property="Background" Value="#283238" />
+    </Style>
+
+    <Style Selector="Grid.device-controls.classic">
+      <Setter Property="Background" Value="DarkGray" />
+    </Style>
+
+    <Style Selector="Grid.device-controls.lifepak Border.control.manual">
+      <Setter Property="Background" Value="#283238" />
+    </Style>
+    <Style Selector="Grid.device-controls.lifepak Border.control.analyze">
+      <Setter Property="Background" Value="#283238" />
+    </Style>
+    <Style Selector="Grid.device-controls.lifepak Border.control.sync">
+      <Setter Property="Background" Value="#283238" />
+    </Style>
+    <Style Selector="Grid.device-controls.lifepak Border.control.pacer">
+      <Setter Property="Background" Value="#283238" />
+    </Style>
+
+    <Style Selector="Grid.device-controls.classic Border.control.manual">
+      <Setter Property="Background" Value="White" />
+    </Style>
+    <Style Selector="Grid.device-controls.classic Border.control.analyze">
+      <Setter Property="Background" Value="LightBlue" />
+    </Style>
+    <Style Selector="Grid.device-controls.classic Border.control.sync">
+      <Setter Property="Background" Value="PaleGoldenrod" />
+    </Style>
+    <Style Selector="Grid.device-controls.classic Border.control.pacer">
+      <Setter Property="Background" Value="LightGray" />
+    </Style>
+
+    <Style Selector="Grid.device-controls.classic Button.round">
+      <Setter Property="Foreground" Value="Black" />
+      <Setter Property="MinHeight" Value="50" />
+      <Setter Property="MinWidth" Value="60" />
+      <Setter Property="Margin" Value="15,8" />
+    </Style>
+
+    <Style Selector="Grid.device-controls.lifepak Button.button-defib">
+      <Setter Property="Background" Value="#13815C" />
+    </Style>
+    <Style Selector="Grid.device-controls.lifepak Button.button-energy">
+      <Setter Property="Background" Value="#171C20" />
+    </Style>
+    <Style Selector="Grid.device-controls.lifepak Button.button-charge">
+      <Setter Property="Background" Value="#A97512" />
+    </Style>
+    <Style Selector="Grid.device-controls.lifepak Button.button-shock">
+      <Setter Property="Background" Value="#D84031" />
+    </Style>
+    <Style Selector="Grid.device-controls.lifepak Button.button-analyze">
+      <Setter Property="Background" Value="#286A91" />
+    </Style>
+    <Style Selector="Grid.device-controls.lifepak Button.button-sync">
+      <Setter Property="Background" Value="#171C20" />
+    </Style>
+    <Style Selector="Grid.device-controls.lifepak Button.button-pacer">
+      <Setter Property="Background" Value="#171C20" />
+    </Style>
+    <Style Selector="Grid.device-controls.lifepak Button.button-rate">
+      <Setter Property="Background" Value="#171C20" />
+    </Style>
+    <Style Selector="Grid.device-controls.lifepak Button.button-pacer-energy">
+      <Setter Property="Background" Value="#171C20" />
+    </Style>
+    <Style Selector="Grid.device-controls.lifepak Button.button-pause">
+      <Setter Property="Background" Value="#171C20" />
+    </Style>
+
+    <Style Selector="Grid.device-controls.lifepak Button.round">
+      <Setter Property="Padding" Value="2" />
+      <Setter Property="BorderBrush" Value="#7D8588" />
+      <Setter Property="BorderThickness" Value="2" />
+      <Setter Property="CornerRadius" Value="12" />
+    </Style>
+
+    <Style Selector="Grid.device-controls.classic Button.button-defib">
+      <Setter Property="Background" Value="LightGreen" />
+    </Style>
+    <Style Selector="Grid.device-controls.classic Button.button-energy">
+      <Setter Property="Background" Value="LightGray" />
+    </Style>
+    <Style Selector="Grid.device-controls.classic Button.button-charge">
+      <Setter Property="Background" Value="Yellow" />
+    </Style>
+    <Style Selector="Grid.device-controls.classic Button.button-shock">
+      <Setter Property="Background" Value="Red" />
+    </Style>
+    <Style Selector="Grid.device-controls.classic Button.button-analyze">
+      <Setter Property="Background" Value="Orange" />
+    </Style>
+    <Style Selector="Grid.device-controls.classic Button.button-sync">
+      <Setter Property="Background" Value="LightGray" />
+    </Style>
+    <Style Selector="Grid.device-controls.classic Button.button-pacer">
+      <Setter Property="Background" Value="BlanchedAlmond" />
+    </Style>
+    <Style Selector="Grid.device-controls.classic Button.button-rate">
+      <Setter Property="Background" Value="BlanchedAlmond" />
+    </Style>
+    <Style Selector="Grid.device-controls.classic Button.button-pacer-energy">
+      <Setter Property="Background" Value="BlanchedAlmond" />
+    </Style>
+    <Style Selector="Grid.device-controls.classic Button.button-pause">
+      <Setter Property="Background" Value="BlanchedAlmond" />
+    </Style>
+
+    <Style Selector="Grid.device-controls.classic TextBlock.button">
+      <Setter Property="Foreground" Value="Black" />
+      <Setter Property="FontSize" Value="20" />
+      <Setter Property="Padding" Value="10,0" />
+    </Style>
+
+    <Style Selector="Grid.device-controls.classic TextBlock.buttonsub">
+      <Setter Property="Foreground" Value="Black" />
+      <Setter Property="FontSize" Value="16" />
     </Style>
   </Window.Styles>
 
@@ -110,6 +239,11 @@
 	    <Separator />
         <MenuItem Name="menuToggleFullscreen" Click="MenuToggleFullscreen_Click" InputGesture="Alt+Enter" />
         <Separator />
+        <MenuItem Name="menuDeviceStyle" Header="Device Style">
+          <MenuItem Name="menuDeviceStyleClassic" Header="Classic" ToggleType="Radio" Click="MenuDeviceStyle_Classic_Click" />
+          <MenuItem Name="menuDeviceStyleLifepak" Header="Lifepak" ToggleType="Radio" IsChecked="True" Click="MenuDeviceStyle_Lifepak_Click" />
+        </MenuItem>
+        <Separator />
         <MenuItem Name="menuCloseDevice" Click="MenuClose_Click" InputGesture="Alt+F4" />
       </MenuItem>
 
@@ -130,23 +264,30 @@
     </Menu>
 
     <Grid Name="mainGrid">
-      <!--  Default layout: Horizontal (like actual IABP's), display on top, control panel on bottom  -->
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="8 *" />
-        <ColumnDefinition Width="2 *" />
-      </Grid.ColumnDefinitions>
-      <Grid.RowDefinitions>
-        <RowDefinition />
-      </Grid.RowDefinitions>
+      <Viewbox Name="lifepakView" Stretch="Uniform" StretchDirection="Both" Margin="12">
+        <Canvas Name="lifepakCanvas" Width="1200" Height="850">
+          <Border Canvas.Left="4" Canvas.Top="5" Width="1192" Height="840"
+                  Background="#D7D6D0" BorderBrush="#777976" BorderThickness="3" CornerRadius="24" />
+          <Border Canvas.Left="18" Canvas.Top="18" Width="1164" Height="810"
+                  Background="#E9E8E2" BorderBrush="#B5B4AE" BorderThickness="2" CornerRadius="17" />
+          <Border Canvas.Left="35" Canvas.Top="34" Width="620" Height="485"
+                  Background="#34393B" BorderBrush="#777B79" BorderThickness="7" CornerRadius="8" />
+          <Border Canvas.Left="669" Canvas.Top="34" Width="510" Height="540"
+                  Background="#283238" BorderBrush="#727977" BorderThickness="3" CornerRadius="8" />
+          <Border Canvas.Left="24" Canvas.Top="570" Width="1152" Height="244"
+                  Background="#D1D0C9" BorderBrush="#B6B5AF" BorderThickness="2" CornerRadius="10" />
+          <Border Canvas.Left="48" Canvas.Top="594" Width="1104" Height="3"
+                  Background="#B7B6AF" CornerRadius="2" />
 
       <!--  Display (tracings and numerics)  -->
       <Grid
 				Name="displayGrid"
-				Grid.Row="0"
-				Grid.Column="0">
-        <Grid.ColumnDefinitions>
-          <ColumnDefinition />
-        </Grid.ColumnDefinitions>
+				Canvas.Left="54"
+				Canvas.Top="54"
+				Width="582"
+				Height="444"
+				Classes="device-display lifepak"
+				ClipToBounds="True">
         <Grid.RowDefinitions>
           <RowDefinition Height="1 *" />
           <RowDefinition Height="2 *" />
@@ -159,25 +300,27 @@
       <!--  Control buttons  -->
       <Grid
 				Name="controlsGrid"
-				Grid.Row="0"
-				Grid.Column="1"
-				Background="DarkGray">
+				Canvas.Left="687"
+				Canvas.Top="55"
+				Width="262"
+				Height="500"
+				Classes="device-controls lifepak">
         <Grid.ColumnDefinitions>
           <ColumnDefinition />
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-          <RowDefinition Height="Auto" />
-          <RowDefinition Height="Auto" />
-          <RowDefinition Height="Auto" />
-          <RowDefinition Height="Auto" />
-          <RowDefinition Height="Auto" />
-          <RowDefinition Height="Auto" />
           <RowDefinition Height="*" />
-          <!--  Fills the space in the button stack  -->
-          <RowDefinition Height="Auto" />
-          <RowDefinition Height="Auto" />
-          <RowDefinition Height="Auto" />
-          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="0.4 *" />
+          <!--  Narrow spacer between the two button groups  -->
+          <RowDefinition Height="*" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
         <Border
@@ -185,30 +328,26 @@
 					Grid.Row="0"
 					Grid.RowSpan="4"
 					Grid.Column="0"
-					Background="White"
-					Classes="control" />
+					Classes="control manual" />
 
         <Border
 					Name="borderAnalyze"
 					Grid.Row="4"
 					Grid.Column="0"
-					Background="LightBlue"
-					Classes="control" />
+					Classes="control analyze" />
 
         <Border
 					Name="borderSync"
 					Grid.Row="5"
 					Grid.Column="0"
-					Background="PaleGoldenrod"
-					Classes="control" />
+					Classes="control sync" />
 
         <Border
 					Name="borderPacer"
 					Grid.Row="7"
 					Grid.RowSpan="4"
 					Grid.Column="0"
-					Background="LightGray"
-					Classes="control" />
+					Classes="control pacer" />
 
         <!--  Manual defibrillation controls  -->
 
@@ -216,8 +355,7 @@
 					Name="buttonDefib"
 					Grid.Row="0"
 					Grid.Column="0"
-					Background="LightGreen"
-					Classes="round"
+					Classes="round button-defib"
 					Click="ButtonDefib_Click">
           <TextBlock Name="btntxtDefib" Classes="button" />
         </Button>
@@ -236,8 +374,7 @@
 						Name="buttonDefibEnergyDecrease"
 						Grid.Row="0"
 						Grid.Column="0"
-						Background="LightGray"
-						Classes="round"
+						Classes="round button-energy"
 						Click="ButtonDefibEnergyDecrease_Click">
             <TextBlock Name="btntxtDefibEnergyDecrease" Classes="button" />
           </Button>
@@ -253,8 +390,7 @@
 						Name="buttonDefibEnergyIncrease"
 						Grid.Row="0"
 						Grid.Column="2"
-						Background="LightGray"
-						Classes="round"
+						Classes="round button-energy"
 						Click="ButtonDefibEnergyIncrease_Click">
             <TextBlock Name="btntxtDefibEnergyIncrease" Classes="button" />
           </Button>
@@ -264,8 +400,7 @@
 					Name="buttonCharge"
 					Grid.Row="2"
 					Grid.Column="0"
-					Background="Yellow"
-					Classes="round"
+					Classes="round button-charge"
 					Click="ButtonCharge_Click">
           <TextBlock Name="btntxtCharge" Classes="button" />
         </Button>
@@ -274,8 +409,7 @@
 					Name="buttonShock"
 					Grid.Row="3"
 					Grid.Column="0"
-					Background="Red"
-					Classes="round defib"
+					Classes="round defib button-shock"
 					Click="ButtonShock_Click">
           <TextBlock Name="btntxtShock" Classes="button" />
         </Button>
@@ -286,8 +420,7 @@
 					Name="buttonAnalyze"
 					Grid.Row="4"
 					Grid.Column="0"
-					Background="Orange"
-					Classes="round"
+					Classes="round button-analyze"
 					Click="ButtonAnalyze_Click">
           <TextBlock Name="btntxtAnalyze" Classes="button" />
         </Button>
@@ -296,8 +429,7 @@
 					Name="buttonSync"
 					Grid.Row="5"
 					Grid.Column="0"
-					Background="LightGray"
-					Classes="round"
+					Classes="round button-sync"
 					Click="ButtonSync_Click">
           <TextBlock Name="btntxtSync" Classes="button" />
         </Button>
@@ -308,8 +440,7 @@
 					Name="buttonPacer"
 					Grid.Row="7"
 					Grid.Column="0"
-					Background="BlanchedAlmond"
-					Classes="round"
+					Classes="round button-pacer"
 					Click="ButtonPacer_Click">
           <TextBlock Name="btntxtPacer" Classes="button" />
         </Button>
@@ -328,8 +459,7 @@
 						Name="buttonPaceRateDecrease"
 						Grid.Row="0"
 						Grid.Column="0"
-						Background="BlanchedAlmond"
-						Classes="round"
+						Classes="round button-rate"
 						Click="ButtonPaceRateDecrease_Click">
             <TextBlock Name="btntxtPaceRateDecrease" Classes="button" />
           </Button>
@@ -345,8 +475,7 @@
 						Name="buttonPaceRateIncrease"
 						Grid.Row="0"
 						Grid.Column="2"
-						Background="BlanchedAlmond"
-						Classes="round"
+						Classes="round button-rate"
 						Click="ButtonPaceRateIncrease_Click">
             <TextBlock Name="btntxtPaceRateIncrease" Classes="button" />
           </Button>
@@ -366,8 +495,7 @@
 						Name="buttonPaceEnergyDecrease"
 						Grid.Row="0"
 						Grid.Column="0"
-						Background="BlanchedAlmond"
-						Classes="round"
+						Classes="round button-pacer-energy"
 						Click="ButtonPaceEnergyDecrease_Click">
             <TextBlock Name="btntxtPaceEnergyDecrease" Classes="button" />
           </Button>
@@ -383,8 +511,7 @@
 						Name="buttonPaceEnergyIncrease"
 						Grid.Row="0"
 						Grid.Column="2"
-						Background="BlanchedAlmond"
-						Classes="round"
+						Classes="round button-pacer-energy"
 						Click="ButtonPaceEnergyIncrease_Click">
             <TextBlock Name="btntxtPaceEnergyIncrease" Classes="button" />
           </Button>
@@ -394,11 +521,89 @@
 					Name="buttonPacePause"
 					Grid.Row="10"
 					Grid.Column="0"
-					Background="BlanchedAlmond"
-					Classes="round"
+					Classes="round button-pause"
 					Click="ButtonPacePause_Click">
           <TextBlock Name="btntxtPacePause" Classes="button" />
         </Button>
+      </Grid>
+
+          <!--  Decorative, non-interactive monitor controls  -->
+          <TextBlock Canvas.Left="982" Canvas.Top="54" Text="MONITOR / PRINTER"
+                     FontSize="13" FontWeight="Bold" Foreground="#D5D9D5" />
+          <Ellipse Canvas.Left="1125" Canvas.Top="57" Width="10" Height="10" Fill="#62B965"
+                   Stroke="#A2D58E" StrokeThickness="1" />
+          <TextBlock Canvas.Left="1141" Canvas.Top="55" Text="READY" FontSize="9"
+                     FontWeight="Bold" Foreground="#9BCB8A" />
+
+          <Border Canvas.Left="982" Canvas.Top="82" Width="86" Height="52" Background="#171C20"
+                  BorderBrush="#899194" BorderThickness="2" CornerRadius="8" />
+          <TextBlock Canvas.Left="982" Canvas.Top="91" Width="86" Height="36" Text="⌂&#10;HOME"
+                     FontSize="12" FontWeight="Bold" TextAlignment="Center" Foreground="#E5E8E4" />
+          <Border Canvas.Left="1080" Canvas.Top="82" Width="86" Height="52" Background="#171C20"
+                  BorderBrush="#899194" BorderThickness="2" CornerRadius="8" />
+          <TextBlock Canvas.Left="1080" Canvas.Top="91" Width="86" Height="36" Text="☷&#10;OPTIONS"
+                     FontSize="12" FontWeight="Bold" TextAlignment="Center" Foreground="#E5E8E4" />
+
+          <Border Canvas.Left="982" Canvas.Top="148" Width="86" Height="52" Background="#171C20"
+                  BorderBrush="#899194" BorderThickness="2" CornerRadius="8" />
+          <TextBlock Canvas.Left="982" Canvas.Top="157" Width="86" Height="36" Text="▤&#10;PRINT"
+                     FontSize="12" FontWeight="Bold" TextAlignment="Center" Foreground="#E5E8E4" />
+          <Border Canvas.Left="1080" Canvas.Top="148" Width="86" Height="52" Background="#171C20"
+                  BorderBrush="#899194" BorderThickness="2" CornerRadius="8" />
+          <TextBlock Canvas.Left="1080" Canvas.Top="157" Width="86" Height="36" Text="◆&#10;EVENT"
+                     FontSize="12" FontWeight="Bold" TextAlignment="Center" Foreground="#E5E8E4" />
+
+          <TextBlock Canvas.Left="987" Canvas.Top="218" Text="NAVIGATION" FontSize="10"
+                     FontWeight="Bold" Foreground="#AEB6B5" />
+          <Border Canvas.Left="1020" Canvas.Top="246" Width="60" Height="60" Background="#1B2226"
+                  BorderBrush="#8A9293" BorderThickness="2" CornerRadius="30" />
+          <Border Canvas.Left="1035" Canvas.Top="261" Width="30" Height="30" Background="#414B4F"
+                  BorderBrush="#A8B0AF" BorderThickness="1" CornerRadius="15" />
+          <TextBlock Canvas.Left="1038" Canvas.Top="226" Width="24" Text="▲" FontSize="13"
+                     TextAlignment="Center" Foreground="#D9DEDA" />
+          <TextBlock Canvas.Left="1038" Canvas.Top="307" Width="24" Text="▼" FontSize="13"
+                     TextAlignment="Center" Foreground="#D9DEDA" />
+          <TextBlock Canvas.Left="1001" Canvas.Top="267" Width="24" Text="◀" FontSize="13"
+                     TextAlignment="Center" Foreground="#D9DEDA" />
+          <TextBlock Canvas.Left="1075" Canvas.Top="267" Width="24" Text="▶" FontSize="13"
+                     TextAlignment="Center" Foreground="#D9DEDA" />
+
+          <Border Canvas.Left="982" Canvas.Top="338" Width="86" Height="48" Background="#171C20"
+                  BorderBrush="#899194" BorderThickness="2" CornerRadius="8" />
+          <TextBlock Canvas.Left="982" Canvas.Top="351" Width="86" Text="ALARM"
+                     FontSize="11" FontWeight="Bold" TextAlignment="Center" Foreground="#D5D9D5" />
+          <Border Canvas.Left="1080" Canvas.Top="338" Width="86" Height="48" Background="#171C20"
+                  BorderBrush="#899194" BorderThickness="2" CornerRadius="8" />
+          <TextBlock Canvas.Left="1080" Canvas.Top="351" Width="86" Text="LEAD"
+                     FontSize="11" FontWeight="Bold" TextAlignment="Center" Foreground="#D5D9D5" />
+          <TextBlock Canvas.Left="989" Canvas.Top="402" Text="POWER" FontSize="9"
+                     FontWeight="Bold" Foreground="#AEB6B5" />
+          <Ellipse Canvas.Left="1040" Canvas.Top="400" Width="13" Height="13" Fill="#57B66A"
+                   Stroke="#A2D58E" StrokeThickness="1" />
+          <TextBlock Canvas.Left="1063" Canvas.Top="402" Text="CHARGING" FontSize="9"
+                     FontWeight="Bold" Foreground="#AEB6B5" />
+          <Ellipse Canvas.Left="1130" Canvas.Top="400" Width="13" Height="13" Fill="#D3A72F"
+                   Stroke="#E9CA6A" StrokeThickness="1" />
+
+          <TextBlock Canvas.Left="61" Canvas.Top="635" Text="LIFEPAK  •  DEFIBRILLATOR / MONITOR"
+                     FontSize="18" FontWeight="Bold" Foreground="#303433" />
+          <TextBlock Canvas.Left="64" Canvas.Top="672" Text="BIPHASIC DEFIBRILLATOR  •  ECG / SpO₂ / NIBP"
+                     FontSize="12" FontWeight="Bold" Foreground="#666963" />
+          <Border Canvas.Left="1090" Canvas.Top="676" Width="76" Height="76"
+                  Background="#BDBCB5" BorderBrush="#898A85" BorderThickness="2" CornerRadius="38" />
+          <TextBlock Canvas.Left="1098" Canvas.Top="692" Width="60" Height="46"
+                     Text="• • • •&#10;• • • •&#10;• • • •" FontSize="12" LineHeight="14"
+                     TextAlignment="Center" Foreground="#565954" />
+        </Canvas>
+      </Viewbox>
+      <Grid Name="classicLayout" IsVisible="False">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="8 *" />
+          <ColumnDefinition Width="2 *" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+          <RowDefinition />
+        </Grid.RowDefinitions>
       </Grid>
     </Grid>
   </DockPanel>

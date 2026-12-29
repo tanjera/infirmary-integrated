@@ -193,6 +193,9 @@ namespace IISIM {
             this.GetControl<MenuItem> ("menuColor").Header = Instance.Language.Localize ("MENU:MenuColorScheme");
             this.GetControl<MenuItem> ("menuColorLight").Header = Instance.Language.Localize ("MENU:MenuColorSchemeLight");
             this.GetControl<MenuItem> ("menuColorDark").Header = Instance.Language.Localize ("MENU:MenuColorSchemeDark");
+            this.GetControl<MenuItem> ("menuDeviceStyle").Header = LocalizeOrDefault ("DEFIB:DeviceStyle", "Device Style");
+            this.GetControl<MenuItem> ("menuDeviceStyleClassic").Header = LocalizeOrDefault ("DEFIB:DeviceStyleClassic", "Classic");
+            this.GetControl<MenuItem> ("menuDeviceStyleLifepak").Header = LocalizeOrDefault ("DEFIB:DeviceStyleLifepak", "Lifepak");
 
             this.GetControl<TextBlock> ("btntxtDefib").Text = Instance.Language.Localize ("DEFIB:Defibrillator");
             this.GetControl<TextBlock> ("txtDefibEnergy").Text = Instance.Language.Localize ("DEFIB:Energy");
@@ -211,6 +214,70 @@ namespace IISIM {
             this.GetControl<TextBlock> ("btntxtPaceEnergyDecrease").Text = Instance.Language.Localize ("DEFIB:Decrease");
             this.GetControl<TextBlock> ("btntxtPaceEnergyIncrease").Text = Instance.Language.Localize ("DEFIB:Increase");
             this.GetControl<TextBlock> ("btntxtPacePause").Text = Instance.Language.Localize ("DEFIB:Pause");
+        }
+
+        private string LocalizeOrDefault (string key, string fallback) {
+            string? localized = Instance?.Language?.Localize (key);
+            return string.IsNullOrEmpty (localized) ? fallback : localized;
+        }
+
+        private void SetDeviceStyle (bool lifepak) {
+            Canvas canvas = this.GetControl<Canvas> ("lifepakCanvas");
+            Viewbox lifepakView = this.GetControl<Viewbox> ("lifepakView");
+            Grid classicLayout = this.GetControl<Grid> ("classicLayout");
+            Grid displayGrid = this.GetControl<Grid> ("displayGrid");
+            Grid controlsGrid = this.GetControl<Grid> ("controlsGrid");
+
+            canvas.Children.Remove (displayGrid);
+            canvas.Children.Remove (controlsGrid);
+            classicLayout.Children.Remove (displayGrid);
+            classicLayout.Children.Remove (controlsGrid);
+
+            SetStyleClass (displayGrid, "device-display", lifepak ? "lifepak" : "classic");
+            SetStyleClass (controlsGrid, "device-controls", lifepak ? "lifepak" : "classic");
+
+            if (lifepak) {
+                classicLayout.IsVisible = false;
+                lifepakView.IsVisible = true;
+
+                displayGrid.Width = 582;
+                displayGrid.Height = 444;
+                Canvas.SetLeft (displayGrid, 54);
+                Canvas.SetTop (displayGrid, 54);
+                controlsGrid.Width = 262;
+                controlsGrid.Height = 500;
+                Canvas.SetLeft (controlsGrid, 687);
+                Canvas.SetTop (controlsGrid, 55);
+
+                canvas.Children.Add (displayGrid);
+                canvas.Children.Add (controlsGrid);
+            } else {
+                lifepakView.IsVisible = false;
+                classicLayout.IsVisible = true;
+
+                displayGrid.Width = double.NaN;
+                displayGrid.Height = double.NaN;
+                controlsGrid.Width = double.NaN;
+                controlsGrid.Height = double.NaN;
+                Grid.SetRow (displayGrid, 0);
+                Grid.SetColumn (displayGrid, 0);
+                Grid.SetRow (controlsGrid, 0);
+                Grid.SetColumn (controlsGrid, 1);
+
+                classicLayout.Children.Add (displayGrid);
+                classicLayout.Children.Add (controlsGrid);
+            }
+
+            this.GetControl<MenuItem> ("menuDeviceStyleClassic").IsChecked = !lifepak;
+            this.GetControl<MenuItem> ("menuDeviceStyleLifepak").IsChecked = lifepak;
+        }
+
+        private static void SetStyleClass (Avalonia.Controls.Control control, string category, string style) {
+            control.Classes.Remove ("lifepak");
+            control.Classes.Remove ("classic");
+            control.Classes.Remove (category);
+            control.Classes.Add (category);
+            control.Classes.Add (style);
         }
 
         private void UpdateInterface () {
@@ -826,6 +893,12 @@ namespace IISIM {
         
         private void MenuToggleFullscreen_Click (object s, RoutedEventArgs e)
             => ToggleFullscreen ();
+
+        private void MenuDeviceStyle_Classic_Click (object s, RoutedEventArgs e)
+            => SetDeviceStyle (false);
+
+        private void MenuDeviceStyle_Lifepak_Click (object s, RoutedEventArgs e)
+            => SetDeviceStyle (true);
 
         private void MenuClose_Click (object s, RoutedEventArgs e)
             => this.Close ();

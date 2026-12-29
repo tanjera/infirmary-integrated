@@ -372,6 +372,16 @@
                   </StackPanel>
                 </Button>
   
+	              <Button
+		              Name="btnDevicePacer"
+		              Classes="device" IsVisible="False"
+		              Click="ButtonDevicePacer_Click">
+		              <StackPanel Orientation="Horizontal">
+			              <Image Classes="device" Source="avares://infirmary-integrated/Third_Party/Icon_DeviceIABP_128.png" />
+			              <Label Name="lblDevicePacer" Classes="device" />
+		              </StackPanel>
+	              </Button>
+	              
                 <Button
                   Name="btnDeviceIABP"
                   Classes="device"
@@ -460,6 +470,12 @@
               <Image Classes="device" Source="avares://infirmary-integrated/Third_Party/Icon_Device12LeadECG_128.png" />
             </Button>
   
+            <Button
+	            Classes="device" IsVisible="False"
+	            Click="ButtonDevicePacer_Click">
+	            <Image Classes="device" Source="avares://infirmary-integrated/Third_Party/Icon_DeviceIABP_128.png" />
+            </Button>
+            
             <Button
               Classes="device"
               Click="ButtonDeviceIABP_Click">

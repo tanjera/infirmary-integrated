@@ -1,0 +1,189 @@
+<Window
+	x:Class="IISIM.DevicePacer"
+	xmlns="https://github.com/avaloniaui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	Title="Pacemaker Generator"
+	Width="560"
+	Height="1050"
+	MinWidth="420"
+	MinHeight="780"
+	Background="#222222">
+
+  <Window.Styles>
+    <Style Selector="Button.device-button">
+      <Setter Property="Background" Value="#171719" />
+      <Setter Property="BorderBrush" Value="#C9CDD1" />
+      <Setter Property="BorderThickness" Value="2" />
+      <Setter Property="CornerRadius" Value="9" />
+      <Setter Property="Foreground" Value="#F0F0E9" />
+      <Setter Property="FontSize" Value="23" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Padding" Value="2" />
+    </Style>
+
+    <Style Selector="TextBlock.screen-label">
+      <Setter Property="Foreground" Value="#525449" />
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+
+    <Style Selector="TextBlock.screen-value">
+      <Setter Property="Foreground" Value="#171B2A" />
+      <Setter Property="FontSize" Value="27" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+  </Window.Styles>
+
+  <Grid>
+    <Viewbox Stretch="Uniform" StretchDirection="Both" Margin="12">
+      <Canvas Width="480" Height="1000">
+        <Border Canvas.Left="7" Canvas.Top="7" Width="466" Height="986"
+                Background="#202127" BorderBrush="#51535B" BorderThickness="5" CornerRadius="42" />
+        <Border Canvas.Left="21" Canvas.Top="23" Width="438" Height="954"
+                Background="#303138" BorderBrush="#111216" BorderThickness="2" CornerRadius="27" />
+
+        <Button Classes="device-button" Canvas.Left="145" Canvas.Top="47" Width="104" Height="48"
+                Background="#B72432" BorderBrush="#D94A54" Foreground="#FFF1ED" FontSize="17" Content="⚠ DOO" />
+        <Button Classes="device-button" Canvas.Left="327" Canvas.Top="47" Width="100" Height="48"
+                BorderBrush="#78BE53" Foreground="#7CC958" FontSize="28" Content="⏻" />
+
+        <Border Canvas.Left="60" Canvas.Top="112" Width="250" Height="363"
+                Background="#C7C5B1" BorderBrush="#17181A" BorderThickness="5" CornerRadius="12" Padding="7">
+          <Grid RowDefinitions="*,*,*,Auto">
+            <Grid Grid.Row="0" ColumnDefinitions="64,*" Margin="0,2,0,2">
+              <Grid Grid.Column="0" VerticalAlignment="Center">
+                <Ellipse Width="46" Height="46" Stroke="#17877B" StrokeThickness="5" />
+                <Ellipse Width="26" Height="26" Fill="#DAD8C7" Stroke="#9C9A88" StrokeThickness="1" />
+                <TextBlock Text="30—200" FontSize="8" Foreground="#51534A" HorizontalAlignment="Center" VerticalAlignment="Bottom" />
+              </Grid>
+              <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto" Margin="3,0,0,0">
+                <TextBlock Classes="screen-label" Text="RATE" />
+                <TextBlock Grid.Row="1" Classes="screen-value" Text="80" />
+                <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
+                  <Border Height="6" Background="#858576" VerticalAlignment="Center">
+                    <Border Background="#19877B" Width="75" HorizontalAlignment="Left" />
+                  </Border>
+                  <TextBlock Grid.Column="1" Classes="screen-label" Text="ppm" Margin="4,0,0,0" />
+                </Grid>
+              </Grid>
+            </Grid>
+
+            <Grid Grid.Row="1" ColumnDefinitions="64,*" Margin="0,2,0,2">
+              <Grid Grid.Column="0" VerticalAlignment="Center">
+                <Ellipse Width="46" Height="46" Stroke="#C8A735" StrokeThickness="5" />
+                <Ellipse Width="26" Height="26" Fill="#DAD8C7" Stroke="#9C9A88" StrokeThickness="1" />
+                <TextBlock Text="0—20" FontSize="8" Foreground="#51534A" HorizontalAlignment="Center" VerticalAlignment="Bottom" />
+              </Grid>
+              <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto" Margin="3,0,0,0">
+                <TextBlock Classes="screen-label" Text="OUTPUT A" />
+                <TextBlock Grid.Row="1" Classes="screen-value" Text="10.0" />
+                <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
+                  <Border Height="6" Background="#858576" VerticalAlignment="Center">
+                    <Border Background="#2477A0" Width="58" HorizontalAlignment="Left" />
+                  </Border>
+                  <TextBlock Grid.Column="1" Classes="screen-label" Text="mA" Margin="4,0,0,0" />
+                </Grid>
+              </Grid>
+            </Grid>
+
+            <Grid Grid.Row="2" ColumnDefinitions="64,*" Margin="0,2,0,2">
+              <Grid Grid.Column="0" VerticalAlignment="Center">
+                <Ellipse Width="46" Height="46" Stroke="#B83A3A" StrokeThickness="5" />
+                <Ellipse Width="26" Height="26" Fill="#DAD8C7" Stroke="#9C9A88" StrokeThickness="1" />
+                <TextBlock Text="0—25" FontSize="8" Foreground="#51534A" HorizontalAlignment="Center" VerticalAlignment="Bottom" />
+              </Grid>
+              <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto" Margin="3,0,0,0">
+                <TextBlock Classes="screen-label" Text="OUTPUT B" />
+                <TextBlock Grid.Row="1" Classes="screen-value" Text="10.0" />
+                <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
+                  <Border Height="6" Background="#858576" VerticalAlignment="Center">
+                    <Border Background="#274C91" Width="45" HorizontalAlignment="Left" />
+                  </Border>
+                  <TextBlock Grid.Column="1" Classes="screen-label" Text="mA" Margin="4,0,0,0" />
+                </Grid>
+              </Grid>
+            </Grid>
+
+            <Border Grid.Row="3" BorderBrush="#777667" BorderThickness="0,1,0,0" Padding="2,5,0,0">
+              <TextBlock Text="DDD    ▰ ▰ ▰    ▣  →" FontSize="14" FontWeight="Bold" Foreground="#252A3A" />
+            </Border>
+          </Grid>
+        </Border>
+
+        <StackPanel Canvas.Left="326" Canvas.Top="153" Orientation="Horizontal" Spacing="3">
+          <Button Classes="device-button" Width="43" Height="48" Foreground="#80C75B" Content="+" />
+          <Button Classes="device-button" Width="43" Height="48" Foreground="#D0D0C8" Content="−" />
+        </StackPanel>
+        <StackPanel Canvas.Left="326" Canvas.Top="259" Orientation="Horizontal" Spacing="3">
+          <Button Classes="device-button" Width="43" Height="48" Foreground="#80C75B" Content="+" />
+          <Button Classes="device-button" Width="43" Height="48" Foreground="#D0D0C8" Content="−" />
+        </StackPanel>
+        <StackPanel Canvas.Left="326" Canvas.Top="365" Orientation="Horizontal" Spacing="3">
+          <Button Classes="device-button" Width="43" Height="48" Foreground="#80C75B" Content="+" />
+          <Button Classes="device-button" Width="43" Height="48" Foreground="#D0D0C8" Content="−" />
+        </StackPanel>
+
+        <Button Classes="device-button" Canvas.Left="326" Canvas.Top="457" Width="90" Height="46"
+                Foreground="#86D358" FontSize="15" Content="◆  LOCK" />
+        <Button Classes="device-button" Canvas.Left="326" Canvas.Top="515" Width="90" Height="46"
+                Foreground="#86D358" FontSize="25" Content="↵" />
+        <Button Classes="device-button" Canvas.Left="326" Canvas.Top="571" Width="90" Height="45"
+                Content="▲" />
+        <Button Classes="device-button" Canvas.Left="326" Canvas.Top="624" Width="90" Height="45"
+                Content="▼" />
+
+        <Border Canvas.Left="60" Canvas.Top="510" Width="250" Height="326"
+                Background="#C7C5B1" BorderBrush="#17181A" BorderThickness="5" CornerRadius="12" Padding="8">
+          <StackPanel Spacing="8">
+            <Grid Height="47" RowDefinitions="Auto,*">
+              <TextBlock Text="0.5 mV" Classes="screen-label" HorizontalAlignment="Right" FontSize="13" />
+              <Border Grid.Row="1" Height="8" Background="#A6A391" BorderBrush="#6C6A5F" BorderThickness="1" VerticalAlignment="Center">
+                <Border Background="#292B42" Width="205" HorizontalAlignment="Left" />
+              </Border>
+            </Grid>
+            <Grid Height="47" RowDefinitions="Auto,*">
+              <TextBlock Text="2.0 mV" Classes="screen-label" HorizontalAlignment="Right" FontSize="13" />
+              <Border Grid.Row="1" Height="8" Background="#A6A391" BorderBrush="#6C6A5F" BorderThickness="1" VerticalAlignment="Center">
+                <Border Background="#292B42" Width="180" HorizontalAlignment="Left" />
+              </Border>
+            </Grid>
+            <Grid Height="47" RowDefinitions="Auto,*">
+              <TextBlock Text="170 ms" Classes="screen-label" HorizontalAlignment="Right" FontSize="13" />
+              <Border Grid.Row="1" Height="8" Background="#A6A391" BorderBrush="#6C6A5F" BorderThickness="1" VerticalAlignment="Center">
+                <Border Background="#292B42" Width="130" HorizontalAlignment="Left" />
+              </Border>
+            </Grid>
+            <Grid Height="47" RowDefinitions="Auto,*">
+              <TextBlock Text="110 ppm" Classes="screen-label" HorizontalAlignment="Right" FontSize="13" />
+              <Border Grid.Row="1" Height="8" Background="#A6A391" BorderBrush="#6C6A5F" BorderThickness="1" VerticalAlignment="Center">
+                <Border Background="#292B42" Width="62" HorizontalAlignment="Left" />
+              </Border>
+            </Grid>
+            <Grid Height="47" RowDefinitions="Auto,*">
+              <TextBlock Text="300 ms" Classes="screen-label" HorizontalAlignment="Right" FontSize="13" />
+              <Border Grid.Row="1" Height="8" Background="#A6A391" BorderBrush="#6C6A5F" BorderThickness="1" VerticalAlignment="Center">
+                <Border Background="#292B42" Width="145" HorizontalAlignment="Left" />
+              </Border>
+            </Grid>
+            <Border BorderBrush="#898775" BorderThickness="0,1,0,0" Margin="0,8,0,0" />
+          </StackPanel>
+        </Border>
+
+        <StackPanel Canvas.Left="326" Canvas.Top="699" Orientation="Horizontal" Spacing="3">
+          <Button Classes="device-button" Width="43" Height="48" Foreground="#80C75B" Content="+" />
+          <Button Classes="device-button" Width="43" Height="48" Foreground="#D0D0C8" Content="−" />
+        </StackPanel>
+        <Button Classes="device-button" Canvas.Left="326" Canvas.Top="777" Width="90" Height="51"
+                BorderBrush="#D1A52A" Foreground="#D9B333" FontSize="25" Content="Ⅱ" />
+
+        <TextBlock Canvas.Left="64" Canvas.Top="875" Text="PACER GENERATOR" FontSize="18"
+                   FontWeight="Bold" Foreground="#E5E5E1" />
+        <TextBlock Canvas.Left="64" Canvas.Top="899" Text="DUAL CHAMBER  •  MODEL 200" FontSize="9"
+                   Foreground="#A8A9AE" />
+      </Canvas>
+    </Viewbox>
+  </Grid>
+</Window>

@@ -46,8 +46,8 @@ namespace Tests {
             try {
                 await SetParameters (p1);
                 p1.Updated = new DateTime (2024, 3, 5, 12, 34, 56, DateTimeKind.Utc);
-                p1.PacemakerRate = 66;
-                p1.PacemakerEnergy = 37;
+                p1.TranscutaneousPacemakerRate = 66;
+                p1.TranscutaneousPacemakerEnergy = 37;
                 p1.IABPAP = 100;
                 p1.IABPDBP = 50;
                 p1.IABPMAP = 80;
@@ -61,8 +61,8 @@ namespace Tests {
                 AssertVitalSigns (Default_VS, p2.VitalSignsSettings);
                 AssertVitalSigns (Default_VS, p2.VitalSignsActual);
                 AssertParameters (p2);
-                Assert.AreEqual (p1.PacemakerRate, p2.PacemakerRate);
-                Assert.AreEqual (p1.PacemakerEnergy, p2.PacemakerEnergy);
+                Assert.AreEqual (p1.TranscutaneousPacemakerRate, p2.TranscutaneousPacemakerRate);
+                Assert.AreEqual (p1.TranscutaneousPacemakerEnergy, p2.TranscutaneousPacemakerEnergy);
                 Assert.AreEqual (p1.IABPAP, p2.IABPAP);
                 Assert.AreEqual (p1.IABPDBP, p2.IABPDBP);
                 Assert.AreEqual (p1.IABPMAP, p2.IABPMAP);
@@ -117,7 +117,10 @@ namespace Tests {
                 Default_VS.CVP, Default_VS.ASBP, Default_VS.ADBP, Default_VS.AMAP,
                 Default_VS.CO, PulmonaryArteryRhythms.Values.PulmonaryCapillaryWedge,
                 Default_VS.PSP, Default_VS.PDP, Default_VS.PMP, Default_VS.ICP, Default_VS.IAP,
-                1.2d, 0.8d, 75, true, true, true, true, Cardiac_Axes.Values.Indeterminate,
+                1.2d, 0.8d,
+                ImplantedPacemakerModes.Values.Off, ImplantedPacemakerModes.Values.Off,
+                ImplantedPacemakerResponseModes.Values.Off, 60, 0, 0,
+                75, true, true, true, true, Cardiac_Axes.Values.Indeterminate,
                 0.12d, 0.46d, null, null, null, null, null, null, T_Amplitude, ST_Elevation);
             Assert.AreEqual (Default_VS.HR, p.VitalSignsActual.HR);
 
@@ -139,7 +142,7 @@ namespace Tests {
             Assert.AreEqual (1.2d, p.SystolicAmplitude);
             Assert.AreEqual (0.8d, p.DiastolicAmplitude);
             Assert.IsTrue (p.MechanicallyVentilated);
-            Assert.AreEqual (75, p.PacemakerThreshold);
+            Assert.AreEqual (75, p.TranscutaneousPacemakerCaptureThreshold);
             Assert.IsTrue (p.PulsusParadoxus);
             Assert.IsTrue (p.PulsusAlternans);
             Assert.IsTrue (p.ElectricalAlternans);
