@@ -5,12 +5,23 @@ use Cwd qw(abs_path);
 
 $script_dir = `pwd`;
 $rel_dir = abs_path("../../Release");
-$entitlements = abs_path("../../Package, MacOS/entitlements.plist");
 $signing_identity = "5DD216F3182127A11B54C5610910177D6C9397C3";
 $packing_identity = "85F21AE4900BF0E0D7BEB0661D83ED56BA67245B";
+$notary_identity = "notarytool-password";
 
-@apps = ("Infirmary Integrated.app",
-    "Infirmary Integrated Scenario Editor.app");
+
+
+my $csproj = "../../Infirmary Integrated/Infirmary Integrated.csproj";
+
+open my $fh, '<', $csproj or die "can't open $csproj: $!\n";
+my $xml = do { local $/; <$fh> };
+close $fh;
+
+my ($version) = $xml =~ /<Version>\s*(.*?)\s*<\/Version>/;
+die "no <Version> tag in $csproj\n" unless defined $version;
+
+print "Detected program version for packing: $version\n";
+
 
 # Populate @to_process with Release packages found
 
@@ -55,7 +66,7 @@ sub unpack_files {
     my ($file, $tmp_dir) = @_;
 
     print "\n";
-    print "Processing package for signing: " . $file . "\n";    
+    print "Processing package for packing: " . $file . "\n";    
     print "Creating temporary directory: $tmp_dir\n";
 
     `mkdir "$tmp_dir"`;
@@ -77,95 +88,60 @@ unpack_files($zip_x64, $tmp_dir_x64);
 print "\nCreating temporary folder for universal binary: $tmp_dir_uni\n\n";
 `cp -r $tmp_dir_x64 $tmp_dir_uni`;
 
-foreach $proj (@apps) {
-    $app_dir_arm = "$tmp_dir_arm/$proj/Contents/MacOS";
-    $app_dir_x64 = "$tmp_dir_x64/$proj/Contents/MacOS";
-    $app_dir_uni = "$tmp_dir_uni/$proj/Contents/MacOS";    
 
-    opendir($dh, $app_dir_arm) or die "Cannot open directory $app_dir_arm: $!";
-    @lipo_files = grep { -f "$app_dir_arm/$_" } readdir($dh);
-    closedir($dh);
+$app_dir_arm = "$tmp_dir_arm/Infirmary Integrated.app/Contents/MacOS";
+$app_dir_x64 = "$tmp_dir_x64/Infirmary Integrated.app/Contents/MacOS";
+$app_dir_uni = "$tmp_dir_uni/Infirmary Integrated.app/Contents/MacOS";    
 
-    foreach $file (@lipo_files) {
+opendir($dh, $app_dir_arm) or die "Cannot open directory $app_dir_arm: $!";
+@lipo_files = grep { -f "$app_dir_arm/$_" } readdir($dh);
+closedir($dh);
 
-        if ($file =~ /$.ico/ || $file =~ /$.pdb/) {
-            print "Skipping non-code file: $app_dir_uni/$file\n";
-        } elsif ($file =~ /\Qlibvlc.dylib\E/){
-            print "Skipping libvlc.dylib- only x86 and needs emulation\n";
+foreach $file (@lipo_files) {
+
+    if ($file =~ /$.ico/ || $file =~ /$.pdb/) {
+        print "Skipping non-code file: $app_dir_uni/$file\n";
+    } elsif ($file =~ /\Qlibvlc.dylib\E/){
+        print "Skipping libvlc.dylib- only x86 and needs emulation\n";
+    } else {
+        $info = `lipo -info "$app_dir_uni/$file"`;
+        if ($info =~ /^Non-fat/) {
+            print "Creating lipo universal file: $app_dir_uni/$file\n";
+            `rm "$app_dir_uni/$file"`;
+            `lipo -create "$app_dir_arm/$file" "$app_dir_x64/$file" -output "$app_dir_uni/$file"`;
         } else {
-            $info = `lipo -info "$app_dir_uni/$file"`;
-            if ($info =~ /^Non-fat/) {
-                print "Creating lipo universal file: $app_dir_uni/$file\n";
-                `rm "$app_dir_uni/$file"`;
-                `lipo -create "$app_dir_arm/$file" "$app_dir_x64/$file" -output "$app_dir_uni/$file"`;
-            } else {
-                print "Skipping file: $app_dir_uni/$file\n";
-            }
+            print "Skipping file: $app_dir_uni/$file\n";
         }
     }
 }
 
-# ##########
-# Sign the files before being packaged
-# ##########
-
-sub sign_files {
-    my ($tmp_dir, @apps) = @_;
-
-    foreach $proj (@apps) {
-        $app_dir = "$tmp_dir/$proj/Contents/MacOS";
-
-        print "\nIterating $app_dir\n";
-
-        opendir($dh, $app_dir) or die "Cannot open directory $app_dir: $!";
-        @sign_files = grep { -f "$app_dir/$_" } readdir($dh);
-        closedir($dh);
-        
-        print "Signing all files in $app_dir ";
-        
-        foreach $file (@sign_files) {
-            print ".";
-            `codesign --force --timestamp --options=runtime --entitlements "$entitlements" --sign "$signing_identity" "$app_dir/$file"`;
-        }
-
-        print "\n";
-
-        print "Signing the .app at $tmp_dir/$proj\n";
-        `codesign --force --timestamp --options=runtime --entitlements "$entitlements" --sign "$signing_identity" "$tmp_dir/$proj"`;
-
-        print "\ncodesign verification for $tmp_dir/$proj:\n";
-        `codesign --verify --verbose "$tmp_dir/$proj"`;
-        print "\n";
-    }
-}
-
-sign_files($tmp_dir_uni, @apps);
+print "\nFinished creating universal binary in $tmp_dir_uni\n";
 
 
 # ##########
-# Assemble into .pkg with 
+# Pack, sign, and notarize with Velopack (vpk)
 # ##########
 
-$pkg_file = $zip_arm;
-$pkg_file =~ s/.zip/.pkg/;
-$pkg_file =~ s/osx-arm64/osx-universal/;
-$pkg_fp = "$rel_dir/$pkg_file";
-
-print "Assembling .pkg to $pkg_fp\n";
-`productbuild --sign "$packing_identity" --component "$tmp_dir_uni/@apps[0]" /Applications  --component "$tmp_dir_uni/@apps[1]" /Applications "$pkg_fp"`;
-
-print "Removing temporary working directories\n";
-`rm -r "$tmp_dir_arm"`;
-`rm -r "$tmp_dir_x64"`;
-`rm -r "$tmp_dir_uni"`;
+my $vpk_path = $ENV{VPK} // do {
+    my $p = File::Spec->catfile($ENV{HOME}, '.dotnet', 'tools', 'vpk');
+    -x $p ? $p : die "vpk not found at $p — set \$VPK\n";
+};
 
 
-# ##########
-# Notarize the package with notarytool then staple
-# ##########
+print "Starting Velopack (vpk)\n";
 
-print "\nNotarizing the package...\n";
-system("xcrun notarytool submit \"$pkg_fp\" --keychain-profile \"notarytool-password\" --wait");
+my @vpk = (
+    $vpk_path,              'pack',
+    '--channel',            'osx',
+    '--packId',             'infirmary-integrated',
+    '--packVersion',        $version,
+    '--packTitle',          "Infirmary Integrated",
+    '--outputDir',          "$rel_dir/vpk",
+    '--packDir',            "$tmp_dir_uni/Infirmary Integrated.app",
+    '--signAppIdentity',    $signing_identity,
+    '--signInstallIdentity',$packing_identity,
+    '--notaryProfile',      $notary_identity
+);
 
-print "\nStapling the notary ticket...\n";
-system("xcrun stapler staple \"$pkg_fp\"");
+system(@vpk) == 0 or die "vpk pack failed: $?";
+
